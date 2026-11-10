@@ -1,5 +1,6 @@
 const { MongoClient, GridFSBucket } = require('mongodb');
 const { once } = require('node:events');
+const path = require('node:path');
 
 class MongoDataStore {
     constructor(uri, databaseName = 'codemarket') {
@@ -42,7 +43,14 @@ class MongoDataStore {
                         .filter((template) => template && template.status === 'Published')
                         .map((template) => {
                             const { appData, sales, views, ...publicTemplate } = template;
-                            return publicTemplate;
+                            const hasAppFiles = appData &&
+                                typeof appData === 'object' &&
+                                !Array.isArray(appData) &&
+                                Object.keys(appData).length > 0;
+                            return {
+                                ...publicTemplate,
+                                hasAppData: publicTemplate.hasAppData === true || Boolean(hasAppFiles)
+                            };
                         })
                     : templates;
                 res.write(JSON.stringify(publicTemplates));
@@ -114,7 +122,45 @@ class MongoDataStore {
             };
         }
 
-        return null;
+        const templates = await this.read('cm_templates');
+        const template = Array.isArray(templates)
+            ? templates.find((item) => String(item.id) === templateId)
+            : null;
+        const appData = template && template.appData;
+        if (!appData || typeof appData !== 'object' || Array.isArray(appData)) return null;
+
+        let storedPath = assetPath;
+        if (!Object.prototype.hasOwnProperty.call(appData, storedPath)) {
+            const basename = path.posix.basename(assetPath.replace(/\\/g, '/'));
+            const matches = Object.keys(appData).filter((filePath) =>
+                path.posix.basename(filePath.replace(/\\/g, '/')) === basename
+            );
+            if (matches.length !== 1) return null;
+            [storedPath] = matches;
+        }
+
+        const contents = appData[storedPath];
+        if (typeof contents !== 'string') return null;
+
+        const embeddedAsset = contents.match(/^data:([^;,]+);base64,([\s\S]*)$/);
+        const extension = path.posix.extname(storedPath).toLowerCase();
+        const contentType = ({
+            '.css': 'text/css; charset=utf-8',
+            '.html': 'text/html; charset=utf-8',
+            '.htm': 'text/html; charset=utf-8',
+            '.js': 'text/javascript; charset=utf-8',
+            '.json': 'application/json; charset=utf-8',
+            '.svg': 'image/svg+xml',
+            '.txt': 'text/plain; charset=utf-8',
+            '.xml': 'application/xml'
+        })[extension] || 'application/octet-stream';
+
+        return {
+            contentType: embeddedAsset ? embeddedAsset[1] : contentType,
+            body: embeddedAsset
+                ? Buffer.from(embeddedAsset[2], 'base64')
+                : Buffer.from(contents)
+        };
     }
 
     async getTemplateMedia(templateId, assetPath) {

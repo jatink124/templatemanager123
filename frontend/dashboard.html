@@ -139,8 +139,25 @@
             const recent = Store.templates().slice(0, 5);
             const sales = Store.sales().slice(0, 5);
             const inquiries = Store.inquiries();
+            const downloads = Store.downloads();
             const newInquiries = inquiries.filter(inquiry => inquiry.status === "New").length;
-            const recentInquiries = inquiries.slice(0, 5);
+            const feedbackMessages = inquiries.filter(inquiry => inquiry.type === "feedback");
+            const collaborationRequests = inquiries.filter(inquiry => inquiry.type === "collaboration");
+            const recentInquiries = inquiries.filter(inquiry => !["feedback", "collaboration"].includes(inquiry.type)).slice(0, 5);
+            const recentDownloads = downloads.slice(0, 5);
+            const inquiryCards = (items, emptyMessage) => items.length ? items.map(inquiry => `
+                <article class="rounded-xl border border-gray-100 p-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="font-semibold text-gray-900">${Store.escape(inquiry.name)}</div>
+                        <div class="text-[11px] text-gray-400">${Store.date(inquiry.createdAt)}</div>
+                    </div>
+                    <div class="mt-1 text-xs text-gray-500">
+                        ${Store.escape(inquiry.templateTitle)} ·
+                        <a class="text-brand-600 hover:underline" href="mailto:${encodeURIComponent(inquiry.email)}">${Store.escape(inquiry.email)}</a>
+                    </div>
+                    ${inquiry.phone ? `<div class="mt-1 text-xs text-gray-500">${Store.escape(inquiry.phone)}</div>` : ""}
+                    <p class="mt-3 whitespace-pre-wrap break-words text-sm text-gray-700">${Store.escape(inquiry.message)}</p>
+                </article>`).join("") : `<p class="text-sm text-gray-500">${emptyMessage}</p>`;
 
             return `
             <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
@@ -151,9 +168,10 @@
                 <div class="text-sm text-gray-500 font-medium">${new Date().toDateString()}</div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 mb-8">
                 ${statCard("ph-stack", "brand", "Total Templates", s.templates, s.published + " published")}
                 ${statCard("ph-shopping-cart", "green", "Total Sales", s.salesCount, "from the storefront")}
+                ${statCard("ph-download-simple", "purple", "Template Downloads", s.downloads, "from the storefront")}
                 ${statCard("ph-eye", "orange", "Total Views", s.views.toLocaleString(), "across all templates")}
                 ${statCard("ph-wallet", "blue", "Total Earnings", Store.money(s.revenue), "lifetime")}
             </div>
@@ -230,22 +248,51 @@
                     </div>
                     <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
                         <div class="flex items-center justify-between gap-3 mb-4">
+                            <h4 class="font-bold text-gray-900">Recent downloads</h4>
+                            <span class="text-xs text-gray-400">${downloads.length} total</span>
+                        </div>
+                        ${recentDownloads.length ? recentDownloads.map(download => `
+                            <div class="flex items-center justify-between gap-2 py-2 border-b border-gray-50 last:border-0">
+                                <div class="min-w-0">
+                                    <div class="text-sm font-semibold text-gray-900 truncate">${Store.escape(download.templateTitle)}</div>
+                                    <div class="text-[11px] text-gray-400">${Store.date(download.createdAt)}</div>
+                                </div>
+                                <i class="ph-bold ph-download-simple text-brand-500 shrink-0" aria-label="Download"></i>
+                            </div>`).join("") : `<p class="text-sm text-gray-500">Template downloads will appear here.</p>`}
+                    </div>
+                    <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-gray-900">Feedback</h4>
+                                <span class="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">${feedbackMessages.length}</span>
+                            </div>
+                            <button type="button" onclick="enableInquiryNotifications()" class="text-brand-600 text-xs font-semibold hover:underline whitespace-nowrap">Enable alerts</button>
+                        </div>
+                        <div class="max-h-96 space-y-3 overflow-y-auto">
+                            ${inquiryCards(feedbackMessages, "Feedback submitted after downloads will appear here.")}
+                        </div>
+                    </div>
+                    <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-gray-900">Work with me</h4>
+                                <span class="rounded-full bg-purple-50 px-2 py-0.5 text-[11px] font-bold text-purple-700">${collaborationRequests.length}</span>
+                            </div>
+                            <button type="button" onclick="enableInquiryNotifications()" class="text-brand-600 text-xs font-semibold hover:underline whitespace-nowrap">Enable alerts</button>
+                        </div>
+                        <div class="max-h-96 space-y-3 overflow-y-auto">
+                            ${inquiryCards(collaborationRequests, "Collaboration requests will appear here.")}
+                        </div>
+                    </div>
+                    <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between gap-3 mb-4">
                             <div class="flex items-center gap-2">
                                 <h4 class="font-bold text-gray-900">Template inquiries</h4>
                                 ${newInquiries ? `<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[11px] font-bold">${newInquiries} new</span>` : ""}
                             </div>
                             <button type="button" onclick="enableInquiryNotifications()" class="text-brand-600 text-xs font-semibold hover:underline whitespace-nowrap">Enable alerts</button>
                         </div>
-                        ${recentInquiries.length ? recentInquiries.map(inquiry => `
-                            <div class="py-3 border-b border-gray-50 last:border-0">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="font-semibold text-gray-900">${Store.escape(inquiry.name)}</div>
-                                    <div class="text-[11px] text-gray-400 whitespace-nowrap">${Store.date(inquiry.createdAt)}</div>
-                                </div>
-                                <div class="text-xs text-gray-500 mt-0.5">${Store.escape(inquiry.templateTitle)} · <a class="text-brand-600 hover:underline" href="mailto:${encodeURIComponent(inquiry.email)}">${Store.escape(inquiry.email)}</a></div>
-                                ${inquiry.phone ? `<div class="text-xs text-gray-500 mt-1">${Store.escape(inquiry.phone)}</div>` : ""}
-                                <p class="text-sm text-gray-700 mt-2 whitespace-pre-wrap break-words">${Store.escape(inquiry.message)}</p>
-                            </div>`).join("") : `<p class="text-sm text-gray-500">No template inquiries yet. Requests sent from the storefront will appear here.</p>`}
+                        ${inquiryCards(recentInquiries, "No template inquiries yet. Requests sent from the storefront will appear here.")}
                     </div>
                 </div>
             </div>`;
@@ -259,7 +306,7 @@
 
             const permission = await Notification.requestPermission();
             Store.toast(permission === "granted"
-                ? "Browser alerts enabled for new inquiries"
+                ? "Browser alerts enabled for new inquiries and downloads"
                 : "Browser notifications were not enabled");
         }
 
@@ -355,6 +402,8 @@
 
         let knownInquiryIds = null;
         let inquiriesLoadedFromApi = false;
+        let knownDownloadIds = null;
+        let downloadsLoadedFromApi = false;
         function refreshInquiries() {
             Store.refreshInquiries().catch(error => {
                 if (error.status === 401) {
@@ -364,12 +413,23 @@
                 console.error("Could not refresh inquiries.", error);
             });
         }
+        function refreshDownloads() {
+            Store.refreshDownloads().catch(error => {
+                if (error.status === 401) {
+                    window.location.replace("/login.html?session=expired");
+                    return;
+                }
+                console.error("Could not refresh template downloads.", error);
+            });
+        }
 
         document.addEventListener("cm:changed", syncUser);
         document.addEventListener("cm:ready", () => {
             knownInquiryIds = new Set(Store.inquiries().map(inquiry => inquiry.id));
+            knownDownloadIds = new Set(Store.downloads().map(download => download.id));
             if (currentPage === "dashboard") appContent.innerHTML = dashboardView();
             refreshInquiries();
+            refreshDownloads();
         });
         document.addEventListener("cm:refreshed", () => {
             const inquiries = Store.inquiries();
@@ -387,9 +447,26 @@
             inquiriesLoadedFromApi = true;
             if (currentPage === "dashboard") appContent.innerHTML = dashboardView();
         });
+        document.addEventListener("cm:downloads-refreshed", () => {
+            const downloads = Store.downloads();
+            if (downloadsLoadedFromApi && knownDownloadIds) {
+                downloads.filter(download => !knownDownloadIds.has(download.id)).forEach(download => {
+                    Store.toast(`Template downloaded: ${download.templateTitle}`);
+                    if ("Notification" in window && Notification.permission === "granted") {
+                        new Notification("Template downloaded", {
+                            body: download.templateTitle
+                        });
+                    }
+                });
+            }
+            knownDownloadIds = new Set(downloads.map(download => download.id));
+            downloadsLoadedFromApi = true;
+            if (currentPage === "dashboard") appContent.innerHTML = dashboardView();
+        });
         window.setInterval(() => {
             if (document.visibilityState === "visible") {
                 refreshInquiries();
+                refreshDownloads();
             }
         }, 30000);
         syncUser();

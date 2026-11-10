@@ -8,6 +8,7 @@
     categories: "cm_categories",
     sales: "cm_sales",
     inquiries: "cm_inquiries",
+    downloads: "cm_downloads",
     settings: "cm_settings",
     cart: "cm_cart",
     wishlist: "cm_wishlist",
@@ -180,6 +181,7 @@
         templates: templates.length,
         published: templates.filter((t) => t.status === "Published").length,
         salesCount: sales.length,
+        downloads: Store.downloads().length,
         views: templates.reduce((total, t) => total + Number(t.views || 0), 0),
         revenue: sales.reduce((total, sale) => total + Number(sale.amount || 0), 0),
       };
@@ -290,6 +292,37 @@
 
     sales() { return read(KEYS.sales, []); },
     inquiries() { return read(KEYS.inquiries, []); },
+    downloads() { return read(KEYS.downloads, []); },
+    async recordDownload(templateId) {
+      const response = await fetch(`${API_URL}/downloads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateId }),
+      });
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (error) {
+        if (response.ok) throw new Error("The download response was invalid");
+      }
+      if (!response.ok) throw new Error(result.error || "Failed to record template download");
+      return result;
+    },
+    async refreshDownloads() {
+      const response = await fetch(`${API_URL}/downloads`, {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      if (!response.ok) {
+        const error = new Error(`Download API returned ${response.status}`);
+        error.status = response.status;
+        throw error;
+      }
+      const downloads = await response.json();
+      if (!Array.isArray(downloads)) throw new Error("Download API returned invalid data");
+      memoryDB[KEYS.downloads] = downloads;
+      document.dispatchEvent(new CustomEvent("cm:downloads-refreshed"));
+    },
     async createInquiry(data) {
       const response = await fetch(`${API_URL}/inquiries`, {
         method: "POST",

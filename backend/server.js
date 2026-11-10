@@ -11,6 +11,7 @@ const imageContentType = require('./image-content-type');
 const auth = require('./auth');
 const customerAuth = require('./customer-auth');
 const { createInquiry, InquiryValidationError } = require('./inquiries');
+const { createDownload, DownloadValidationError } = require('./downloads');
 
 const app = express();
 const DB_FILE = process.env.DB_FILE || path.join(__dirname, 'db.json');
@@ -49,6 +50,11 @@ function publicStoreData(data) {
                 .map((template) => {
                     const { appData, sales, views, ...publicTemplate } = template;
                     const templatePath = `/api/assets/${encodeURIComponent(String(template.id))}`;
+                    const hasAppFiles = appData &&
+                        typeof appData === 'object' &&
+                        !Array.isArray(appData) &&
+                        Object.keys(appData).length > 0;
+                    publicTemplate.hasAppData = publicTemplate.hasAppData === true || Boolean(hasAppFiles);
 
                     if (typeof publicTemplate.image === 'string' &&
                         publicTemplate.image.startsWith('data:')) {
@@ -358,6 +364,55 @@ app.get('/api/data', (req, res) => {
     } catch (error) {
         console.error('GET /api/data failed:', error);
         res.status(500).json({ error: 'Failed to read data store' });
+    }
+});
+
+app.post('/api/downloads', async (req, res) => {
+    if (!req.is('application/json')) {
+        return res.status(415).json({ error: 'Expected an application/json request' });
+    }
+
+    try {
+        const templates = mongoStore
+            ? await mongoStore.read('cm_templates')
+            : readDB().cm_templates;
+        const template = Array.isArray(templates)
+            ? templates.find((item) => String(item.id) === String(req.body?.templateId))
+            : null;
+        const download = createDownload(template);
+
+        if (mongoStore) {
+            await mongoStore.append('cm_downloads', download);
+        } else {
+            const db = readDB();
+            db.cm_downloads = [download, ...(Array.isArray(db.cm_downloads) ? db.cm_downloads : [])];
+            writeDB(db);
+        }
+
+        res.status(201).json({ success: true, downloadId: download.id });
+    } catch (error) {
+        if (error instanceof DownloadValidationError) {
+            return res.status(error.statusCode).json({ error: error.message });
+        }
+        console.error('POST /api/downloads failed:', error);
+        res.status(500).json({ error: 'Failed to record template download' });
+    }
+});
+
+app.get('/api/downloads', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    if (!isAdminRequest(req)) {
+        return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    try {
+        const downloads = mongoStore
+            ? await mongoStore.read('cm_downloads')
+            : readDB().cm_downloads;
+        res.json(Array.isArray(downloads) ? downloads : []);
+    } catch (error) {
+        console.error('GET /api/downloads failed:', error);
+        res.status(500).json({ error: 'Failed to read template downloads' });
     }
 });
 

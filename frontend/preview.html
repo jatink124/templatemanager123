@@ -33,6 +33,64 @@
 
     <iframe id="fullscreen-frame" class="w-full flex-grow border-none bg-white" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
 
+    <div id="download-followup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="download-modal-title">
+        <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+            <div id="download-followup-form-view">
+                <div class="mb-5 flex items-start justify-between gap-4">
+                    <div>
+                        <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand">
+                            <i class="ph-bold ph-download-simple text-xl"></i>
+                        </div>
+                        <h2 id="download-modal-title" class="text-xl font-bold text-gray-900">Thanks for downloading!</h2>
+                        <p id="download-modal-description" class="mt-1 text-sm text-gray-500">Would you like to share feedback or talk about working together?</p>
+                    </div>
+                    <button id="close-download-modal" type="button" class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close dialog">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                </div>
+                <form id="download-followup-form" class="space-y-4">
+                    <fieldset>
+                        <legend class="mb-2 text-sm font-semibold text-gray-700">How can I help?</legend>
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 p-3 text-sm font-medium text-gray-700 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+                                <input type="radio" name="download-followup-type" value="feedback" checked>
+                                Share feedback
+                            </label>
+                            <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 p-3 text-sm font-medium text-gray-700 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+                                <input type="radio" name="download-followup-type" value="collaboration">
+                                Work with me
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <label class="text-sm font-medium text-gray-700">Name
+                            <input id="download-contact-name" type="text" maxlength="120" autocomplete="name" required class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
+                        </label>
+                        <label class="text-sm font-medium text-gray-700">Email
+                            <input id="download-contact-email" type="email" maxlength="254" autocomplete="email" required class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
+                        </label>
+                    </div>
+                    <label class="block text-sm font-medium text-gray-700">Message
+                        <textarea id="download-contact-message" rows="3" maxlength="5000" required placeholder="What did you think of the template?" class="mt-1 w-full resize-y rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none"></textarea>
+                    </label>
+                    <p id="download-followup-error" class="hidden text-sm text-red-600" role="alert"></p>
+                    <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row">
+                        <button id="skip-download-followup" type="button" class="flex-1 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">Maybe later</button>
+                        <button id="submit-download-followup" type="submit" class="flex-1 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Send feedback</button>
+                    </div>
+                </form>
+            </div>
+            <div id="download-followup-success" class="hidden py-6 text-center">
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-700">
+                    <i class="ph-bold ph-check text-2xl"></i>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900">Thanks for reaching out!</h2>
+                <p class="mt-2 text-sm text-gray-500">Your message has been sent. I’ll be in touch soon.</p>
+                <button id="close-download-success" type="button" class="mt-6 rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Done</button>
+            </div>
+        </div>
+    </div>
+
     <script src="config.js"></script>
     <script src="store.js"></script>
     <script>
@@ -104,6 +162,86 @@
             }
         });
         
+        const downloadModal = document.getElementById('download-followup-modal');
+        const followupForm = document.getElementById('download-followup-form');
+        const followupError = document.getElementById('download-followup-error');
+        let lastFocusedElement = null;
+
+        function closeDownloadModal() {
+            downloadModal.classList.add('hidden');
+            downloadModal.classList.remove('flex');
+            document.getElementById('download-followup-form-view').classList.remove('hidden');
+            document.getElementById('download-followup-success').classList.add('hidden');
+            if (lastFocusedElement) lastFocusedElement.focus();
+        }
+
+        function showDownloadModal() {
+            lastFocusedElement = document.activeElement;
+            followupForm.reset();
+            followupError.classList.add('hidden');
+            document.getElementById('download-followup-form-view').classList.remove('hidden');
+            document.getElementById('download-followup-success').classList.add('hidden');
+            document.getElementById('download-modal-description').textContent = 'Would you like to share feedback or talk about working together?';
+            document.getElementById('download-contact-message').placeholder = 'What did you think of the template?';
+            document.getElementById('submit-download-followup').textContent = 'Send feedback';
+            downloadModal.classList.remove('hidden');
+            downloadModal.classList.add('flex');
+            document.getElementById('download-contact-name').focus();
+        }
+
+        document.getElementById('close-download-modal').addEventListener('click', closeDownloadModal);
+        document.getElementById('skip-download-followup').addEventListener('click', closeDownloadModal);
+        document.getElementById('close-download-success').addEventListener('click', closeDownloadModal);
+        downloadModal.addEventListener('click', (event) => {
+            if (event.target === downloadModal) closeDownloadModal();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !downloadModal.classList.contains('hidden')) {
+                closeDownloadModal();
+            }
+        });
+        document.querySelectorAll('input[name="download-followup-type"]').forEach((input) => {
+            input.addEventListener('change', () => {
+                const isCollaboration = input.checked && input.value === 'collaboration';
+                if (!input.checked) return;
+                document.getElementById('download-modal-description').textContent = isCollaboration
+                    ? 'Tell me a little about your project and how you’d like to work together.'
+                    : 'I’d love to hear what you think of the template.';
+                document.getElementById('download-contact-message').placeholder = isCollaboration
+                    ? 'Tell me about your project...'
+                    : 'What did you think of the template?';
+                document.getElementById('submit-download-followup').textContent = isCollaboration
+                    ? 'Send collaboration request'
+                    : 'Send feedback';
+            });
+        });
+        followupForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const submitButton = document.getElementById('submit-download-followup');
+            const type = followupForm.elements['download-followup-type'].value;
+            followupError.classList.add('hidden');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+
+            try {
+                await Store.createInquiry({
+                    templateId: new URLSearchParams(window.location.search).get('id'),
+                    type,
+                    name: document.getElementById('download-contact-name').value,
+                    email: document.getElementById('download-contact-email').value,
+                    message: document.getElementById('download-contact-message').value,
+                });
+                document.getElementById('download-followup-form-view').classList.add('hidden');
+                document.getElementById('download-followup-success').classList.remove('hidden');
+            } catch (error) {
+                followupError.textContent = error.message || 'Could not send your message. Please try again.';
+                followupError.classList.remove('hidden');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = type === 'collaboration' ? 'Send collaboration request' : 'Send feedback';
+            }
+        });
+
         window.downloadTemplate = function(id) {
             let t = typeof Store !== 'undefined' ? Store.template(id) : null;
             if (!t) return;
@@ -113,6 +251,11 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
+            showDownloadModal();
+            Store.recordDownload(id).catch((error) => {
+                console.error('Could not record template download.', error);
+                Store.toast('Download started, but the download notification could not be saved.');
+            });
         };
     </script>
 </body>

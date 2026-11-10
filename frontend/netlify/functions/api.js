@@ -6,6 +6,7 @@ const auth = require('../../../backend/auth');
 const customerAuth = require('../../../backend/customer-auth');
 const imageContentType = require('../../../backend/image-content-type');
 const { createInquiry, InquiryValidationError } = require('../../../backend/inquiries');
+const { createDownload, DownloadValidationError } = require('../../../backend/downloads');
 
 const DATABASE_NAME = process.env.MONGODB_DATABASE || 'codemarket';
 let bucketPromise;
@@ -654,6 +655,54 @@ exports.handler = async (event) => {
       }
       console.error('POST /api/inquiries failed:', error);
       return jsonResponse(500, { error: 'Failed to save inquiry' });
+    }
+  }
+
+  if (event.httpMethod === 'POST' && routePath === '/downloads') {
+    if (!isJsonRequest(event)) {
+      return jsonResponse(415, { error: 'Expected an application/json request' });
+    }
+
+    let input;
+    try {
+      input = parseRequestBody(event);
+    } catch (error) {
+      return jsonResponse(400, { error: 'Invalid JSON request body' });
+    }
+
+    try {
+      const bucket = await getBucket();
+      const templates = await readLatestFile(bucket, 'cm_templates');
+      const template = Array.isArray(templates)
+        ? templates.find((item) => String(item.id) === String(input?.templateId))
+        : null;
+      const download = createDownload(template);
+      const current = await readLatestFile(bucket, 'cm_downloads');
+      await writeValue(bucket, 'cm_downloads', [
+        download,
+        ...(Array.isArray(current) ? current : [])
+      ]);
+      return jsonResponse(201, { success: true, downloadId: download.id });
+    } catch (error) {
+      if (error instanceof DownloadValidationError) {
+        return jsonResponse(error.statusCode, { error: error.message });
+      }
+      console.error('POST /api/downloads failed:', error);
+      return jsonResponse(500, { error: 'Failed to record template download' });
+    }
+  }
+
+  if (event.httpMethod === 'GET' && routePath === '/downloads') {
+    if (!isAdminRequest(event)) {
+      return jsonResponse(401, { error: 'Authentication required' });
+    }
+
+    try {
+      const downloads = await readLatestFile(await getBucket(), 'cm_downloads');
+      return jsonResponse(200, Array.isArray(downloads) ? downloads : []);
+    } catch (error) {
+      console.error('GET /api/downloads failed:', error);
+      return jsonResponse(500, { error: 'Failed to read template downloads' });
     }
   }
 

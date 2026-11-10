@@ -21,8 +21,14 @@ test('inquiry records include sanitized contact details and template metadata', 
     assert.equal(inquiry.email, 'casey@example.com');
     assert.equal(inquiry.phone, '+1 555 0100');
     assert.equal(inquiry.message, validInput.message);
+    assert.equal(inquiry.type, 'inquiry');
     assert.equal(inquiry.status, 'New');
     assert.equal(Number.isNaN(Date.parse(inquiry.createdAt)), false);
+});
+
+test('inquiries retain feedback and collaboration request types', () => {
+    assert.equal(createInquiry({ ...validInput, type: 'feedback' }, template).type, 'feedback');
+    assert.equal(createInquiry({ ...validInput, type: 'collaboration' }, template).type, 'collaboration');
 });
 
 test('inquiries require a published template and valid contact information', () => {

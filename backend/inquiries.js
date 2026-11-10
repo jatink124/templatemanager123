@@ -20,6 +20,9 @@ function createInquiry(input, template) {
     const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
     const phone = typeof input.phone === 'string' ? input.phone.trim() : '';
     const message = typeof input.message === 'string' ? input.message.trim() : '';
+    const type = input.type === 'feedback' || input.type === 'collaboration'
+        ? input.type
+        : 'inquiry';
 
     if (!name || name.length > 120) {
         throw new InquiryValidationError('Name is required and must be 120 characters or fewer');
@@ -41,6 +44,7 @@ function createInquiry(input, template) {
         name,
         email,
         phone,
+        type,
         message,
         status: 'New',
         createdAt: new Date().toISOString()
