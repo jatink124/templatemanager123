@@ -57,3 +57,24 @@ and set `GOOGLE_CLIENT_ID` to that client ID in `.env` and your Netlify
 environment settings. The application verifies Google's ID token on the server;
 no Google client secret is needed for this sign-in flow. Restart the local server
 or redeploy Netlify after configuring the values.
+
+## Stripe checkout
+
+The storefront cart is saved in the customer's browser. Customers must sign in
+before checkout. The server creates Stripe Checkout sessions using the current
+published template prices, and only records completed sales after Stripe
+confirms payment.
+
+Configure these values in the local `.env` file and in Netlify's environment
+settings:
+
+- `STRIPE_SECRET_KEY`: a Stripe secret key (`sk_test_...` for testing).
+- `STRIPE_WEBHOOK_SECRET`: the signing secret for the webhook endpoint.
+- `PUBLIC_APP_URL`: the storefront's HTTPS origin in production (for example,
+  `https://your-site.netlify.app`). Localhost may use HTTP.
+
+Register `/api/stripe/webhook` as a Stripe webhook endpoint and subscribe to
+`checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+For local development, forward Stripe test webhooks to
+`http://localhost:3000/api/stripe/webhook`. Keep both Stripe secrets private;
+never put them in frontend code. Prices are charged in USD.

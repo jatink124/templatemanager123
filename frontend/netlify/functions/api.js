@@ -7,6 +7,17 @@ const customerAuth = require('../../../backend/customer-auth');
 const imageContentType = require('../../../backend/image-content-type');
 const { createInquiry, InquiryValidationError } = require('../../../backend/inquiries');
 const { createDownload, DownloadValidationError } = require('../../../backend/downloads');
+const {
+  CheckoutError,
+  validateTemplateIds,
+  createOrderItems,
+  createPendingOrder,
+  createCheckoutParameters,
+  verifyWebhookSignature,
+  isSuccessfulCheckout,
+  completeOrder,
+  createSales
+} = require('../../../backend/checkout');
 
 const DATABASE_NAME = process.env.MONGODB_DATABASE || 'codemarket';
 let bucketPromise;
@@ -402,6 +413,91 @@ async function writeValue(bucket, key, value) {
   await Promise.all(previousFiles.map((file) => bucket.delete(file._id)));
 }
 
+function checkoutBaseUrl(event) {
+  const configuredUrl = process.env.PUBLIC_APP_URL || process.env.DEPLOY_PRIME_URL
+    || process.env.URL || process.env.NETLIFY_URL;
+  if (configuredUrl) {
+    try {
+      const url = new URL(configuredUrl);
+      if (url.protocol === 'https:' || url.hostname === 'localhost') return url.origin;
+    } catch (error) {
+      throw new CheckoutError('The configured site URL is invalid', 503);
+    }
+    throw new CheckoutError('The configured site URL must use HTTPS', 503);
+  }
+
+  const origin = event.headers?.origin || event.headers?.Origin;
+  if (typeof origin === 'string') {
+    try {
+      const url = new URL(origin);
+      if (url.protocol === 'https:' || url.hostname === 'localhost') return url.origin;
+    } catch (error) {
+      throw new CheckoutError('The checkout site URL is invalid', 503);
+    }
+  }
+  throw new CheckoutError('Set PUBLIC_APP_URL to enable secure checkout redirects', 503);
+}
+
+async function stripeRequest(endpoint, options = {}) {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new CheckoutError('Stripe checkout is not configured', 503);
+  }
+  const response = await fetch(`https://api.stripe.com/v1/${endpoint}`, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
+      ...(options.body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
+      ...options.headers
+    },
+    signal: AbortSignal.timeout(15000)
+  });
+  const result = await response.json();
+  if (!response.ok) {
+    console.error('Stripe API request failed:', response.status, result.error?.type || 'unknown error');
+    throw new CheckoutError('Could not start checkout. Please try again.', 502);
+  }
+  return result;
+}
+
+async function fulfillStripeCheckout(bucket, session) {
+  const orders = await readLatestFile(bucket, 'cm_orders');
+  const order = Array.isArray(orders)
+    ? orders.find((item) => item.id === session.metadata?.orderId)
+    : null;
+  if (!order) throw new CheckoutError('Checkout order was not found', 503);
+  if (order.status === 'Completed') return order;
+
+  const completedOrder = completeOrder(order, session);
+  const sales = await readLatestFile(bucket, 'cm_sales');
+  const currentSales = Array.isArray(sales) ? sales : [];
+  const additions = createSales(completedOrder)
+    .filter((sale) => !currentSales.some((existing) => existing.id === sale.id));
+  const nextSales = [...additions, ...currentSales];
+  const templates = await readLatestFile(bucket, 'cm_templates');
+  if (!Array.isArray(templates)) {
+    throw new CheckoutError('Templates are temporarily unavailable', 503);
+  }
+
+  const salesByTemplate = new Map();
+  for (const sale of nextSales) {
+    salesByTemplate.set(sale.templateId, (salesByTemplate.get(sale.templateId) || 0) + 1);
+  }
+  const nextTemplates = templates.map((template) => {
+    const recordedSales = salesByTemplate.get(String(template.id));
+    return recordedSales
+      ? { ...template, sales: Math.max(Number(template.sales) || 0, recordedSales) }
+      : template;
+  });
+
+  await writeValue(bucket, 'cm_sales', nextSales);
+  await writeValue(bucket, 'cm_templates', nextTemplates);
+  await writeValue(bucket, 'cm_orders', [
+    completedOrder,
+    ...(Array.isArray(orders) ? orders.filter((item) => item.id !== completedOrder.id) : [])
+  ]);
+  return completedOrder;
+}
+
 exports.handler = async (event) => {
   let routePath;
   try {
@@ -595,6 +691,128 @@ exports.handler = async (event) => {
       }
       console.error(`POST /api${routePath} failed:`, error);
       return jsonResponse(500, { error: 'Could not complete sign-in' });
+    }
+  }
+
+  if (routePath === '/stripe/webhook' && event.httpMethod === 'POST') {
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    if (!webhookSecret) {
+      return jsonResponse(503, { error: 'Stripe webhooks are not configured' });
+    }
+
+    const rawBody = event.isBase64Encoded
+      ? Buffer.from(event.body || '', 'base64')
+      : Buffer.from(event.body || '');
+    const signature = event.headers?.['stripe-signature'] || event.headers?.['Stripe-Signature'];
+    if (!verifyWebhookSignature(rawBody, signature, webhookSecret)) {
+      return jsonResponse(400, { error: 'Invalid Stripe webhook signature' });
+    }
+
+    let stripeEvent;
+    try {
+      stripeEvent = JSON.parse(rawBody.toString('utf8'));
+    } catch (error) {
+      return jsonResponse(400, { error: 'Invalid Stripe event body' });
+    }
+    if (stripeEvent.type === 'checkout.session.completed'
+      || stripeEvent.type === 'checkout.session.async_payment_succeeded') {
+      try {
+        const session = stripeEvent.data?.object;
+        if (isSuccessfulCheckout(session)) {
+          await fulfillStripeCheckout(await getBucket(), session);
+        }
+      } catch (error) {
+        console.error('Stripe checkout fulfillment failed:', error);
+        return jsonResponse(error instanceof CheckoutError ? error.statusCode : 500, {
+          error: 'Could not fulfill checkout'
+        });
+      }
+    }
+    return jsonResponse(200, { received: true });
+  }
+
+  if (routePath === '/checkout/sessions' && event.httpMethod === 'POST') {
+    if (!isJsonRequest(event)) {
+      return jsonResponse(415, { error: 'Expected an application/json request' });
+    }
+    const customerId = customerIdFromEvent(event);
+    if (!customerId) return jsonResponse(401, { error: 'Sign in to check out' });
+
+    let input;
+    try {
+      input = parseRequestBody(event);
+    } catch (error) {
+      return jsonResponse(400, { error: 'Invalid JSON request body' });
+    }
+
+    try {
+      const bucket = await getBucket();
+      const customer = (await readCustomers(bucket)).find((item) => item.id === customerId);
+      if (!customer) return jsonResponse(401, { error: 'Sign in to check out' });
+      const templateIds = validateTemplateIds(input);
+      const templates = await readLatestFile(bucket, 'cm_templates');
+      const items = createOrderItems(templateIds, templates);
+      const order = createPendingOrder(randomUUID(), customer, items);
+      const session = await stripeRequest('checkout/sessions', {
+        method: 'POST',
+        body: createCheckoutParameters(order, checkoutBaseUrl(event))
+      });
+      if (!session.id || !session.url) {
+        throw new CheckoutError('Stripe returned an invalid checkout session', 502);
+      }
+
+      order.stripeSessionId = session.id;
+      const orders = await readLatestFile(bucket, 'cm_orders');
+      await writeValue(bucket, 'cm_orders', [
+        order,
+        ...(Array.isArray(orders) ? orders : [])
+      ]);
+      return jsonResponse(201, { id: session.id, url: session.url });
+    } catch (error) {
+      if (error instanceof CheckoutError) {
+        return jsonResponse(error.statusCode, { error: error.message });
+      }
+      console.error('POST /api/checkout/sessions failed:', error);
+      return jsonResponse(500, { error: 'Could not start checkout' });
+    }
+  }
+
+  const checkoutSessionMatch = routePath.match(/^\/checkout\/sessions\/([^/]+)$/);
+  if (checkoutSessionMatch && event.httpMethod === 'GET') {
+    const customerId = customerIdFromEvent(event);
+    if (!customerId) return jsonResponse(401, { error: 'Sign in to view this order' });
+
+    try {
+      const sessionId = checkoutSessionMatch[1];
+      const bucket = await getBucket();
+      const orders = await readLatestFile(bucket, 'cm_orders');
+      const order = Array.isArray(orders)
+        ? orders.find((item) => item.stripeSessionId === sessionId
+          && item.customerId === customerId)
+        : null;
+      if (!order) return jsonResponse(404, { error: 'Checkout order was not found' });
+
+      const session = await stripeRequest(`checkout/sessions/${encodeURIComponent(sessionId)}`);
+      if (session.metadata?.customerId !== customerId) {
+        return jsonResponse(403, { error: 'This checkout belongs to another customer' });
+      }
+      if (!isSuccessfulCheckout(session)) {
+        return jsonResponse(200, { status: session.payment_status || 'pending' });
+      }
+      const completedOrder = await fulfillStripeCheckout(bucket, session);
+      return jsonResponse(200, {
+        status: 'paid',
+        order: {
+          id: completedOrder.id,
+          items: completedOrder.items.map(({ templateId, title }) => ({ templateId, title }))
+        }
+      });
+    } catch (error) {
+      if (error instanceof CheckoutError) {
+        return jsonResponse(error.statusCode, { error: error.message });
+      }
+      console.error('GET /api/checkout/sessions/:id failed:', error);
+      return jsonResponse(500, { error: 'Could not verify checkout payment' });
     }
   }
 

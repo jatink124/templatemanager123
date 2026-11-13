@@ -28,6 +28,9 @@
             <button id="cart-btn" class="bg-brand hover:bg-brand/90 text-white font-semibold px-4 py-2 rounded-lg text-[13px] transition-colors shadow-sm flex items-center gap-1.5">
                 Add to Cart <i class="ph-bold ph-shopping-cart text-[15px]"></i>
             </button>
+            <a href="index.html?cart=1" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50">
+                View Cart
+            </a>
         </div>
     </header>
 
@@ -130,8 +133,24 @@
                 document.title = t.title + " - Live Preview";
                 document.getElementById('preview-title').textContent = t.title;
 
+                const cartButton = document.getElementById('cart-btn');
+                if (!Store.template(String(t.id))) {
+                    cartButton.disabled = true;
+                    cartButton.textContent = 'Preview Only';
+                    cartButton.title = 'This demo template is not available for purchase';
+                    cartButton.classList.add('cursor-not-allowed', 'opacity-60');
+                }
+
                 document.getElementById('cart-btn').addEventListener('click', () => {
-                    Store.toast('"' + t.title + '" added to your cart!');
+                    try {
+                        const added = Store.addToCart(String(t.id));
+                        cartButton.innerHTML = `${added ? 'Added to Cart' : 'View in Cart'} <i class="ph-bold ph-check text-[15px]"></i>`;
+                        Store.toast(added
+                            ? '"' + t.title + '" added to your cart!'
+                            : '"' + t.title + '" is already in your cart.');
+                    } catch (error) {
+                        Store.toast(error.message);
+                    }
                 });
 
                 // Scenario A: The template has a ZIP file uploaded

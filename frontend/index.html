@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TemplateHub – Beautiful Templates for Every Business</title>
     <meta name="description" content="Modern, customizable and ready-to-use website templates. Preview, customize and download — all in one place.">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,64 +19,50 @@
         }
     </script>
     <style>
-        body { background-color: #F8FAFC; }
+        body { background-color: #F8FAFC; -webkit-tap-highlight-color: transparent; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @media (max-width: 1023px) {
-            #store-sidebar {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                align-content: start;
-            }
-            #store-sidebar > div:first-child { grid-column: 1 / -1; }
-            #sidebar-categories {
-                flex-direction: row;
-                overflow-x: auto;
-                padding-bottom: 4px;
-            }
-            #sidebar-categories > button {
-                width: auto;
-                flex: 0 0 auto;
-                white-space: nowrap;
-            }
-        }
     </style>
 </head>
 <body class="font-sans text-gray-800 antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen overflow-x-hidden">
 
-    <!-- ===================== Header ===================== -->
-    <header class="bg-white w-full border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 min-h-20 h-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:flex-nowrap md:py-0 md:gap-8">
+    <!-- ===================== Header (Style A + Burger) ===================== -->
+    <header class="bg-brand w-full sticky top-0 z-50 shadow-md">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 min-h-16 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 lg:flex-nowrap lg:py-3 lg:gap-8">
             
-            <!-- Logo -->
-            <a href="#" onclick="showHome(event)" class="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-gray-900 shrink-0">
-                <span class="bg-brand w-9 h-9 rounded-xl flex items-center justify-center text-white text-[20px] shadow-sm"><i class="ph-bold ph-diamonds-four"></i></span>
-                TemplateHub
-            </a>
-
-            <!-- Search Bar -->
-            <div class="order-3 md:order-none flex relative w-full max-w-none md:max-w-2xl md:mx-8">
-                <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
-                <input id="search" type="text" placeholder="Search templates (e.g. clinic, restaurant, law firm...)"
-                    class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-11 pr-20 py-3 text-[14px] text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-brand/30 focus:ring-4 focus:ring-brand/10 transition-all shadow-sm">
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[11px] font-bold text-gray-400 bg-white border border-gray-200 px-2 py-1 rounded-md shadow-sm">
-                    Ctrl K
-                </span>
+            <div class="flex items-center gap-3 shrink-0">
+                <!-- Mobile Burger Menu Button -->
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden text-white/90 hover:text-white p-1 -ml-1 transition-colors active:scale-95">
+                    <i class="ph-bold ph-list text-2xl"></i>
+                </button>
+                
+                <!-- Logo -->
+                <a href="#" onclick="showHome(event)" class="flex items-center gap-2 text-[20px] lg:text-[22px] font-extrabold tracking-tight text-white">
+                    <span class="bg-white/20 w-8 h-8 lg:w-9 lg:h-9 rounded-lg lg:rounded-xl flex items-center justify-center text-white text-[18px] lg:text-[20px] backdrop-blur-sm"><i class="ph-bold ph-diamonds-four"></i></span>
+                    <span class="hidden sm:inline">TemplateHub</span>
+                </a>
             </div>
 
-            <!-- Actions -->
-            <div class="flex items-center gap-3 sm:gap-6 shrink-0">
-                <button type="button" aria-label="Favorites" onclick="openCustomerArea('favorites')" class="flex items-center gap-2 text-[14px] font-semibold text-gray-600 hover:text-gray-900 transition-colors">
-                    <i class="ph ph-heart text-2xl text-gray-400"></i> <span class="hidden sm:inline">Favorites</span>
+            <!-- Search Bar -->
+            <div class="order-3 lg:order-none flex relative w-full lg:max-w-2xl lg:mx-8 pb-1 lg:pb-0">
+                <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg lg:-mt-0 -mt-0.5"></i>
+                <input id="search" type="text" placeholder="Search templates..."
+                    class="w-full bg-white border-none rounded-xl pl-11 pr-4 py-2.5 lg:py-3 text-[14px] text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-white/30 transition-all shadow-sm">
+            </div>
+
+            <!-- Actions (Desktop Only) -->
+            <div class="hidden lg:flex items-center gap-6 shrink-0 ml-auto">
+                <button type="button" aria-label="Favorites" onclick="openCustomerArea('favorites')" class="flex items-center gap-2 text-[14px] font-semibold text-white/90 hover:text-white transition-colors">
+                    <i class="ph ph-heart text-2xl"></i> Favorites
                 </button>
-                <button type="button" aria-label="Cart" onclick="openCustomerArea('cart')" class="flex items-center gap-2 text-[14px] font-semibold text-gray-600 hover:text-gray-900 transition-colors relative">
+                <button type="button" aria-label="Cart" onclick="openCustomerArea('cart')" class="flex items-center gap-2 text-[14px] font-semibold text-white/90 hover:text-white transition-colors relative">
                     <div class="relative">
-                        <i class="ph ph-shopping-cart text-2xl text-gray-400"></i>
-                        <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-brand text-white text-[10px] font-bold min-w-4 h-4 px-1 rounded-full flex items-center justify-center border-2 border-white box-content">0</span>
+                        <i class="ph ph-shopping-cart text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold min-w-4 h-4 px-1 rounded-full flex items-center justify-center border-2 border-brand box-content">0</span>
                     </div>
-                    <span class="hidden sm:inline">Cart</span>
+                    Cart
                 </button>
-                <a href="dashboard.html" class="w-10 h-10 rounded-full bg-brand/10 text-brand flex items-center justify-center text-[14px] font-bold ml-2 hover:bg-brand/20 transition-colors border border-brand/20">
+                <a href="dashboard.html" class="w-10 h-10 rounded-full bg-white text-brand flex items-center justify-center text-[14px] font-bold ml-2 hover:bg-gray-50 shadow-sm">
                     JK
                 </a>
             </div>
@@ -84,225 +70,131 @@
     </header>
 
     <!-- ===================== Main Content Wrapper ===================== -->
-    <div id="home-main" class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col lg:flex-row items-start gap-6 lg:gap-8 flex-grow">
+    <div id="home-main" class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-8 flex flex-col lg:flex-row-reverse items-start gap-6 lg:gap-8 flex-grow">
         
-        <!-- ===================== Left Sidebar ===================== -->
-        <aside id="store-sidebar" class="w-full lg:w-64 lg:shrink-0 flex flex-col lg:gap-8 gap-4 lg:sticky lg:top-28 lg:h-[calc(100vh-8rem)] lg:overflow-y-auto no-scrollbar lg:pb-8">
+       <!-- Mobile Sidebar Backdrop -->
+        <div id="mobile-menu-backdrop" class="fixed inset-0 bg-gray-900/50 z-[90] hidden lg:hidden backdrop-blur-sm transition-opacity" onclick="toggleMobileMenu()"></div>
+        
+        <!-- ===================== Right Sidebar (Mobile Drawer & Desktop Sticky) ===================== -->
+        <aside id="store-sidebar" class="fixed inset-y-0 right-0 z-[100] w-72 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto lg:shadow-none lg:w-64 lg:shrink-0 flex flex-col gap-6 lg:gap-8 lg:sticky lg:top-28 lg:h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar p-6 lg:p-0">
             
+            <!-- Mobile Drawer Header -->
+            <div class="flex items-center justify-between lg:hidden border-b border-gray-100 pb-4 mb-2">
+                <span class="font-extrabold text-gray-900 text-lg">Filters</span>
+                <button onclick="toggleMobileMenu()" class="text-gray-400 hover:text-gray-900 bg-gray-50 p-2 rounded-lg">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Sort By (Moved to Burger Menu) -->
+            <div class="w-full">
+                <h3 class="font-bold text-gray-900 mb-3 px-1 lg:px-2 text-[15px] lg:text-base">Sort By</h3>
+                <div class="px-1 lg:px-2 mb-4">
+                    <div class="relative w-full">
+                        <select id="sort-dropdown" class="w-full appearance-none bg-white border border-gray-200 rounded-lg pl-3 pr-8 py-2.5 text-[14px] font-bold text-gray-800 shadow-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand cursor-pointer">
+                            <option value="popular">Most Popular</option>
+                            <option value="latest">Newest First</option>
+                            <option value="trending">Trending Now</option>
+                        </select>
+                        <i class="ph-bold ph-caret-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
             <!-- Categories Navigation -->
-            <div>
-                <h3 class="font-bold text-gray-900 mb-4 px-2">Categories</h3>
-                <nav id="sidebar-categories" class="flex flex-col">
+            <div class="w-full">
+                <h3 class="font-bold text-gray-900 mb-3 px-1 lg:px-2 text-[15px] lg:text-base">Categories</h3>
+                <nav id="sidebar-categories" class="flex flex-col gap-1 lg:gap-1.5">
                     <!-- Populated dynamically by JavaScript -->
                 </nav>
             </div>
 
             <!-- Price Filters -->
-            <div>
-                <h3 class="font-bold text-gray-900 mb-4 px-2">Price</h3>
-                <div class="flex flex-col gap-3 px-2">
-                    <label class="flex items-center justify-between group cursor-pointer">
-                        <div class="flex items-center gap-3">
-                            <input type="checkbox" id="price-all" checked onclick="filterByPrice('all')" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">All</span>
-                        </div>
-                        <span id="count-all" class="text-[13px] text-gray-400">0</span>
+            <div class="w-full">
+                <h3 class="font-bold text-gray-900 mb-3 px-1 lg:px-2 text-[15px] lg:text-base">Price</h3>
+                <div class="flex flex-col gap-2 px-1 lg:px-2">
+                    <label class="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors -ml-2">
+                        <input type="checkbox" id="price-all" checked onclick="filterByPrice('all')" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900 flex-1">All</span>
+                        <span id="count-all" class="text-[12px] text-gray-400">0</span>
                     </label>
-                    <label class="flex items-center justify-between group cursor-pointer">
-                        <div class="flex items-center gap-3">
-                            <input type="checkbox" id="price-free" onclick="filterByPrice('free')" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">Free</span>
-                        </div>
-                        <span id="count-free" class="text-[13px] text-gray-400">0</span>
+                    <label class="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors -ml-2">
+                        <input type="checkbox" id="price-free" onclick="filterByPrice('free')" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900 flex-1">Free</span>
+                        <span id="count-free" class="text-[12px] text-gray-400">0</span>
                     </label>
-                    <label class="flex items-center justify-between group cursor-pointer">
-                        <div class="flex items-center gap-3">
-                            <input type="checkbox" id="price-premium" onclick="filterByPrice('premium')" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">Premium</span>
-                        </div>
-                        <span id="count-premium" class="text-[13px] text-gray-400">0</span>
+                    <label class="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors -ml-2">
+                        <input type="checkbox" id="price-premium" onclick="filterByPrice('premium')" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900 flex-1">Premium</span>
+                        <span id="count-premium" class="text-[12px] text-gray-400">0</span>
                     </label>
                 </div>
             </div>
 
             <!-- Feature Filters -->
-            <div>
-                <h3 class="font-bold text-gray-900 mb-4 px-2">Features</h3>
-                <div class="flex flex-col gap-3 px-2">
-                    <label class="flex items-center gap-3 group cursor-pointer">
+            <div class="w-full">
+                <h3 class="font-bold text-gray-900 mb-3 px-1 lg:px-2 text-[15px] lg:text-base">Features</h3>
+                <div class="flex flex-col gap-2 px-1 lg:px-2">
+                    <label class="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors -ml-2">
                         <input type="checkbox" value="responsive" onchange="toggleFeature(this)" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
                         <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">Responsive</span>
                     </label>
-                    <label class="flex items-center gap-3 group cursor-pointer">
+                    <label class="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors -ml-2">
                         <input type="checkbox" value="seo" onchange="toggleFeature(this)" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
                         <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">SEO Optimized</span>
                     </label>
-                    <label class="flex items-center gap-3 group cursor-pointer">
+                    <label class="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors -ml-2">
                         <input type="checkbox" value="customize" onchange="toggleFeature(this)" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
                         <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">Easy to Customize</span>
-                    </label>
-                    <label class="flex items-center gap-3 group cursor-pointer">
-                        <input type="checkbox" value="ecommerce" onchange="toggleFeature(this)" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">E-commerce Ready</span>
-                    </label>
-                    <label class="flex items-center gap-3 group cursor-pointer">
-                        <input type="checkbox" value="booking" onchange="toggleFeature(this)" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">Booking System</span>
-                    </label>
-                    <label class="flex items-center gap-3 group cursor-pointer">
-                        <input type="checkbox" value="multipage" onchange="toggleFeature(this)" class="w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-gray-900">Multi-page</span>
                     </label>
                 </div>
             </div>
         </aside>
 
-        <!-- ===================== Right Content (Banner + Grid) ===================== -->
+        <!-- ===================== Left Content (Grid) ===================== -->
         <main class="flex-1 w-full min-w-0 flex flex-col">
             
-            <!-- Redesigned Hero Banner -->
-            <section id="hero-banner" class="relative w-full bg-gradient-to-r from-[#F0F5FF] to-[#E2EEFF] rounded-2xl border border-blue-100 p-5 sm:p-8 lg:p-10 mb-8 flex flex-col 2xl:flex-row items-center justify-between overflow-hidden transition-all duration-300">
-                
-                <!-- Left Content (Text) -->
-                <div class="relative z-10 w-full xl:max-w-[480px] pb-6 2xl:pb-0">
-                    <span class="inline-flex items-center bg-blue-100/80 text-brand text-[13px] font-bold px-4 py-1.5 rounded-full mb-5 tracking-wide shadow-sm border border-blue-200">
-                        Professional Website Templates
-                    </span>
-                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B1120] tracking-tight leading-[1.1] mb-5 drop-shadow-sm">
-                        Beautiful Templates for<br>Every Business
-                    </h1>
-                    <p class="text-[15px] text-gray-600 font-medium mb-8 max-w-md leading-relaxed">
-                        Modern, customizable and ready-to-use website templates. Preview, customize and download — all in one place.
-                    </p>
-                    
-                    <!-- Feature Pills Row -->
-                    <div class="flex flex-wrap gap-y-3 gap-x-3 text-[12px] font-bold text-gray-700">
-                        <div class="flex items-center gap-1.5 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-gray-100"><i class="ph-fill ph-check-circle text-[#10B981] text-[16px]"></i> Free & Premium Templates</div>
-                        <div class="flex items-center gap-1.5 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-gray-100"><i class="ph-fill ph-check-circle text-[#10B981] text-[16px]"></i> Easy to Customize</div>
-                        <div class="flex items-center gap-1.5 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-gray-100"><i class="ph-fill ph-check-circle text-[#10B981] text-[16px]"></i> Modern & Responsive</div>
-                        <div class="flex items-center gap-1.5 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-gray-100"><i class="ph-fill ph-check-circle text-[#10B981] text-[16px]"></i> No Domain Needed</div>
-                    </div>
-                </div>
-
-                <!-- Right Content (Laptop + Card + Arrow completely contained) -->
-                <div class="relative z-10 w-full 2xl:w-[750px] h-auto sm:h-[450px] flex flex-col sm:block items-center">
-                    
-                    <!-- Laptop Image -->
-                    <div class="sm:absolute left-0 top-1/2 sm:-translate-y-1/2 w-[90%] sm:w-[450px] z-10">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800" alt="Devices Mockup" class="w-full object-cover rounded-xl shadow-[0_15px_30px_-10px_rgba(0,0,0,0.3)] border-[6px] border-white bg-white">
-                    </div>
-
-                    <!-- White Features Box (Overlaps laptop) -->
-                    <div class="sm:absolute right-0 2xl:right-[150px] top-1/2 sm:-translate-y-1/2 z-20 bg-white/95 backdrop-blur rounded-[20px] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] p-5 sm:p-6 w-[90%] sm:w-[280px] border border-gray-100 flex flex-col gap-4 mt-6 sm:mt-0">
-                        <div class="flex items-start gap-4">
-                            <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-brand shrink-0"><i class="ph-bold ph-desktop text-lg"></i></div>
-                            <div class="pt-0.5"><h4 class="font-bold text-gray-900 text-[13px] mb-0.5">Live Preview</h4><p class="text-[11px] text-gray-400 font-medium leading-tight">See how it looks on mobile</p></div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-brand shrink-0"><i class="ph-bold ph-pencil-simple text-lg"></i></div>
-                            <div class="pt-0.5"><h4 class="font-bold text-gray-900 text-[13px] mb-0.5">Customize Online</h4><p class="text-[11px] text-gray-400 font-medium leading-tight">Change colors, fonts</p></div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#ECFDF5] flex items-center justify-center text-[#10B981] shrink-0"><i class="ph-bold ph-download-simple text-lg"></i></div>
-                            <div class="pt-0.5"><h4 class="font-bold text-gray-900 text-[13px] mb-0.5">Download Files</h4><p class="text-[11px] text-gray-400 font-medium leading-tight">Get clean source code</p></div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#FEF2F2] flex items-center justify-center text-[#EF4444] shrink-0"><i class="ph-bold ph-heart text-lg"></i></div>
-                            <div class="pt-0.5"><h4 class="font-bold text-gray-900 text-[13px] mb-0.5">Save to Favorites</h4><p class="text-[11px] text-gray-400 font-medium leading-tight">Keep for later</p></div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#F5F3FF] flex items-center justify-center text-[#8B5CF6] shrink-0"><i class="ph-bold ph-scales text-lg"></i></div>
-                            <div class="pt-0.5"><h4 class="font-bold text-gray-900 text-[13px] mb-0.5">Compare Templates</h4><p class="text-[11px] text-gray-400 font-medium leading-tight">Compare designs side by side</p></div>
-                        </div>
-                    </div>
-
-                    <!-- Hand-drawn arrow & text contained safely on far right -->
-                    <div class="absolute right-4 top-[20%] w-[130px] hidden 2xl:flex flex-col items-center gap-1 z-20 pointer-events-none">
-                        <p class="text-brand text-[12px] font-bold text-center leading-snug" style="font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;">Key features before buying domain & hosting</p>
-                        <svg width="45" height="40" viewBox="0 0 54 43" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-brand mr-4 mt-1">
-                            <path d="M52.5 1.5C52.5 1.5 40 10.5 35 23.5C31.42 32.793 25.5 37 17 38.5C9.554 39.813 1.5 38.5 1.5 38.5M1.5 38.5L8.5 31.5M1.5 38.5L8.5 41.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-
-                </div>
-            </section>
-
             <!-- Sort Toolbar & Pills -->
-            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-8 border-b border-gray-200 pb-6">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 lg:gap-6 mb-6 lg:mb-8 border-b border-gray-200 pb-4 lg:pb-6">
                 <!-- Dynamic Pills Container -->
-                <div class="flex items-center gap-3 overflow-x-auto no-scrollbar" id="filter-pills">
+                <div class="flex items-center gap-2 lg:gap-3 overflow-x-auto no-scrollbar w-full" id="filter-pills">
                     <!-- Javascript populates pills here -->
-                </div>
-
-                <!-- Sort & List Views -->
-                <div class="flex items-center gap-4 shrink-0">
-                    <div class="flex items-center gap-2">
-                        <span class="text-[13px] font-medium text-gray-500">Sort by:</span>
-                        <div class="relative">
-                            <select id="sort-dropdown" class="appearance-none bg-white border border-gray-200 rounded-lg pl-4 pr-10 py-2.5 text-[14px] font-bold text-gray-800 shadow-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand cursor-pointer">
-                                <option value="popular">Most Popular</option>
-                                <option value="latest">Newest First</option>
-                                <option value="trending">Trending Now</option>
-                            </select>
-                            <i class="ph-bold ph-caret-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
-                        </div>
-                    </div>
-                    <div class="flex items-center bg-white p-1 rounded-lg border border-gray-200 shadow-sm hidden sm:flex">
-                        <button class="w-9 h-9 rounded-md bg-blue-50 text-brand shadow-sm flex items-center justify-center"><i class="ph-bold ph-squares-four text-xl"></i></button>
-                        <button class="w-9 h-9 rounded-md text-gray-400 hover:text-gray-900 flex items-center justify-center transition-colors"><i class="ph-bold ph-list text-xl"></i></button>
-                    </div>
                 </div>
             </div>
 
             <!-- Templates Grid -->
-            <div id="grid" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 mb-16"></div>
+            <div id="grid" class="grid gap-5 sm:gap-6 sm:grid-cols-2 xl:grid-cols-3 mb-16"></div>
 
+            <!-- Mobile Bottom Nav (Style A) -->
+            <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex items-center justify-around py-3 z-40 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+                <a href="#" onclick="showHome(event)" class="text-brand flex flex-col items-center gap-1"><i class="ph-fill ph-house text-2xl"></i></a>
+                <a href="#" onclick="toggleMobileMenu()" class="text-gray-400 hover:text-gray-600 flex flex-col items-center gap-1"><i class="ph ph-faders text-2xl"></i></a>
+                <a href="#" onclick="openCustomerArea('favorites')" class="text-gray-400 hover:text-gray-600 flex flex-col items-center gap-1"><i class="ph ph-heart text-2xl"></i></a>
+                <a href="#" onclick="openCustomerArea('cart')" class="text-gray-400 hover:text-gray-600 flex flex-col items-center gap-1 relative">
+                    <i class="ph ph-shopping-cart text-2xl"></i>
+                    <span id="nav-cart-count" class="absolute -top-1 -right-2 bg-red-500 text-white text-[10px] font-bold min-w-4 h-4 px-1 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                </a>
+                <a href="dashboard.html" class="text-gray-400 hover:text-gray-600 flex flex-col items-center gap-1"><i class="ph ph-user text-2xl"></i></a>
+            </nav>
         </main>
     </div>
 
-    <!-- ===================== Bottom Features Banner ===================== -->
-    <div id="bottom-banner" class="mt-auto bg-white border-t border-gray-200 py-6">
-        <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 flex flex-col xl:flex-row items-center justify-between gap-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 flex-grow">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 border border-gray-100 shrink-0"><i class="ph-bold ph-heart text-2xl"></i></div>
-                    <div><h4 class="font-bold text-gray-900 text-[14px]">Save Favorites</h4><p class="text-[12px] text-gray-500">Keep templates for later</p></div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 border border-gray-100 shrink-0"><i class="ph-bold ph-scales text-2xl"></i></div>
-                    <div><h4 class="font-bold text-gray-900 text-[14px]">Compare Templates</h4><p class="text-[12px] text-gray-500">Compare up to 3 templates</p></div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 border border-gray-100 shrink-0"><i class="ph-bold ph-palette text-2xl"></i></div>
-                    <div><h4 class="font-bold text-gray-900 text-[14px]">Live Customizer (Demo)</h4><p class="text-[12px] text-gray-500">Try colors, fonts, and content</p></div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 border border-gray-100 shrink-0"><i class="ph-bold ph-file-arrow-down text-2xl"></i></div>
-                    <div><h4 class="font-bold text-gray-900 text-[14px]">Download Sample Files</h4><p class="text-[12px] text-gray-500">See folder structure before purchase</p></div>
-                </div>
-            </div>
-            <button class="shrink-0 w-full xl:w-auto bg-brand hover:bg-brand/90 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
-                Get Started for Free <i class="ph-bold ph-arrow-right text-lg"></i>
-            </button>
-        </div>
-    </div>
-
     <!-- ===================== Detail View (Hidden by Default) ===================== -->
-    <main id="detail-view" class="hidden max-w-[1200px] w-full mx-auto px-6 py-12 flex-grow">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div>
-                <h2 class="text-[28px] font-bold text-gray-900 tracking-tight">Template Detail</h2>
-                <p class="text-gray-500 mt-1">Everything you need to know in one place.</p>
-            </div>
-            <button onclick="showHome(event)" class="text-brand font-semibold hover:text-brand/80 flex items-center gap-1 transition-colors">
-                <i class="ph-bold ph-arrow-left"></i> Back to Templates
+    <main id="detail-view" class="hidden max-w-[1200px] w-full mx-auto px-4 lg:px-6 py-6 lg:py-12 flex-grow">
+        <div class="flex items-center justify-between gap-4 mb-6">
+            <button onclick="showHome(event)" class="text-brand font-semibold hover:text-brand/80 flex items-center gap-1 transition-colors active:scale-95 bg-blue-50 px-3 py-1.5 rounded-lg lg:bg-transparent lg:px-0 lg:py-0">
+                <i class="ph-bold ph-arrow-left"></i> <span class="text-[13px] lg:text-base">Back</span>
             </button>
+            <div class="hidden lg:block">
+                <h2 class="text-[28px] font-bold text-gray-900 tracking-tight">Template Detail</h2>
+            </div>
         </div>
         <div id="detail-content"></div>
     </main>
 
+    <!-- ===================== Authentication / Checkout Modal ===================== -->
     <div id="customer-auth-modal" class="hidden fixed inset-0 z-[10001] bg-gray-950/60 backdrop-blur-sm p-4 flex items-center justify-center" role="presentation" onclick="if(event.target === this) closeCustomerArea()">
-        <section class="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="customer-auth-title">
+        <section class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-7 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="customer-auth-title">
             <button type="button" onclick="closeCustomerArea()" aria-label="Close" class="absolute right-4 top-4 rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700">
                 <i class="ph-bold ph-x text-lg"></i>
             </button>
@@ -351,6 +243,7 @@
             <div id="customer-account-view" class="hidden">
                 <p id="customer-account-label" class="mb-4 text-sm text-gray-600"></p>
                 <div id="customer-area-content"></div>
+                <p id="customer-area-error" class="hidden mt-3 text-sm text-red-600" role="alert"></p>
                 <button id="customer-logout" type="button" class="mt-5 w-full rounded-lg border border-gray-200 px-4 py-2.5 font-semibold text-gray-700 hover:bg-gray-50">Sign out</button>
             </div>
         </section>
@@ -360,6 +253,8 @@
     <script src="config.js"></script>
     <script src="store.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <!-- ===================== UI / Rendering Script (Mobile Optimized) ===================== -->
     <script>
 (function () {
     let query = "";
@@ -388,23 +283,14 @@
         return published.length ? published : mockTemplates;
     }
 
-    // --- WhatsApp Pre-filled Message Helper ---
     function getWhatsAppConfig(templateTitle, extraDetails = "") {
         const settings = (typeof Store !== 'undefined' && Store.settings) ? Store.settings() : {};
         const rawPhone = settings.phone || "+919779127286";
         const cleanPhone = rawPhone.replace(/\D/g, "");
-        
         const rawTemplateMsg = settings.whatsappMessage || "Hi! I'm interested in using the {title} template";
         let finalMessage = rawTemplateMsg.replace(/\{title\}/gi, templateTitle || "Website");
-        
-        if (extraDetails) {
-            finalMessage += "\n\n" + extraDetails;
-        }
-
-        const url = cleanPhone 
-            ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(finalMessage)}`
-            : `https://wa.me/?text=${encodeURIComponent(finalMessage)}`;
-
+        if (extraDetails) finalMessage += "\n\n" + extraDetails;
+        const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(finalMessage)}` : `https://wa.me/?text=${encodeURIComponent(finalMessage)}`;
         return { url, finalMessage, rawPhone };
     }
 
@@ -416,52 +302,50 @@
         window.open(url, '_blank', 'noopener,noreferrer');
     };
 
+    window.addTemplateToCart = function(id, event, buyNow = false) {
+        if (event) event.stopPropagation();
+        try {
+            const added = Store.addToCart(String(id));
+            const template = Store.template(String(id));
+            Store.toast(added ? `"${template.title}" added to your cart` : `"${template.title}" is already in your cart`);
+            if (buyNow) window.openCustomerArea('cart');
+        } catch (error) {
+            Store.toast(error.message);
+        }
+    };
+
+    window.buyTemplateNow = function(id, event) {
+        window.addTemplateToCart(id, event, true);
+    };
+
     function visible() {
         let list = getAllTemplates();
-
         if (query) {
             const q = query.toLowerCase();
-            list = list.filter(t =>
-                t.title.toLowerCase().includes(q) ||
-                (t.category || "").toLowerCase().includes(q) ||
-                (t.description || "").toLowerCase().includes(q)
-            );
+            list = list.filter(t => t.title.toLowerCase().includes(q) || (t.category || "").toLowerCase().includes(q) || (t.description || "").toLowerCase().includes(q));
         }
-
-        if (activeCategory !== 'all') {
-            list = list.filter(t => (t.category || '').toLowerCase() === activeCategory.toLowerCase());
-        }
-
-        let priceTarget = activePrice;
-        if (activeFilterType === 'price') { priceTarget = activeFilterValue; }
+        if (activeCategory !== 'all') list = list.filter(t => (t.category || '').toLowerCase() === activeCategory.toLowerCase());
         
-        if (priceTarget === 'free') list = list.filter(t => t.price === 0 || t.badge === 'Free');
-        if (priceTarget === 'premium') list = list.filter(t => t.price > 0 || t.badge === 'Premium');
-
-        if (activeFeatures.length > 0) {
-            list = list.filter(t => {
-                const tFeatures = t.features || []; 
-                return activeFeatures.every(f => tFeatures.includes(f));
-            });
-        }
+        let priceTarget = activePrice;
+        if (activeFilterType === 'price') priceTarget = activeFilterValue;
+        if (priceTarget === 'free') list = list.filter(t => Number(t.price) === 0);
+        if (priceTarget === 'premium') list = list.filter(t => Number(t.price) > 0);
+        
+        if (activeFeatures.length > 0) list = list.filter(t => activeFeatures.every(f => (t.features || []).includes(f)));
 
         let sortMode = activeSort;
-        if (activeFilterType === 'sort') { sortMode = activeFilterValue; }
-        
+        if (activeFilterType === 'sort') sortMode = activeFilterValue;
         switch (sortMode) {
             case 'latest': list.sort((a, b) => Number(b.id) - Number(a.id)); break;
             case 'trending': list.sort((a, b) => (b.downloads || 0) - (a.downloads || 0)); break;
-            case 'popular':
-            default: list.sort((a, b) => (b.rating || 5) - (a.rating || 5)); break;
+            case 'popular': default: list.sort((a, b) => (b.rating || 5) - (a.rating || 5)); break;
         }
-
         return list;
     }
 
     window.setFilter = function(type, value) {
         activeFilterType = type;
         activeFilterValue = value;
-        
         if (type === 'price' || type === 'all') {
             activePrice = value;
             document.getElementById('price-all').checked = (value === 'all');
@@ -472,7 +356,6 @@
             activeSort = value;
             document.getElementById('sort-dropdown').value = value;
         }
-
         renderPills();
         render();
     };
@@ -482,18 +365,14 @@
         document.getElementById('price-all').checked = (val === 'all');
         document.getElementById('price-free').checked = (val === 'free');
         document.getElementById('price-premium').checked = (val === 'premium');
-        
         if (val === 'all') setFilter('all', 'all');
         if (val === 'free') setFilter('price', 'free');
         if (val === 'premium') setFilter('price', 'premium');
     };
 
     window.toggleFeature = function(el) {
-        if (el.checked) {
-            if (!activeFeatures.includes(el.value)) activeFeatures.push(el.value);
-        } else {
-            activeFeatures = activeFeatures.filter(f => f !== el.value);
-        }
+        if (el.checked) { if (!activeFeatures.includes(el.value)) activeFeatures.push(el.value); } 
+        else { activeFeatures = activeFeatures.filter(f => f !== el.value); }
         render();
     };
 
@@ -503,16 +382,13 @@
             { id: 'free', type: 'price', label: 'Free', icon: 'ph-gift' },
             { id: 'premium', type: 'price', label: 'Premium', icon: 'ph-crown' },
             { id: 'new', type: 'sort', label: 'New', icon: 'ph-sparkle' },
-            { id: 'popular', type: 'sort', label: 'Popular', icon: 'ph-fire' },
-            { id: 'trending', type: 'sort', label: 'Trending', icon: 'ph-trend-up' }
+            { id: 'popular', type: 'sort', label: 'Popular', icon: 'ph-fire' }
         ];
-
         const container = document.getElementById("filter-pills");
         if (container) {
             let html = ``;
             corePills.forEach(p => {
                 const isActive = (activeFilterType === p.type && activeFilterValue === p.id) || (activeFilterType === 'all' && p.id === 'all');
-                
                 let colors = "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50";
                 if (isActive) {
                     if (p.id === 'all') colors = "bg-brand text-white border border-brand";
@@ -520,18 +396,9 @@
                     else if (p.id === 'premium') colors = "bg-blue-50 text-brand border border-blue-200";
                     else if (p.id === 'new') colors = "bg-orange-50 text-orange-600 border border-orange-200";
                     else if (p.id === 'popular') colors = "bg-red-50 text-red-600 border border-red-200";
-                    else if (p.id === 'trending') colors = "bg-purple-50 text-purple-600 border border-purple-200";
-                } else {
-                    if (p.id === 'free') colors += " hover:text-green-600 hover:border-green-200";
-                    else if (p.id === 'premium') colors += " hover:text-brand hover:border-blue-200";
-                    else if (p.id === 'new') colors += " hover:text-orange-600 hover:border-orange-200";
-                    else if (p.id === 'popular') colors += " hover:text-red-600 hover:border-red-200";
-                    else if (p.id === 'trending') colors += " hover:text-purple-600 hover:border-purple-200";
-                    else colors += " hover:text-brand hover:border-brand/30";
                 }
-
-                html += `<button onclick="setFilter('${p.type}', '${p.id}')" class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold transition-all shadow-sm ${colors}">
-                    <i class="ph-bold ${p.icon} text-lg"></i> ${escapeHTML(p.label)}
+                html += `<button onclick="setFilter('${p.type}', '${p.id}')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 lg:px-4 lg:py-2 rounded-full text-[12px] lg:text-[13px] font-bold transition-all shadow-sm active:scale-95 ${colors}">
+                    <i class="ph-bold ${p.icon} text-base lg:text-lg"></i> ${escapeHTML(p.label)}
                 </button>`;
             });
             container.innerHTML = html;
@@ -539,82 +406,64 @@
     }
 
     function escapeHTML(str) {
-        return (str || '').replace(/[&<>'"]/g, tag => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-        }[tag] || tag));
+        return (str || '').replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
     }
 
     function card(t) {
-        const isFree = t.price === 0 || t.badge === 'Free';
+        const isFree = Number(t.price) === 0;
+        const isAvailable = Boolean(Store.template(t.id));
         const badgeHtml = isFree 
-            ? `<span class="bg-green-50 text-green-600 text-[11px] font-bold px-3 py-1.5 rounded-md tracking-wide">Free</span>`
-            : `<span class="bg-blue-50 text-brand text-[11px] font-bold px-3 py-1.5 rounded-md tracking-wide">Premium</span>`;
+            ? `<span class="bg-purple-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm tracking-wide">Free</span>`
+            : `<span class="bg-brand text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm tracking-wide">Pro</span>`;
+
+        const ratingHtml = `<div class="flex text-yellow-400 text-[12px]"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i></div>`;
 
         return `
-        <article class="bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden cursor-pointer border-b border-gray-100" onclick="showDetail('${t.id}')">
-                <img src="${escapeHTML(t.image || 'https://via.placeholder.com/400x250')}" alt="${escapeHTML(t.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-all duration-300 p-2 pb-3">
+            <div class="relative aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden cursor-pointer mb-3" onclick="showDetail('${t.id}')">
+                <div class="absolute top-2 right-2 z-10">${badgeHtml}</div>
+                <img src="${escapeHTML(t.image || 'https://via.placeholder.com/400x300')}" alt="${escapeHTML(t.title)}" loading="lazy" class="w-full h-full object-cover">
             </div>
             
-            <div class="p-6 flex flex-col flex-grow">
-                <div class="flex items-center justify-between mb-4">
-                    ${badgeHtml}
-                    <button onclick="toggleGridLike(this, event, '${t.id}')" class="text-gray-400 hover:text-red-500 transition-colors" title="Add to Favorites">
-                        <i class="ph ph-heart text-[22px]"></i>
-                    </button>
-                </div>
+            <div class="px-2 flex flex-col flex-grow">
+                <h3 class="text-[15px] font-bold text-gray-900 leading-tight cursor-pointer hover:text-brand transition-colors mb-1 line-clamp-1" onclick="showDetail('${t.id}')">${escapeHTML(t.title)}</h3>
                 
-                <h3 class="text-[18px] font-extrabold text-gray-900 leading-tight cursor-pointer hover:text-brand transition-colors mb-1.5" onclick="showDetail('${t.id}')">${escapeHTML(t.title)}</h3>
-                <p class="text-[14px] text-gray-500 mb-8 line-clamp-2">${escapeHTML(t.description)}</p>
+                ${ratingHtml}
                 
-                <div class="grid grid-cols-2 gap-3 mt-auto">
-                    <a href="preview.html?id=${t.id}" target="_blank" class="flex items-center justify-center bg-white hover:bg-gray-50 text-gray-800 text-[14px] font-bold py-3 rounded-lg border border-gray-200 transition-colors shadow-sm">
-                        Preview
-                    </a>
-                    <button onclick="openWhatsAppWithTemplate('${t.id}', event)" class="flex items-center justify-center gap-1.5 bg-brand hover:bg-brand/90 text-white text-[14px] font-bold py-3 rounded-lg shadow-sm transition-colors">
-                        <i class="ph-bold ph-whatsapp-logo text-base"></i> Use Template
+                <div class="flex items-end justify-between mt-3">
+                    <div class="flex flex-col">
+                        <span class="text-[14px] font-extrabold text-gray-900">${isFree ? '$0.00' : escapeHTML(Store.money(t.price))}</span>
+                    </div>
+                    
+                    <button ${isAvailable ? `onclick="addTemplateToCart('${escapeHTML(String(t.id))}', event)"` : 'disabled'} class="bg-brand hover:bg-brand/90 disabled:bg-gray-300 text-white text-[12px] font-bold px-4 py-1.5 rounded-full shadow-sm transition-colors active:scale-95">
+                        Buy
                     </button>
                 </div>
             </div>
         </article>`;
     }
 
-    function render() {
-        const list = visible();
-        document.getElementById("grid").innerHTML = list.length
-            ? list.map(card).join("")
-            : `<div class="col-span-full bg-white border border-gray-200 rounded-2xl py-24 text-center shadow-sm">
-                   <div class="w-16 h-16 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-4"><i class="ph-bold ph-magnifying-glass text-2xl"></i></div>
-                   <h3 class="font-bold text-gray-900 text-xl mb-2">No templates found</h3>
-                   <p class="text-[15px] text-gray-500">Try selecting a different filter or search term.</p>
-               </div>`;
-
-        const banner = document.getElementById('hero-banner');
-        if (banner) {
-            const isFiltered = activeCategory !== 'all' || activePrice !== 'all' || query !== '' || activeFeatures.length > 0 || (activeFilterType !== 'all' && activeFilterType !== 'sort');
-            if (isFiltered) {
-                banner.classList.add('hidden');
-            } else {
-                banner.classList.remove('hidden');
-            }
+    // Burger Menu Logic
+    window.toggleMobileMenu = function() {
+        const sidebar = document.getElementById('store-sidebar');
+        const backdrop = document.getElementById('mobile-menu-backdrop');
+        if (sidebar.classList.contains('translate-x-full')) {
+            sidebar.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        } else {
+            sidebar.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+            document.body.style.overflow = '';
         }
-    }
-
-    window.filterByCategory = function(category) {
-        activeCategory = category;
-        renderCategories(); 
-        render();           
     };
 
     function renderCategories() {
         const allTemplates = getAllTemplates();
         const categoryMap = {};
-        
         allTemplates.forEach(t => {
             const catName = t.category || "Others";
-            if (!categoryMap[catName]) {
-                categoryMap[catName] = { name: catName, icon: "ph-folder" };
-            }
+            if (!categoryMap[catName]) categoryMap[catName] = { name: catName, icon: "ph-folder" };
         });
 
         const activeCats = Object.values(categoryMap).sort((a, b) => a.name.localeCompare(b.name));
@@ -623,9 +472,8 @@
         if (container) {
             const totalCount = allTemplates.length;
             const isAllActive = activeCategory === 'all';
-
-            let html = `<button onclick="filterByCategory('all')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[14px] ${isAllActive ? 'bg-brand/10 text-brand font-bold' : 'text-gray-700 font-medium hover:bg-gray-50'} transition-colors mb-1">
-                <div class="flex items-center gap-3"><i class="ph-bold ph-squares-four text-lg"></i> All Templates</div>
+            let html = `<button onclick="filterByCategory('all'); if(window.innerWidth < 1024) toggleMobileMenu();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[14px] ${isAllActive ? 'bg-brand/10 text-brand font-bold' : 'bg-transparent text-gray-700 font-medium hover:bg-gray-50'} transition-colors mb-1">
+                <div class="flex items-center gap-2"><i class="ph-bold ph-squares-four text-lg"></i> <span>All Templates</span></div>
                 <span class="text-xs ${isAllActive ? 'text-brand' : 'text-gray-400'}">${totalCount}</span>
             </button>`;
             
@@ -633,24 +481,32 @@
                 const isActive = activeCategory.toLowerCase() === c.name.toLowerCase();
                 const catCount = allTemplates.filter(t => (t.category || '').toLowerCase() === c.name.toLowerCase()).length;
                 const safeCatName = (c.name || '').replace(/'/g, "\\'");
-
-                html += `<button onclick="filterByCategory('${safeCatName}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[14px] ${isActive ? 'bg-brand/10 text-brand font-bold' : 'text-gray-700 font-medium hover:bg-gray-50'} transition-colors mb-1">
-                    <div class="flex items-center gap-3"><i class="ph ${escapeHTML(c.icon)} text-lg"></i> ${escapeHTML(c.name)}</div>
+                html += `<button onclick="filterByCategory('${safeCatName}'); if(window.innerWidth < 1024) toggleMobileMenu();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[14px] ${isActive ? 'bg-brand/10 text-brand font-bold' : 'bg-transparent text-gray-700 font-medium hover:bg-gray-50'} transition-colors mb-1">
+                    <div class="flex items-center gap-2"><i class="ph ${escapeHTML(c.icon)} text-lg"></i> <span>${escapeHTML(c.name)}</span></div>
                     <span class="text-xs ${isActive ? 'text-brand' : 'text-gray-400'}">${catCount}</span>
                 </button>`;
             });
             container.innerHTML = html;
-
-            const freeCount = allTemplates.filter(t => t.price === 0 || t.badge === 'Free').length;
-            const premiumCount = allTemplates.filter(t => t.price > 0 || t.badge === 'Premium').length;
-            
-            if (document.getElementById('count-free')) document.getElementById('count-free').textContent = freeCount;
-            if (document.getElementById('count-premium')) document.getElementById('count-premium').textContent = premiumCount;
-            if (document.getElementById('count-all')) document.getElementById('count-all').textContent = totalCount;
         }
     }
 
-    // --- Detail View Controls ---
+    function render() {
+        const list = visible();
+        document.getElementById("grid").innerHTML = list.length
+            ? list.map(card).join("")
+            : `<div class="col-span-full bg-white border border-gray-200 rounded-2xl py-20 text-center shadow-sm mx-2 lg:mx-0">
+                   <div class="w-16 h-16 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-4"><i class="ph-bold ph-magnifying-glass text-2xl"></i></div>
+                   <h3 class="font-bold text-gray-900 text-lg sm:text-xl mb-2">No templates found</h3>
+                   <p class="text-[14px] text-gray-500">Try selecting a different filter or search term.</p>
+               </div>`;
+    }
+
+    window.filterByCategory = function(category) {
+        activeCategory = category;
+        renderCategories(); 
+        render();           
+    };
+
     window.changeDetailImg = function(dir) {
         if (!window.currentGallery || window.currentGallery.length <= 1) return;
         window.currentImgIndex = (window.currentImgIndex + dir + window.currentGallery.length) % window.currentGallery.length;
@@ -666,240 +522,123 @@
     window.showDetail = function(id) {
         const list = getAllTemplates();
         const t = list.find(x => String(x.id) === String(id)) || list[0];
+        const isFree = Number(t.price) === 0;
 
         window.currentPreviewTemplate = t;
         window.currentGallery = [t.image, ...(t.gallery || [t.image, t.image, t.image])].filter(Boolean);
         window.currentImgIndex = 0;
 
         document.getElementById('home-main').classList.add('hidden');
-        document.getElementById('bottom-banner').classList.add('hidden');
         document.getElementById('detail-view').classList.remove('hidden');
 
-        const badgeHtml = t.price === 0 || t.badge === 'Free' 
-            ? `<span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded-md tracking-wide">Free</span>`
-            : `<span class="bg-blue-50 text-brand text-xs font-bold px-2.5 py-1 rounded-md tracking-wide">Premium</span>`;
+        const badgeHtml = isFree
+            ? `<span class="bg-green-500 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm tracking-wide uppercase">Free</span>`
+            : `<span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm tracking-wide uppercase">Premium</span>`;
 
         const { finalMessage } = getWhatsAppConfig(t.title);
 
         const contentHtml = `
-            <div class="grid lg:grid-cols-3 gap-10">
-                <div class="lg:col-span-2 space-y-6">
-                    <div class="bg-gray-100 rounded-2xl overflow-hidden relative border border-gray-200">
-                        <button onclick="changeDetailImg(-1)" class="absolute top-1/2 left-4 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md z-10 transition-colors"><i class="ph-bold ph-caret-left text-gray-700"></i></button>
-                        <button onclick="changeDetailImg(1)" class="absolute top-1/2 right-4 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md z-10 transition-colors"><i class="ph-bold ph-caret-right text-gray-700"></i></button>
-                        <img id="mainDetailImg" src="${escapeHTML(t.image)}" class="w-full aspect-[16/10] object-cover transition-opacity duration-300">
+            <div class="grid lg:grid-cols-3 gap-6 lg:gap-10 pb-28 lg:pb-0">
+                
+                <!-- Left: Images -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-gray-100 rounded-xl lg:rounded-2xl overflow-hidden relative border border-gray-200">
+                        <button onclick="changeDetailImg(-1)" class="absolute top-1/2 left-3 lg:left-4 -translate-y-1/2 w-8 h-8 lg:w-10 lg:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md z-10 transition-colors active:scale-90"><i class="ph-bold ph-caret-left text-gray-700"></i></button>
+                        <button onclick="changeDetailImg(1)" class="absolute top-1/2 right-3 lg:right-4 -translate-y-1/2 w-8 h-8 lg:w-10 lg:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md z-10 transition-colors active:scale-90"><i class="ph-bold ph-caret-right text-gray-700"></i></button>
+                        <img id="mainDetailImg" src="${escapeHTML(t.image)}" class="w-full aspect-[4/3] lg:aspect-[16/10] object-cover transition-opacity duration-300">
                     </div>
                     
-                    <div class="grid grid-cols-4 gap-4">
+                    <div class="flex overflow-x-auto snap-x no-scrollbar gap-3 lg:grid lg:grid-cols-4 lg:gap-4">
                         ${ window.currentGallery.slice(0, 4).map((img, i) => `
-                        <div onclick="setDetailImg(${i})" class="aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 cursor-pointer border-2 border-transparent hover:border-brand/50 transition-colors">
+                        <div onclick="setDetailImg(${i})" class="flex-shrink-0 w-24 sm:w-32 lg:w-auto aspect-[4/3] lg:aspect-[16/10] snap-start rounded-lg lg:rounded-xl overflow-hidden bg-gray-100 cursor-pointer border-2 border-transparent hover:border-brand/50 transition-colors">
                             <img src="${escapeHTML(img)}" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity">
                         </div>`).join('') }
                     </div>
                 </div>
 
+                <!-- Right: Details -->
                 <div class="space-y-6">
-                    <div class="pt-2">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h1 class="text-3xl font-extrabold text-gray-900 leading-tight">${escapeHTML(t.title)}</h1>
-                        </div>
+                    <div class="pt-0 lg:pt-2">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight mb-3">${escapeHTML(t.title)}</h1>
                         
-                        <div class="flex items-center gap-3 mb-6">
+                        <div class="flex items-center gap-3 mb-5">
                             ${badgeHtml}
-                            <span class="text-[14px] font-medium text-gray-500 border-l border-gray-200 pl-3">${escapeHTML(t.category || 'Web Templates')}</span>
+                            <span class="text-[13px] font-medium text-gray-500 border-l border-gray-200 pl-3">${escapeHTML(t.category || 'Web Templates')}</span>
                         </div>
                         
-                        <p class="text-gray-600 text-[15px] mb-6 leading-relaxed">
+                        <p class="text-gray-600 text-[14px] lg:text-[15px] mb-6 leading-relaxed">
                             ${escapeHTML(t.description || 'Professional, modern and ready-to-use template for your next business project. Clean code, fully responsive, and easy to customize.')}
                         </p>
 
-                        <!-- Pre-filled WhatsApp Message Preview Box -->
-                        <div class="bg-[#F0FDF4] border border-[#BBF7D0] rounded-xl p-4 mb-6">
-                            <div class="flex items-center gap-2 text-[#15803D] font-bold text-[12px] uppercase tracking-wider mb-1.5">
-                                <i class="ph-fill ph-whatsapp-logo text-base"></i> Ready-to-Send WhatsApp Message
-                            </div>
-                            <p class="text-[13px] text-gray-800 font-medium italic bg-white/80 p-2.5 rounded-lg border border-green-100">
-                                "${escapeHTML(finalMessage)}"
-                            </p>
-                            <p class="text-[11px] text-gray-500 mt-1.5">When WhatsApp opens on your phone or computer, this message is already typed in the chat box so you just tap <strong>Send</strong>.</p>
-                        </div>
-                        
-                        <!-- Default Action Buttons View -->
-                        <div id="action-buttons-view" class="flex flex-col gap-3 mb-8">
-                            <div class="flex gap-3 mb-1">
-                                <button onclick="toggleDetailLike(this)" class="flex-1 flex items-center justify-center bg-white hover:bg-gray-50 text-gray-700 text-[14px] font-bold py-3 rounded-xl border border-gray-200 transition-colors shadow-sm gap-2">
-                                    <i class="ph ph-heart text-xl"></i> <span>Like (24)</span>
+                        <!-- Action Buttons View -->
+                        <div id="action-buttons-view" class="flex flex-col gap-3 mb-6">
+                            <div class="flex gap-2 lg:gap-3 mb-1">
+                                <button onclick="toggleDetailLike(this)" class="flex-1 flex items-center justify-center bg-white hover:bg-gray-50 text-gray-700 text-[13px] lg:text-[14px] font-bold py-2.5 lg:py-3 rounded-xl border border-gray-200 transition-colors shadow-sm gap-2 active:scale-95">
+                                    <i class="ph ph-heart text-lg lg:text-xl"></i> <span>Like</span>
                                 </button>
-                                <a href="preview.html?id=${t.id}" target="_blank" class="flex-1 flex items-center justify-center bg-gray-50 hover:bg-gray-100 text-gray-800 text-[14px] font-bold py-3 rounded-xl border border-gray-200 transition-colors gap-2">
-                                    Preview
+                                <a href="preview.html?id=${t.id}" target="_blank" class="flex-1 flex items-center justify-center bg-gray-50 hover:bg-gray-100 text-gray-800 text-[13px] lg:text-[14px] font-bold py-2.5 lg:py-3 rounded-xl border border-gray-200 transition-colors gap-2 active:scale-95">
+                                    Live Preview
                                 </a>
                             </div>
-                            <button onclick="openWhatsAppWithTemplate('${t.id}', event)" class="w-full flex items-center justify-center bg-[#25D366] hover:bg-[#20bd5a] text-white text-[15px] font-bold py-3.5 rounded-xl shadow-md transition-colors gap-2">
-                                <i class="ph-fill ph-whatsapp-logo text-xl"></i> Chat on WhatsApp (Just Tap Send)
-                            </button>
-                            <button onclick="showContactForm()" class="w-full flex items-center justify-center bg-brand hover:bg-brand/90 text-white text-[14px] font-bold py-3 rounded-xl shadow-sm transition-colors gap-2">
-                                Customize Message / Project Details <i class="ph-bold ph-paper-plane-tilt text-base"></i>
-                            </button>
-                        </div>
-
-                        <!-- Let's Work Together Form (Hidden by default) -->
-                        <div id="contact-form-view" class="hidden mb-8 bg-[#FFF9F0] rounded-2xl p-6 border border-[#FFE4B5]">
-                            <h3 class="text-xl font-extrabold text-gray-900 mb-1 flex items-center gap-2">
-                                <i class="ph-fill ph-paper-plane-tilt text-brand"></i> Ask about this template
-                            </h3>
-                            <p class="text-[13px] text-gray-500 mb-5">Leave your contact details and question. We’ll save your request and open WhatsApp for you.</p>
-                            
-                            <div class="space-y-4">
-                                <div>
-                                    <label class="block text-[12px] font-bold text-gray-700 mb-1" for="waClientName">Your Name *</label>
-                                    <input id="waClientName" type="text" maxlength="120" required autocomplete="name" placeholder="John Doe" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-[14px] focus:outline-none focus:border-brand shadow-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-[12px] font-bold text-gray-700 mb-1" for="waClientEmail">Email Address *</label>
-                                    <input id="waClientEmail" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-[14px] focus:outline-none focus:border-brand shadow-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-[12px] font-bold text-gray-700 mb-1" for="waClientPhone">Phone (Optional)</label>
-                                    <input id="waClientPhone" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 555 123 4567" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-[14px] focus:outline-none focus:border-brand shadow-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-[12px] font-bold text-gray-700 mb-1" for="waClientReq">Your Question / Requirements *</label>
-                                    <textarea id="waClientReq" rows="3" maxlength="5000" required placeholder="Tell us what you’d like to know about this template..." class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-[14px] focus:outline-none focus:border-brand shadow-sm resize-none"></textarea>
-                                </div>
-                                <div class="flex gap-3 pt-2">
-                                    <button onclick="hideContactForm()" class="flex-1 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-bold py-3 rounded-lg text-[14px] shadow-sm transition-colors">Cancel</button>
-                                    <button id="submitInquiryButton" onclick="submitContactForm()" class="flex-1 bg-brand hover:bg-brand/90 text-white font-bold py-3 rounded-lg text-[14px] shadow-md transition-colors flex items-center justify-center gap-1.5">
-                                        <i class="ph-bold ph-paper-plane-tilt text-lg"></i> Send inquiry
-                                    </button>
-                                </div>
-                                <p id="inquiry-error" class="hidden text-sm text-red-600" role="alert"></p>
+                            <!-- Desktop Buy Buttons -->
+                            <div class="hidden lg:grid grid-cols-2 gap-3">
+                                <button ${Store.template(t.id) ? `onclick="addTemplateToCart('${escapeHTML(String(t.id))}', event)"` : 'disabled'} class="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-[14px] font-bold text-gray-800 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed">
+                                    <i class="ph-bold ph-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button ${Store.template(t.id) ? `onclick="buyTemplateNow('${escapeHTML(String(t.id))}', event)"` : 'disabled'} class="flex items-center justify-center gap-2 rounded-xl bg-brand py-3 text-[14px] font-bold text-white shadow-sm transition-colors hover:bg-brand/90 disabled:cursor-not-allowed">
+                                    Buy Now · ${escapeHTML(Store.money(t.price))}
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Success Screen (Hidden by default) -->
-                        <div id="contact-success-view" class="hidden mb-8 bg-[#F4F2FF] rounded-2xl p-8 border border-purple-100 text-center shadow-sm">
-                            <div class="w-14 h-14 bg-[#10B981] text-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
-                                <i class="ph-bold ph-check text-2xl"></i>
+                        <div class="bg-gray-50 rounded-xl lg:rounded-2xl border border-gray-200 p-5 lg:p-6">
+                            <h3 class="font-bold text-gray-900 mb-4 text-[15px]">Template Features</h3>
+                            <div class="space-y-3 text-[13px] lg:text-[14px]">
+                                <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-[16px]"></i> Responsive Design</div>
+                                <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-[16px]"></i> SEO Optimized</div>
+                                <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-[16px]"></i> Clean & Commented Code</div>
                             </div>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Inquiry saved!</h3>
-                            <p class="text-[14px] text-gray-600 mb-6">Your request has been sent to the template owner. WhatsApp will open with your message if available.</p>
-                            <button onclick="hideContactForm()" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-800 font-bold py-2.5 px-6 rounded-lg text-[14px] shadow-sm transition-colors">
-                                Back to Template Details
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-gray-50 rounded-2xl border border-gray-200 p-6">
-                        <h3 class="font-bold text-gray-900 mb-5">Template Features</h3>
-                        <div class="space-y-4 text-[14px]">
-                            <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-lg"></i> Responsive Design</div>
-                            <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-lg"></i> SEO Optimized</div>
-                            <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-lg"></i> Clean & Commented Code</div>
-                            <div class="flex items-center gap-3 text-gray-700 font-medium"><i class="ph-fill ph-check-circle text-brand text-lg"></i> Easy to Customize</div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Sticky Mobile Bottom Bar -->
+            <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 z-40 flex items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+                <div class="flex flex-col">
+                    <span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Total</span>
+                    <span class="text-[18px] font-extrabold text-gray-900 leading-none mt-0.5">${isFree ? 'Free' : escapeHTML(Store.money(t.price))}</span>
+                </div>
+                <button ${Store.template(t.id) ? `onclick="buyTemplateNow('${escapeHTML(String(t.id))}', event)"` : 'disabled'} class="flex-1 max-w-[200px] bg-brand hover:bg-brand/90 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-shopping-cart text-lg"></i> Add to Cart
+                </button>
             </div>
         `;
         document.getElementById('detail-content').innerHTML = contentHtml;
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // --- Interactive Form & Button Logic ---
-    window.showContactForm = function() {
-        document.getElementById('action-buttons-view').classList.add('hidden');
-        document.getElementById('contact-form-view').classList.remove('hidden');
-        setTimeout(() => {
-            document.getElementById('contact-form-view').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 100);
-    };
-
-    window.hideContactForm = function() {
-        document.getElementById('contact-form-view').classList.add('hidden');
-        document.getElementById('contact-success-view').classList.add('hidden');
-        document.getElementById('action-buttons-view').classList.remove('hidden');
-    };
-
-    window.submitContactForm = async function() {
-        const nameEl = document.getElementById('waClientName');
-        const emailEl = document.getElementById('waClientEmail');
-        const phoneEl = document.getElementById('waClientPhone');
-        const reqEl = document.getElementById('waClientReq');
-        const submitButton = document.getElementById('submitInquiryButton');
-        const errorEl = document.getElementById('inquiry-error');
-
-        errorEl.classList.add('hidden');
-        if (!nameEl.reportValidity() || !emailEl.reportValidity() || !reqEl.reportValidity()) return;
-
-        const template = window.currentPreviewTemplate;
-        const message = reqEl.value.trim();
-        const whatsappWindow = window.open('about:blank', '_blank');
-        if (whatsappWindow) whatsappWindow.opener = null;
-        submitButton.disabled = true;
-        submitButton.textContent = 'Sending...';
-        try {
-            await Store.createInquiry({
-                templateId: template.id,
-                name: nameEl.value.trim(),
-                email: emailEl.value.trim(),
-                phone: phoneEl.value.trim(),
-                message
-            });
-        } catch (error) {
-            if (whatsappWindow) whatsappWindow.close();
-            errorEl.textContent = error.message;
-            errorEl.classList.remove('hidden');
-            submitButton.disabled = false;
-            submitButton.innerHTML = '<i class="ph-bold ph-paper-plane-tilt text-lg"></i> Send inquiry';
-            return;
-        }
-
-        const settings = (typeof Store !== 'undefined' && Store.settings) ? Store.settings() : {};
-        const rawPhone = settings.phone || "+919779127286";
-        const cleanPhone = rawPhone.replace(/\D/g, "");
-        const whatsappMessage = `Hi! I'm ${nameEl.value.trim()} (${emailEl.value.trim()}) and I'm interested in the ${template.title} template.\n\n${message}`;
-        const waUrl = cleanPhone
-            ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(whatsappMessage)}`
-            : `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
-
-        if (whatsappWindow) whatsappWindow.location.href = waUrl;
-
-        submitButton.disabled = false;
-        submitButton.innerHTML = '<i class="ph-bold ph-paper-plane-tilt text-lg"></i> Send inquiry';
-        document.getElementById('contact-form-view').classList.add('hidden');
-        document.getElementById('contact-success-view').classList.remove('hidden');
-    };
-
     window.toggleGridLike = function(btn, event, id) {
         if (event) event.stopPropagation(); 
-        
         const icon = btn.querySelector('i');
         icon.classList.add('ph-fill', 'text-red-500');
         icon.classList.remove('ph', 'text-gray-400');
-        
-        showDetail(id);
-        showContactForm();
     };
 
     window.toggleDetailLike = function(btn) {
         const icon = btn.querySelector('i');
         const span = btn.querySelector('span');
-        
         icon.classList.add('ph-fill', 'text-red-500');
         icon.classList.remove('ph');
-        
         btn.classList.add('bg-red-50', 'border-red-100', 'text-red-500');
         btn.classList.remove('bg-white', 'border-gray-200', 'text-gray-700');
-        span.innerText = 'Liked (25)';
-
-        showContactForm();
+        span.innerText = 'Liked';
     };
 
     window.showHome = function(e) {
         if (e) e.preventDefault();
         document.getElementById('detail-view').classList.add('hidden');
         document.getElementById('home-main').classList.remove('hidden');
-        document.getElementById('bottom-banner').classList.remove('hidden');
     };
 
     document.getElementById("sort-dropdown").addEventListener("change", e => { 
@@ -911,77 +650,24 @@
     });
 
     document.getElementById("search").addEventListener("input", e => { query = e.target.value.trim(); render(); });
-    
     document.addEventListener("cm:changed", () => { renderPills(); renderCategories(); render(); });
     document.addEventListener("cm:ready", () => { renderPills(); renderCategories(); render(); });
-    document.addEventListener("load", event => {
-        const image = event.target;
-        if (!(image instanceof HTMLImageElement) || image.dataset.imageRetryState !== "retrying") return;
-        delete image.dataset.imageRetryState;
-        delete image.dataset.imageRetrySource;
-        image.classList.remove("object-contain", "p-8");
-        image.classList.add("object-cover");
-    }, true);
-    document.addEventListener("error", event => {
-        const image = event.target;
-        if (!(image instanceof HTMLImageElement)) return;
-
-        const retryState = image.dataset.imageRetryState;
-        if (retryState === "waiting" || retryState === "failed") return;
-        const source = retryState === "retrying"
-            ? image.dataset.imageRetrySource
-            : image.currentSrc || image.src;
-        image.dataset.imageRetryState = retryState === "retrying" ? "failed" : "waiting";
-        image.dataset.imageRetrySource = source;
-        console.error("Image failed to load:", image.alt, source.startsWith("data:") ? "embedded image" : source);
-        image.classList.remove("object-cover");
-        image.classList.add("object-contain", "p-8");
-        image.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f3f4f6'/%3E%3Cpath d='M34 70l25-27 18 18 14-13 35 35H34z' fill='%239ca3af'/%3E%3Ccircle cx='108' cy='34' r='9' fill='%239ca3af'/%3E%3C/svg%3E";
-
-        if (retryState !== "retrying") {
-            window.setTimeout(() => {
-                if (!image.isConnected || image.dataset.imageRetryState !== "waiting") return;
-                image.dataset.imageRetryState = "retrying";
-                image.src = image.dataset.imageRetrySource;
-            }, 5000);
-        }
-    }, true);
-
-    window.downloadTemplate = function(id, event) {
-        if (event) event.stopPropagation();
-        const list = getAllTemplates();
-        const t = list.find(x => String(x.id) === String(id)) || { title: 'Template' };
-        
-        const a = document.createElement('a');
-        a.href = t.fileUrl || 'data:text/plain;charset=utf-8,' + encodeURIComponent('Source code payload for ' + t.title);
-        a.download = t.title.toLowerCase().replace(/\s+/g, '-') + '.zip';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    };
-
-    window.shareTemplate = function(id, event) {
-        if (event) event.stopPropagation();
-        const url = new URL(window.location.href);
-        url.searchParams.set('preview', id);
-        
-        navigator.clipboard.writeText(url.toString()).then(() => {
-            alert('Shareable preview link copied: ' + url.toString());
-        }).catch(err => console.error('Failed to copy link', err));
-    };
 
     renderPills();
     renderCategories();
     render();
-
+    
+    // Check if launched directly into preview
     const urlParams = new URLSearchParams(window.location.search);
     const previewId = urlParams.get('preview');
     if (previewId) {
         showDetail(previewId);
     }
 })();
-</script>
-<script>
+    </script>
+    
+    <!-- ===================== Authentication / Checkout Script (From Original Source) ===================== -->
+    <script>
 (() => {
     const modal = document.getElementById('customer-auth-modal');
     const loginView = document.getElementById('customer-login-view');
@@ -1022,36 +708,90 @@
     }
 
     function renderCustomerArea(customer) {
-        const areaTitle = activeArea === 'favorites' ? 'Your Favorites' : 'Your Cart';
+        const isFavorites = activeArea === 'favorites';
+        const areaTitle = isFavorites ? 'Your Favorites' : 'Your Cart';
         document.getElementById('customer-auth-title').textContent = areaTitle;
-        document.getElementById('customer-auth-description').textContent = 'You are signed in.';
-        document.getElementById('customer-account-label').textContent =
-            `${customer.name} · ${customer.email}`;
+        document.getElementById('customer-auth-description').textContent = customer
+            ? 'You are signed in.'
+            : 'Your cart is saved in this browser.';
+        document.getElementById('customer-account-label').textContent = customer
+            ? `${customer.name} · ${customer.email}`
+            : '';
+        document.getElementById('customer-account-label').classList.toggle('hidden', !customer);
+        document.getElementById('customer-logout').classList.toggle('hidden', !customer);
+        const areaError = document.getElementById('customer-area-error');
+        areaError.classList.add('hidden');
 
-        const items = activeArea === 'favorites' ? Store.wishlist() : Store.cart();
+        const items = isFavorites ? Store.wishlist() : Store.cart();
         const content = document.getElementById('customer-area-content');
-        if (!items.length) {
+        const templates = items.map((item) => {
+            const id = typeof item === 'string' ? item : item?.templateId || item?.id;
+            return { id: id ? String(id) : '', template: id ? Store.template(String(id)) : null };
+        }).filter((item) => item.template && item.template.status === 'Published');
+        if (!templates.length) {
             content.innerHTML = `<div class="rounded-xl bg-gray-50 px-5 py-8 text-center">
-                <i class="ph ${activeArea === 'favorites' ? 'ph-heart' : 'ph-shopping-cart'} text-3xl text-gray-400"></i>
-                <p class="mt-2 font-semibold text-gray-800">Your ${activeArea === 'favorites' ? 'favorites list' : 'cart'} is empty</p>
+                <i class="ph ${isFavorites ? 'ph-heart' : 'ph-shopping-cart'} text-3xl text-gray-400"></i>
+                <p class="mt-2 font-semibold text-gray-800">Your ${isFavorites ? 'favorites list' : 'cart'} is empty</p>
                 <p class="mt-1 text-sm text-gray-500">You can keep browsing templates and come back here anytime.</p>
             </div>`;
         } else {
-            content.innerHTML = `<div class="space-y-3">${items.map((item) => {
-                const id = typeof item === 'string' ? item : item.templateId || item.id;
-                const template = id ? Store.template(String(id)) : null;
-                const title = template?.title || (typeof item === 'object' ? item.title : '') || 'Saved template';
-                const safeId = Store.escape(String(id || ''));
-                return `<div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 p-3">
-                    <span class="font-semibold text-gray-800">${Store.escape(title)}</span>
-                    ${safeId ? `<button type="button" data-open-template="${safeId}" class="text-sm font-bold text-brand hover:underline">View</button>` : ''}
+            const rows = templates.map(({ id, template }) => `
+                <div class="flex items-center gap-4 rounded-xl border border-gray-100 p-3">
+                    <img src="${Store.escape(template.image || Store.PLACEHOLDER)}" alt="" class="h-16 w-20 rounded-lg border border-gray-100 object-cover">
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate font-semibold text-gray-900">${Store.escape(template.title)}</p>
+                        <p class="mt-1 text-sm text-gray-500">${Store.escape(template.category || 'Template')}</p>
+                    </div>
+                    <span class="font-bold text-gray-900">${Store.money(template.price)}</span>
+                    ${isFavorites
+                        ? `<button type="button" data-open-template="${Store.escape(id)}" class="text-sm font-bold text-brand hover:underline">View</button>`
+                        : `<button type="button" data-remove-cart="${Store.escape(id)}" aria-label="Remove ${Store.escape(template.title)} from cart" class="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"><i class="ph-bold ph-trash text-lg"></i></button>`}
+                </div>`).join('');
+            content.innerHTML = isFavorites
+                ? `<div class="space-y-3">${rows}</div>`
+                : `<div class="space-y-3">${rows}
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-5">
+                        <div>
+                            <p class="text-sm text-gray-500">Order total</p>
+                            <p class="text-2xl font-extrabold text-gray-900">${Store.money(templates.reduce((total, item) => total + Number(item.template.price || 0), 0))}</p>
+                        </div>
+                        <button id="customer-checkout" type="button" class="rounded-xl bg-brand px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+                            Continue to secure checkout
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500">Payments are securely processed by Stripe. You’ll return here after payment confirmation.</p>
                 </div>`;
-            }).join('')}</div>`;
             content.querySelectorAll('[data-open-template]').forEach((button) => {
                 button.addEventListener('click', () => {
                     closeCustomerArea();
                     showDetail(button.dataset.openTemplate);
                 });
+            });
+            content.querySelectorAll('[data-remove-cart]').forEach((button) => {
+                button.addEventListener('click', () => Store.removeFromCart(button.dataset.removeCart));
+            });
+            const checkoutButton = content.querySelector('#customer-checkout');
+            if (checkoutButton) checkoutButton.addEventListener('click', async () => {
+                if (!customer) {
+                    showLogin();
+                    document.getElementById('customer-auth-description').textContent =
+                        'Sign in to complete your purchase. Your cart will be kept.';
+                    if (!googleInitialized) setupGoogleSignIn();
+                    return;
+                }
+
+                checkoutButton.disabled = true;
+                checkoutButton.textContent = 'Connecting to Stripe...';
+                areaError.classList.add('hidden');
+                try {
+                    const session = await Store.createCheckoutSession(templates.map((item) => item.id));
+                    window.location.assign(session.url);
+                } catch (error) {
+                    areaError.textContent = error.message;
+                    areaError.classList.remove('hidden');
+                    checkoutButton.disabled = false;
+                    checkoutButton.textContent = 'Continue to secure checkout';
+                }
             });
         }
 
@@ -1126,15 +866,27 @@
         activeArea = area === 'favorites' ? 'favorites' : 'cart';
         modal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
-        showLogin();
+        if (activeArea === 'favorites') showLogin();
         try {
             const customer = await Store.customerSession();
-            if (customer) renderCustomerArea(customer);
-            else if (!googleInitialized) setupGoogleSignIn();
+            if (activeArea === 'cart') {
+                renderCustomerArea(customer);
+            } else if (customer) {
+                renderCustomerArea(customer);
+            } else if (!googleInitialized) {
+                setupGoogleSignIn();
+            }
         } catch (error) {
             console.error('Could not load customer session:', error);
-            errorMessage.textContent = 'Could not check your sign-in status. Please try again.';
-            errorMessage.classList.remove('hidden');
+            if (activeArea === 'cart') {
+                renderCustomerArea(null);
+                const areaError = document.getElementById('customer-area-error');
+                areaError.textContent = 'Could not check your sign-in status. Sign in again before checkout.';
+                areaError.classList.remove('hidden');
+            } else {
+                errorMessage.textContent = 'Could not check your sign-in status. Please try again.';
+                errorMessage.classList.remove('hidden');
+            }
         }
     };
 
@@ -1192,10 +944,58 @@
     });
 
     document.addEventListener('cm:ready', () => {
-        document.getElementById('cart-count').textContent = Store.cart().length;
+        const cartCount = document.getElementById('cart-count');
+        cartCount.textContent = Store.cart().length;
+        const params = new URLSearchParams(window.location.search);
+        const checkoutResult = params.get('checkout');
+        const sessionId = params.get('session_id');
+        if (checkoutResult === 'cancel') {
+            Store.toast('Checkout was canceled. Your cart is still here.');
+        } else if (checkoutResult === 'success' && sessionId) {
+            Store.checkoutStatus(sessionId).then((result) => {
+                if (result.status === 'paid' && result.order) {
+                    Store.clearCart();
+                    Store.toast('Payment confirmed. Your order has been recorded.');
+                } else {
+                    Store.toast('Payment is not confirmed yet. Your cart has been kept.');
+                }
+            }).catch((error) => {
+                console.error('Could not verify the checkout result:', error);
+                Store.toast('Could not verify payment yet. Your cart has been kept.');
+            });
+        } else if (params.get('cart') === '1') {
+            window.openCustomerArea('cart');
+        }
+        if (checkoutResult || params.has('cart')) {
+            params.delete('checkout');
+            params.delete('session_id');
+            params.delete('cart');
+            const query = params.toString();
+            window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+        }
     });
+    
+    document.addEventListener('cm:cart-changed', () => {
+        const count = Store.cart().length;
+        document.getElementById('cart-count').textContent = count;
+        if(document.getElementById('nav-cart-count')) document.getElementById('nav-cart-count').textContent = count;
+        if (!modal.classList.contains('hidden') && activeArea === 'cart') {
+            renderCustomerArea(Store.customerUser());
+        }
+    });
+    
+    window.addEventListener('storage', (event) => {
+        if (event.key !== Store.KEYS.cart) return;
+        const count = Store.cart().length;
+        document.getElementById('cart-count').textContent = count;
+        if(document.getElementById('nav-cart-count')) document.getElementById('nav-cart-count').textContent = count;
+        if (!modal.classList.contains('hidden') && activeArea === 'cart') {
+            renderCustomerArea(Store.customerUser());
+        }
+    });
+    
     renderLoginMode();
 })();
-</script>
+    </script>
 </body>
 </html>

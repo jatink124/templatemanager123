@@ -404,7 +404,73 @@
       return DEFAULT_SETTINGS;
     },
 
-    cart() { return read(KEYS.cart, []); },
+    cart() {
+      const saved = localStorage.getItem(KEYS.cart);
+      if (!saved) return [];
+      try {
+        const items = JSON.parse(saved);
+        if (!Array.isArray(items)) throw new Error("Saved cart data is invalid");
+        return items.map((item) => typeof item === "string" ? item : item?.templateId || item?.id)
+          .filter((id) => typeof id === "string" && id);
+      } catch (error) {
+        console.error("Could not read the saved cart.", error);
+        return [];
+      }
+    },
+    addToCart(id) {
+      const template = Store.template(String(id));
+      if (!template || template.status !== "Published") {
+        throw new Error("This template is no longer available");
+      }
+      const items = Store.cart();
+      if (items.includes(String(id))) return false;
+      items.push(String(id));
+      localStorage.setItem(KEYS.cart, JSON.stringify(items));
+      document.dispatchEvent(new CustomEvent("cm:cart-changed"));
+      return true;
+    },
+    removeFromCart(id) {
+      const items = Store.cart().filter((itemId) => itemId !== String(id));
+      localStorage.setItem(KEYS.cart, JSON.stringify(items));
+      document.dispatchEvent(new CustomEvent("cm:cart-changed"));
+    },
+    clearCart() {
+      localStorage.removeItem(KEYS.cart);
+      document.dispatchEvent(new CustomEvent("cm:cart-changed"));
+    },
+    async createCheckoutSession(templateIds) {
+      const response = await fetch(`${API_URL}/checkout/sessions`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateIds }),
+      });
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (error) {
+        if (response.ok) throw new Error("The checkout response was invalid");
+      }
+      if (!response.ok) throw new Error(result.error || "Could not start checkout");
+      if (typeof result.url !== "string" || !result.url) {
+        throw new Error("The checkout response did not include a payment URL");
+      }
+      return result;
+    },
+    async checkoutStatus(sessionId) {
+      const response = await fetch(
+        `${API_URL}/checkout/sessions/${encodeURIComponent(sessionId)}`,
+        { credentials: "same-origin", cache: "no-store" }
+      );
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (error) {
+        if (response.ok) throw new Error("The payment verification response was invalid");
+      }
+      if (!response.ok) throw new Error(result.error || "Could not verify checkout payment");
+      return result;
+    },
     wishlist() { return read(KEYS.wishlist, []); },
 
 

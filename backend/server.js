@@ -12,6 +12,17 @@ const auth = require('./auth');
 const customerAuth = require('./customer-auth');
 const { createInquiry, InquiryValidationError } = require('./inquiries');
 const { createDownload, DownloadValidationError } = require('./downloads');
+const {
+    CheckoutError,
+    validateTemplateIds,
+    createOrderItems,
+    createPendingOrder,
+    createCheckoutParameters,
+    verifyWebhookSignature,
+    isSuccessfulCheckout,
+    completeOrder,
+    createSales
+} = require('./checkout');
 
 const app = express();
 const DB_FILE = process.env.DB_FILE || path.join(__dirname, 'db.json');
@@ -32,7 +43,12 @@ app.use(cors({
     }
 }));
 // Increase the request size limit to 50MB to handle ZIPs and Base64 images
-app.use(bodyParser.json({ limit: '100mb' }));
+app.use(bodyParser.json({
+    limit: '100mb',
+    verify(req, res, buffer) {
+        if (req.path === '/api/stripe/webhook') req.rawBody = Buffer.from(buffer);
+    }
+}));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
 
 function isAdminRequest(req) {
@@ -280,6 +296,108 @@ app.post('/api/customer/auth/logout', (req, res) => {
     res.json({ success: true });
 });
 
+app.post('/api/checkout/sessions', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    if (!req.is('application/json')) {
+        return res.status(415).json({ error: 'Expected an application/json request' });
+    }
+
+    const customerId = customerAuth.customerIdFromCookie(req.headers.cookie);
+    if (!customerId) return res.status(401).json({ error: 'Sign in to check out' });
+
+    try {
+        const customer = (await readCustomers()).find((item) => item.id === customerId);
+        if (!customer) return res.status(401).json({ error: 'Sign in to check out' });
+        const templateIds = validateTemplateIds(req.body);
+        const templates = await readStoreValue('cm_templates');
+        const items = createOrderItems(templateIds, templates);
+        const order = createPendingOrder(randomUUID(), customer, items);
+        const session = await stripeRequest('checkout/sessions', {
+            method: 'POST',
+            body: createCheckoutParameters(order, checkoutBaseUrl(req))
+        });
+        if (!session.id || !session.url) {
+            throw new CheckoutError('Stripe returned an invalid checkout session', 502);
+        }
+
+        order.stripeSessionId = session.id;
+        const orders = await readStoreValue('cm_orders');
+        await writeStoreValue('cm_orders', [
+            order,
+            ...(Array.isArray(orders) ? orders : [])
+        ]);
+        res.status(201).json({ id: session.id, url: session.url });
+    } catch (error) {
+        if (error instanceof CheckoutError) {
+            return res.status(error.statusCode).json({ error: error.message });
+        }
+        console.error('POST /api/checkout/sessions failed:', error);
+        res.status(500).json({ error: 'Could not start checkout' });
+    }
+});
+
+app.get(/^\/api\/checkout\/sessions\/([^/]+)$/, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const customerId = customerAuth.customerIdFromCookie(req.headers.cookie);
+    if (!customerId) return res.status(401).json({ error: 'Sign in to view this order' });
+
+    try {
+        const sessionId = decodeURIComponent(req.path.split('/').pop());
+        const orders = await readStoreValue('cm_orders');
+        const order = Array.isArray(orders)
+            ? orders.find((item) => item.stripeSessionId === sessionId
+                && item.customerId === customerId)
+            : null;
+        if (!order) return res.status(404).json({ error: 'Checkout order was not found' });
+
+        const session = await stripeRequest(`checkout/sessions/${encodeURIComponent(sessionId)}`);
+        if (session.metadata?.customerId !== customerId) {
+            return res.status(403).json({ error: 'This checkout belongs to another customer' });
+        }
+        if (!isSuccessfulCheckout(session)) {
+            return res.json({ status: session.payment_status || 'pending' });
+        }
+        const completedOrder = await fulfillStripeCheckout(session);
+        res.json({
+            status: 'paid',
+            order: {
+                id: completedOrder.id,
+                items: completedOrder.items.map(({ templateId, title }) => ({ templateId, title }))
+            }
+        });
+    } catch (error) {
+        if (error instanceof CheckoutError) {
+            return res.status(error.statusCode).json({ error: error.message });
+        }
+        console.error('GET /api/checkout/sessions/:id failed:', error);
+        res.status(500).json({ error: 'Could not verify checkout payment' });
+    }
+});
+
+app.post('/api/stripe/webhook', async (req, res) => {
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    if (!webhookSecret) {
+        return res.status(503).json({ error: 'Stripe webhooks are not configured' });
+    }
+    if (!verifyWebhookSignature(req.rawBody, req.headers['stripe-signature'], webhookSecret)) {
+        return res.status(400).json({ error: 'Invalid Stripe webhook signature' });
+    }
+
+    const event = req.body;
+    if (event.type === 'checkout.session.completed'
+        || event.type === 'checkout.session.async_payment_succeeded') {
+        try {
+            const session = event.data?.object;
+            if (isSuccessfulCheckout(session)) await fulfillStripeCheckout(session);
+        } catch (error) {
+            console.error('Stripe checkout fulfillment failed:', error);
+            return res.status(error instanceof CheckoutError ? error.statusCode : 500)
+                .json({ error: 'Could not fulfill checkout' });
+        }
+    }
+    res.json({ received: true });
+});
+
 app.use((req, res, next) => {
     let requestedPath;
     try {
@@ -301,6 +419,99 @@ function writeDB(data) {
     fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2));
     fs.renameSync(tmpFile, DB_FILE);
     publicTemplateAssets.clear();
+}
+
+async function readStoreValue(key) {
+    return mongoStore ? mongoStore.read(key) : readDB()[key];
+}
+
+async function writeStoreValue(key, value) {
+    if (mongoStore) return mongoStore.write(key, value);
+    const data = readDB();
+    data[key] = value;
+    writeDB(data);
+}
+
+async function fulfillStripeCheckout(session) {
+    const orders = await readStoreValue('cm_orders');
+    const order = Array.isArray(orders)
+        ? orders.find((item) => item.id === session.metadata?.orderId)
+        : null;
+    if (!order) throw new CheckoutError('Checkout order was not found', 503);
+    if (order.status === 'Completed') return order;
+
+    const completedOrder = completeOrder(order, session);
+    const sales = await readStoreValue('cm_sales');
+    const currentSales = Array.isArray(sales) ? sales : [];
+    const additions = createSales(completedOrder)
+        .filter((sale) => !currentSales.some((existing) => existing.id === sale.id));
+    const nextSales = [...additions, ...currentSales];
+    const templates = await readStoreValue('cm_templates');
+    if (!Array.isArray(templates)) {
+        throw new CheckoutError('Templates are temporarily unavailable', 503);
+    }
+
+    const salesByTemplate = new Map();
+    for (const sale of nextSales) {
+        salesByTemplate.set(sale.templateId, (salesByTemplate.get(sale.templateId) || 0) + 1);
+    }
+    const nextTemplates = templates.map((template) => {
+        const recordedSales = salesByTemplate.get(String(template.id));
+        return recordedSales
+            ? { ...template, sales: Math.max(Number(template.sales) || 0, recordedSales) }
+            : template;
+    });
+
+    await writeStoreValue('cm_sales', nextSales);
+    await writeStoreValue('cm_templates', nextTemplates);
+    await writeStoreValue('cm_orders', [
+        completedOrder,
+        ...(Array.isArray(orders) ? orders.filter((item) => item.id !== completedOrder.id) : [])
+    ]);
+    return completedOrder;
+}
+
+function checkoutBaseUrl(req) {
+    const configuredUrl = process.env.PUBLIC_APP_URL;
+    if (configuredUrl) {
+        try {
+            const url = new URL(configuredUrl);
+            if (url.protocol === 'https:' || url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+                return url.origin;
+            }
+        } catch (error) {
+            throw new CheckoutError('PUBLIC_APP_URL must be a valid site URL', 503);
+        }
+        throw new CheckoutError('PUBLIC_APP_URL must use HTTPS', 503);
+    }
+
+    const origin = req.get('origin');
+    if (origin && allowedOrigins.has(origin.replace(/\/$/, ''))) return origin.replace(/\/$/, '');
+    if (['localhost', '127.0.0.1'].includes(req.hostname)) {
+        return `${req.protocol}://${req.get('host')}`;
+    }
+    throw new CheckoutError('Set PUBLIC_APP_URL to enable secure checkout redirects', 503);
+}
+
+async function stripeRequest(endpoint, options = {}) {
+    if (!process.env.STRIPE_SECRET_KEY) {
+        throw new CheckoutError('Stripe checkout is not configured', 503);
+    }
+    const response = await fetch(`https://api.stripe.com/v1/${endpoint}`, {
+        ...options,
+        headers: {
+            Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
+            ...(options.body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
+            ...options.headers
+        },
+        signal: AbortSignal.timeout(15000)
+    });
+    const result = await response.json();
+    if (!response.ok) {
+        console.error('Stripe API request failed:', response.status, result.error?.type || 'unknown error');
+        throw new CheckoutError('Could not start checkout. Please try again.', 502);
+    }
+    return result;
 }
 
 // Helper to read DB
