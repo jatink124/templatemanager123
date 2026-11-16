@@ -563,8 +563,9 @@ function getAsset(assetPath, content) {
 // GET all data
 app.get('/api/data', (req, res) => {
     res.set('Cache-Control', 'no-store');
+    const isAdminDataRequest = req.query.scope !== 'public' && isAdminRequest(req);
     if (mongoStore) {
-        const allowedKeys = isAdminRequest(req)
+        const allowedKeys = isAdminDataRequest
             ? null
             : new Set(['cm_templates', 'cm_categories']);
         return mongoStore.sendAll(res, allowedKeys).catch((error) => {
@@ -576,7 +577,7 @@ app.get('/api/data', (req, res) => {
 
     try {
         const data = readDB();
-        res.json(isAdminRequest(req) ? adminStoreData(data) : publicStoreData(data));
+        res.json(isAdminDataRequest ? adminStoreData(data) : publicStoreData(data));
     } catch (error) {
         console.error('GET /api/data failed:', error);
         res.status(500).json({ error: 'Failed to read data store' });

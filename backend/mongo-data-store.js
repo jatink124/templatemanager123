@@ -26,7 +26,7 @@ class MongoDataStore {
         let first = true;
 
         for (const [key, file] of latestByKey) {
-            if (key === 'cm_customers') continue;
+            if (key === 'cm_customers' || key.startsWith('template-assets/')) continue;
             if (allowedKeys && !allowedKeys.has(key)) continue;
             if (!first) res.write(',');
             first = false;

@@ -679,7 +679,9 @@
  global.Store = Store;
 
   // Fetch data from Node.js before starting the app
-  fetch(`${API_URL}/data`)
+  const isAdminPage = window.location.pathname.toLowerCase().endsWith("/dashboard.html");
+  const dataUrl = `${API_URL}/data${isAdminPage ? "" : "?scope=public"}`;
+  fetch(dataUrl)
     .then(res => {
       if (!res.ok) throw new Error(`Data API returned ${res.status}`);
       return res.json();
