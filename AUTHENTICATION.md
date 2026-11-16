@@ -39,6 +39,11 @@ redeploy. Netlify serves the `frontend` directory and routes dashboard access
 through the authenticated function. Session cookies are marked `Secure` on
 Netlify and in production.
 
+The Netlify API also requires `MONGODB_URI` to connect to the MongoDB database.
+Set `MONGODB_DATABASE` only if you use a database other than `codemarket`. If
+the MongoDB driver cannot resolve the database host's DNS records, you can set
+`MONGODB_DNS_SERVERS` to a comma-separated list of DNS server IP addresses.
+
 The storefront can read published templates and categories without signing in.
 Seller data and all API writes require a valid administrator session.
 

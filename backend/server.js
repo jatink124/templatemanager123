@@ -3,6 +3,7 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const net = require('net');
+const dns = require('node:dns');
 const { execFile } = require('child_process');
 const { randomUUID } = require('node:crypto');
 const bodyParser = require('body-parser');
@@ -23,6 +24,10 @@ const {
     completeOrder,
     createSales
 } = require('./checkout');
+
+if (process.env.MONGODB_DNS_SERVERS) {
+    dns.setServers(process.env.MONGODB_DNS_SERVERS.split(',').map((server) => server.trim()));
+}
 
 const app = express();
 const DB_FILE = process.env.DB_FILE || path.join(__dirname, 'db.json');

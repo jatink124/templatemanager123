@@ -1,5 +1,6 @@
 const { MongoClient, GridFSBucket } = require('mongodb');
 const { randomUUID } = require('node:crypto');
+const dns = require('node:dns');
 const fs = require('fs');
 const path = require('path');
 const auth = require('../../../backend/auth');
@@ -18,6 +19,10 @@ const {
   completeOrder,
   createSales
 } = require('../../../backend/checkout');
+
+if (process.env.MONGODB_DNS_SERVERS) {
+  dns.setServers(process.env.MONGODB_DNS_SERVERS.split(',').map((server) => server.trim()));
+}
 
 const DATABASE_NAME = process.env.MONGODB_DATABASE || 'codemarket';
 let bucketPromise;
