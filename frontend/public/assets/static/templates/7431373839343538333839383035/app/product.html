@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product - TechStore</title>
+<meta name="description" content="Product details, specifications, ratings and delivery information at TechStore.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/base.css">
+<script src="/assets/app.js"></script>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+<div id="site-header"></div>
+<main id="main" class="px-4 md:px-8 py-8 max-w-[1400px] mx-auto w-full flex-grow"></main>
+<div id="site-footer"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = product(id);
+  const main = document.getElementById("main");
+  if (!p) {
+    main.innerHTML = `<div class="text-center py-24"><h1 class="text-2xl font-bold mb-2">Product not found</h1>
+      <p class="text-gray-500 mb-6">The item you're looking for is no longer available.</p>
+      <a href="products.html" class="bg-[#2563EB] text-white px-5 py-2.5 rounded-md text-sm font-semibold">Browse products</a></div>`;
+    return;
+  }
+  document.title = p.name + " - TechStore";
+  const off = Math.round((1 - p.price / p.mrp) * 100);
+  const wished = store.wishlist().includes(p.id);
+  const catName = CATEGORIES.find(c => c.slug === p.cat)?.name || p.cat;
+
+  main.innerHTML = `
+  <nav class="text-xs text-gray-500 mb-6"><a href="home.html" class="hover:text-blue-600">Home</a> /
+    <a href="products.html?cat=${p.cat}" class="hover:text-blue-600">${catName}</a> / <span>${p.name}</span></nav>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+    <div class="bg-[#f4f6f9] rounded-2xl p-10 flex items-center justify-center">
+      <img src="${p.img}" alt="${p.name}" class="max-h-[380px] object-contain">
+    </div>
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">${p.name}</h1>
+      <div class="flex items-center gap-2 text-yellow-400 text-sm mb-4">${stars(p.rating)}<span class="text-gray-500 text-xs">${p.rating} - ${p.reviews} reviews</span></div>
+      <div class="flex items-baseline gap-3 mb-2">
+        <span class="text-[#e02424] font-bold text-3xl">${money(p.price)}</span>
+        <span class="text-gray-400 line-through">${money(p.mrp)}</span>
+        <span class="bg-[#f05252] text-white text-xs font-bold px-2 py-0.5 rounded">${off}% OFF</span>
+      </div>
+      <p class="text-xs text-green-600 font-semibold mb-6">In stock - delivered in 2-4 days</p>
+      <p class="text-gray-600 text-sm mb-6 leading-relaxed">${p.desc}</p>
+
+      <div class="flex items-center gap-3 mb-6">
+        <span class="text-sm font-semibold">Quantity</span>
+        <div class="flex items-center border border-gray-300 rounded-md">
+          <button onclick="window.__q(-1)" class="px-3 py-1.5 text-lg">-</button>
+          <span id="qty" class="px-4 text-sm font-semibold">1</span>
+          <button onclick="window.__q(1)" class="px-3 py-1.5 text-lg">+</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button onclick="addToCart('${p.id}', +document.getElementById('qty').textContent)"
+          class="bg-[#2563EB] text-white px-8 py-3 rounded-md font-semibold text-sm hover:bg-blue-700 transition">Add to Cart</button>
+        <button onclick="addToCart('${p.id}', +document.getElementById('qty').textContent); location.href='checkout.html'"
+          class="bg-[#111827] text-white px-8 py-3 rounded-md font-semibold text-sm hover:bg-black transition">Buy Now</button>
+        <button data-wish="${p.id}" onclick="toggleWishlist('${p.id}')"
+          class="border border-gray-300 px-4 py-3 rounded-md hover:bg-gray-50"><i class="${wished?'fas text-red-500':'far'} fa-heart"></i></button>
+      </div>
+
+      <ul class="mt-8 grid grid-cols-2 gap-4 text-xs text-gray-600">
+        <li class="flex items-center gap-2"><i class="fas fa-truck text-[#2563EB]"></i> Free shipping above &#8377;999</li>
+        <li class="flex items-center gap-2"><i class="fas fa-undo text-[#2563EB]"></i> 14-day easy returns</li>
+        <li class="flex items-center gap-2"><i class="fas fa-shield-halved text-[#2563EB]"></i> 1-year brand warranty</li>
+        <li class="flex items-center gap-2"><i class="fas fa-headset text-[#2563EB]"></i> 24/7 support</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="mt-16">
+    <h2 class="text-xl font-bold mb-6">You may also like</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      ${PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat).concat(PRODUCTS.filter(x => x.id !== p.id && x.cat !== p.cat)).slice(0,4).map(productCard).join("")}
+    </div>
+  </section>`;
+
+  window.__q = (d) => {
+    const el = document.getElementById("qty");
+    el.textContent = Math.max(1, +el.textContent + d);
+  };
+});
+</script>
+</body>
+</html>

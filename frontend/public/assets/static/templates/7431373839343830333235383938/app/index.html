@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson & Blake - Attorneys at Law</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    colors: {
+                        brand: { 
+                            gold: '#b89565',
+                            goldHover: '#a38152',
+                            dark: '#0a1622',
+                            light: '#f9f9f9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Elegant Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b89565; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0a1622; 
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Global Navigation Shell -->
+    <header id="main-header" class="bg-white border-b border-gray-100 py-4 px-6 lg:px-12 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="loadPage('home', event)">
+                <div class="text-brand-gold text-4xl">
+                    <i class="ph-fill ph-scales"></i>
+                </div>
+                <div class="flex flex-col">
+                    <div class="text-2xl font-serif font-bold text-gray-900 leading-none">Anderson & Blake</div>
+                    <div class="text-[10px] text-gray-500 font-bold tracking-[0.15em] uppercase mt-1">Attorneys at Law</div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 font-medium text-[14px]">
+                <a href="#" onclick="loadPage('home', event)" id="nav-home" class="nav-item text-gray-900 font-semibold border-b-2 border-brand-gold pb-1">Home</a>
+                <a href="#" onclick="loadPage('about', event)" id="nav-about" class="nav-item text-gray-700 hover:text-brand-gold transition-colors pb-1 border-b-2 border-transparent">About</a>
+                <a href="#" onclick="loadPage('practicearea', event)" id="nav-practicearea" class="nav-item text-gray-700 hover:text-brand-gold transition-colors pb-1 border-b-2 border-transparent">Practice Areas</a>
+                <a href="#" onclick="loadPage('testimonials', event)" id="nav-testimonials" class="nav-item text-gray-700 hover:text-brand-gold transition-colors pb-1 border-b-2 border-transparent">Testimonials</a>
+                <a href="#" onclick="loadPage('team', event)" id="nav-team" class="nav-item text-gray-700 hover:text-brand-gold transition-colors pb-1 border-b-2 border-transparent">Team</a>
+                <a href="#" onclick="loadPage('resources', event)" id="nav-resources" class="nav-item text-gray-700 hover:text-brand-gold transition-colors pb-1 border-b-2 border-transparent">Resources</a>
+                <a href="#" onclick="loadPage('footer', event)" id="nav-footer" class="nav-item text-gray-700 hover:text-brand-gold transition-colors pb-1 border-b-2 border-transparent">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-6">
+                <div class="hidden xl:flex items-center gap-4 text-gray-700">
+                    <button class="hover:text-brand-gold transition"><i class="ph ph-magnifying-glass text-xl"></i></button>
+                    <button class="hover:text-brand-gold transition"><i class="ph ph-caret-right text-lg"></i></button>
+                </div>
+                <button onclick="loadPage('footer', event)" class="bg-brand-gold text-white px-6 py-2.5 rounded text-sm font-semibold hover:bg-brand-goldHover transition shadow-sm">
+                    Schedule a Consultation
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="app-content" class="flex-1 w-full">
+        <!-- Fetched views inject here -->
+    </main>
+
+<script>
+    let isSiteLoaded = false;
+
+    async function loadPage(pageName, event) {
+        if(event) event.preventDefault();
+        
+        // Update active styling in navbar
+        document.querySelectorAll('.nav-item').forEach(el => {
+            el.classList.remove('text-gray-900', 'border-brand-gold', 'font-semibold');
+            el.classList.add('text-gray-700', 'border-transparent');
+        });
+        
+        const activeLink = document.getElementById('nav-' + pageName);
+        if(activeLink) {
+            activeLink.classList.remove('text-gray-700', 'border-transparent');
+            activeLink.classList.add('text-gray-900', 'border-brand-gold', 'font-semibold');
+        }
+
+        const appContent = document.getElementById('app-content');
+        
+        // STEP 1: If the site hasn't been loaded yet, fetch and stitch all sections together
+        if (!isSiteLoaded) {
+            appContent.innerHTML = '<div class="flex items-center justify-center h-[60vh]"><i class="ph ph-spinner animate-spin text-4xl text-brand-gold"></i></div>';
+            
+            try {
+                const [homeRes, practiceAreaRes, aboutRes, testimonialsRes, teamRes, resourcesRes, footerRes] = await Promise.all([
+                    fetch('home.html'),
+                    fetch('practicearea.html'),
+                    fetch('about.html'),
+                    fetch('testimonials.html'),
+                       fetch('team.html'), 
+                    fetch('resources.html'),
+                    fetch('footer.html')
+                ]);
+
+                // Wrap each file's content in a div with a specific ID so we can scroll to it
+                appContent.innerHTML = 
+                    `<div id="section-home">${await homeRes.text()}</div>` + 
+                    `<div id="section-practicearea">${await practiceAreaRes.text()}</div>` + 
+                    `<div id="section-about">${await aboutRes.text()}</div>` + 
+                    `<div id="section-testimonials">${await testimonialsRes.text()}</div>` +
+                    `<div id="section-team">${await teamRes.text()}</div>` +
+                    `<div id="section-resources">${await resourcesRes.text()}</div>` +
+                    `<div id="section-footer">${await footerRes.text()}</div>`;
+                
+                isSiteLoaded = true; // Mark site as loaded so we don't re-fetch on every click
+
+            } catch (error) {
+                appContent.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-[60vh] text-gray-500">
+                        <i class="ph ph-warning-octagon text-4xl mb-4 text-brand-gold"></i>
+                        <h2 class="text-xl font-semibold mb-2">View Not Found</h2>
+                        <p>Ensure all your .html files exist in the folder.</p>
+                    </div>
+                `;
+                return;
+            }
+        }
+
+        // STEP 2: Scroll to the targeted section smoothly
+        const targetSection = document.getElementById('section-' + pageName);
+        if (targetSection) {
+            // Get the height of the sticky header to offset the scroll position
+            const headerHeight = document.getElementById('main-header').offsetHeight;
+            
+            // Calculate exact position minus the header height so it doesn't overlap
+            const sectionPosition = targetSection.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = sectionPosition - headerHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // Load everything and stay at the top on initial page load
+    document.addEventListener('DOMContentLoaded', () => {
+        loadPage('home');
+    });
+</script>
+</body>
+</html>

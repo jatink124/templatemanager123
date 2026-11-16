@@ -1,0 +1,126 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotionRestore Physiotherapy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 
+                            50: '#F0FDFA', // Light Teal
+                            100: '#CCFBF1',
+                            500: '#14B8A6', // Primary Teal
+                            600: '#0D9488', 
+                            900: '#134E4A' // Dark Teal Text
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8FAFC] text-gray-800 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Global Navigation Shell -->
+    <header class="bg-white py-4 px-6 lg:px-12 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="loadPage('home', event)">
+                <div class="text-brand-500 text-3xl">
+                    <i class="ph-bold ph-person-simple-run"></i>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <div class="text-[22px] font-extrabold text-brand-900 leading-none tracking-tight">MotionRestore</div>
+                    <div class="text-[9px] text-gray-500 font-bold tracking-[0.2em] uppercase mt-1">Physiotherapy Center</div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-8 font-medium text-[14px]">
+                <a href="#" onclick="loadPage('home', event)" id="nav-home" class="nav-item text-brand-500 font-semibold transition-colors">Home</a>
+                <a href="#" onclick="loadPage('about', event)" id="nav-about" class="nav-item text-gray-700 hover:text-brand-500 transition-colors">About</a>
+                <a href="#" onclick="loadPage('services', event)" id="nav-services" class="nav-item text-gray-700 hover:text-brand-500 transition-colors">Services</a>
+                <a href="#" onclick="loadPage('specialists', event)" id="nav-specialists" class="nav-item text-gray-700 hover:text-brand-500 transition-colors">Specialists</a>
+                <a href="#" onclick="loadPage('contact', event)" id="nav-contact" class="nav-item text-gray-700 hover:text-brand-500 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center">
+                <button class="bg-brand-500 text-white px-6 py-2.5 rounded-md text-[14px] font-semibold hover:bg-brand-600 transition shadow-sm">
+                    Book Assessment
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="app-content" class="flex-1 w-full bg-[#F4F8FB]">
+        <!-- Fetched views inject here -->
+    </main>
+
+<script>
+    async function loadPage(pageName, event) {
+        if(event) event.preventDefault();
+        
+        document.querySelectorAll('.nav-item').forEach(el => {
+            el.classList.remove('text-brand-500', 'font-semibold');
+            el.classList.add('text-gray-700');
+        });
+        
+        const activeLink = document.getElementById('nav-' + pageName);
+        if(activeLink) {
+            activeLink.classList.remove('text-gray-700');
+            activeLink.classList.add('text-brand-500', 'font-semibold');
+        }
+
+        const appContent = document.getElementById('app-content');
+        appContent.innerHTML = '<div class="flex items-center justify-center h-[60vh]"><i class="ph ph-spinner animate-spin text-4xl text-brand-500"></i></div>';
+        
+        try {
+            if (pageName === 'home') {
+                const [homeRes, servicesRes,aboutRes,doctorsRes,contactRes] = await Promise.all([
+                    fetch('home.html'),
+                    fetch('services.html'),
+                    fetch('about.html'),
+                    fetch('specialists.html'),
+                    fetch('contact.html'),
+                ]);
+
+                appContent.innerHTML = 
+                    (await homeRes.text()) + 
+                    (await servicesRes.text()) + 
+                    (await aboutRes.text()) + 
+                    (await doctorsRes.text()) + 
+                    (await contactRes.text());
+            } 
+            else {
+                const response = await fetch(`${pageName}.html`);
+                if (!response.ok) throw new Error(`Could not load ${pageName}.html`);
+                appContent.innerHTML = await response.text();
+            }
+        } catch (error) {
+            appContent.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-[60vh] text-gray-500">
+                    <i class="ph ph-warning-octagon text-4xl mb-4"></i>
+                    <h2 class="text-xl font-semibold mb-2">View Not Found</h2>
+                    <p>Ensure <strong>${pageName}.html</strong> exists in your folder.</p>
+                </div>
+            `;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadPage('home');
+    });
+</script>
+</body>
+</html>

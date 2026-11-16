@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - TechStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-[#f4f6f9] antialiased min-h-screen flex flex-col">
+
+    <div id="header-container"></div>
+
+    <main class="flex-grow">
+        <!-- Hero Search -->
+        <div class="bg-blue-900 text-white py-16 px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">How can we help you today?</h1>
+                <div class="relative max-w-xl mx-auto">
+                    <i class="fas fa-search absolute left-4 top-3.5 text-gray-400 text-lg"></i>
+                    <input type="text" placeholder="Search for articles, tracking, or returns..." class="w-full pl-12 pr-4 py-3 rounded-lg text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 shadow-lg">
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto w-full px-4 py-12">
+            <!-- Topic Grid -->
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Browse Topics</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 cursor-pointer hover:shadow-md hover:border-blue-300 transition group">
+                    <i class="fas fa-box text-blue-600 text-3xl mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="font-bold text-gray-900 mb-1">Orders & Tracking</h3>
+                    <p class="text-xs text-gray-500">Track packages, edit orders, or report missing items.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 cursor-pointer hover:shadow-md hover:border-blue-300 transition group">
+                    <i class="fas fa-undo text-blue-600 text-3xl mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="font-bold text-gray-900 mb-1">Returns & Refunds</h3>
+                    <p class="text-xs text-gray-500">Start a return, check refund status, or view policies.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 cursor-pointer hover:shadow-md hover:border-blue-300 transition group">
+                    <i class="fas fa-credit-card text-blue-600 text-3xl mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="font-bold text-gray-900 mb-1">Payments & Billing</h3>
+                    <p class="text-xs text-gray-500">Update payment methods, view invoices, or fix declined cards.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 cursor-pointer hover:shadow-md hover:border-blue-300 transition group">
+                    <i class="fas fa-user-shield text-blue-600 text-3xl mb-4 group-hover:scale-110 transition"></i>
+                    <h3 class="font-bold text-gray-900 mb-1">Account & Security</h3>
+                    <p class="text-xs text-gray-500">Change passwords, update addresses, or secure your account.</p>
+                </div>
+            </div>
+
+            <!-- Contact Options -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 text-center">
+                <h2 class="text-xl font-bold text-gray-900 mb-2">Still need help?</h2>
+                <p class="text-gray-500 text-sm mb-8">Our customer support team is available 24/7 to assist you.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button class="flex flex-col items-center justify-center p-6 border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                        <i class="fas fa-comment-dots text-2xl text-blue-600 mb-2"></i>
+                        <span class="font-bold text-gray-900 text-sm">Live Chat</span>
+                        <span class="text-xs text-gray-500">Wait time: ~2 mins</span>
+                    </button>
+                    <button class="flex flex-col items-center justify-center p-6 border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                        <i class="fas fa-phone-alt text-2xl text-blue-600 mb-2"></i>
+                        <span class="font-bold text-gray-900 text-sm">Call Us</span>
+                        <span class="text-xs text-gray-500">1800-123-4567</span>
+                    </button>
+                    <button class="flex flex-col items-center justify-center p-6 border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                        <i class="fas fa-envelope text-2xl text-blue-600 mb-2"></i>
+                        <span class="font-bold text-gray-900 text-sm">Email Us</span>
+                        <span class="text-xs text-gray-500">support@techstore.com</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script>
+        // --- Core Application Logic (Auth & Cart) ---
+        let cart = JSON.parse(localStorage.getItem('techstore_cart')) || [];
+        let cartTotal = parseInt(localStorage.getItem('techstore_total')) || 0;
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count'); 
+            const totalEl = document.getElementById('cart-total');
+            if (countEl) countEl.innerText = cart.length;
+            if (totalEl) totalEl.innerText = `₹${cartTotal.toLocaleString('en-IN')}`;
+        }
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('techstore_active_user'); 
+            if (userData) {
+                const user = JSON.parse(userData);
+                const greetingEl = document.getElementById('auth-greeting');
+                const actionEl = document.getElementById('auth-action');
+                const linkEl = actionEl ? actionEl.closest('a') : null;
+                if (greetingEl) greetingEl.innerText = `Hi, ${user.name.split(' ')[0]}`;
+                if (actionEl && linkEl) {
+                    actionEl.innerText = 'Log Out';
+                    linkEl.href = "javascript:void(0)";
+                    linkEl.onclick = function() {
+                        if (confirm("Are you sure you want to log out?")) {
+                            localStorage.removeItem('techstore_active_user');
+                            window.location.reload(); 
+                        }
+                    };
+                }
+            }
+        }
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Network response not ok');
+                document.getElementById(elementId).innerHTML = await response.text();
+            } catch (error) {
+                console.error(`Error loading ${filePath}:`, error);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load from components folder (looking up one level)
+            await loadComponent('header-container', '../components/header.html');
+            await loadComponent('footer-container', '../components/footer.html');
+            checkAuthStatus();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed - TechStore</title>
+<meta name="description" content="Your TechStore order is confirmed. Track it any time from the order tracking page.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/base.css">
+<script src="/assets/app.js"></script>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+<div id="site-header"></div>
+<main id="main" class="px-4 md:px-8 py-16 max-w-[720px] mx-auto w-full flex-grow"></main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const order = store.read("ts_orders", []).find(o => o.id === id);
+  document.getElementById("main").innerHTML = order ? `
+    <div class="text-center">
+      <i class="fas fa-circle-check text-5xl text-green-500 mb-4"></i>
+      <h1 class="text-3xl font-bold mb-2">Thank you, ${order.name.split(" ")[0]}!</h1>
+      <p class="text-gray-500 mb-8">Your order <strong>${order.id}</strong> is confirmed and will reach you in 2-4 days.</p>
+    </div>
+    <div class="border border-gray-200 rounded-xl p-6 text-sm">
+      ${order.items.map(i => { const p = product(i.id); return `<div class="flex justify-between mb-2"><span>${p.name} x${i.qty}</span><span>${money(p.price*i.qty)}</span></div>`; }).join("")}
+      <div class="flex justify-between font-bold border-t border-gray-200 pt-3 mt-3"><span>Total paid (${order.pay})</span><span>${money(order.total)}</span></div>
+      <p class="text-gray-500 mt-4">Delivering to: ${order.address}</p>
+    </div>
+    <div class="flex gap-3 justify-center mt-8">
+      <a href="track-order.html?id=${order.id}" class="bg-[#2563EB] text-white px-6 py-2.5 rounded-md text-sm font-semibold">Track order</a>
+      <a href="products.html" class="border border-gray-300 px-6 py-2.5 rounded-md text-sm font-semibold">Keep shopping</a>
+    </div>`
+  : `<div class="text-center"><h1 class="text-2xl font-bold mb-3">Order not found</h1>
+      <a href="products.html" class="text-blue-600 font-semibold">Back to shopping</a></div>`;
+});
+</script>
+</body>
+</html>

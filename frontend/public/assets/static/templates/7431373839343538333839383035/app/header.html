@@ -1,0 +1,87 @@
+<!-- Top Announcement Bar -->
+<div class="bg-[#111827] text-[#D1D5DB] text-xs py-2 px-4 md:px-8 flex justify-between items-center font-sans">
+    <div class="flex gap-3 items-center">
+        <span>Free shipping on orders above ₹999</span>
+        <span class="text-gray-500">|</span>
+        <span>Easy 14-day returns</span>
+    </div>
+ <div class="hidden md:flex gap-3 items-center">
+        <a href="/support/track-order.html" class="hover:text-white">Track Order</a>
+        <span class="text-gray-500">|</span>
+        <a href="/support/help-center.html" class="hover:text-white">Help Center</a>
+        <span class="text-gray-500">|</span>
+        <a href="/support/store-locator.html" class="hover:text-white">Store Locator</a>
+        <span class="text-gray-500">|</span>
+        <span class="flex items-center gap-1 cursor-pointer hover:text-white">INR <i class="fas fa-chevron-down text-[10px]"></i></span>
+    </div>
+</div>
+
+<!-- Main Header -->
+<header class="py-5 px-4 md:px-8 flex items-center justify-between bg-white sticky top-0 z-50 shadow-sm">
+    <!-- Logo -->
+    <a href="/index.html" class="flex items-center gap-2">
+        <i class="fas fa-shopping-bag text-[#2563EB] text-3xl"></i>
+        <span class="text-2xl font-bold text-[#111827] tracking-tight">TechStore</span>
+    </a>
+
+    <!-- Search Bar -->
+    <div class="hidden lg:flex w-full max-w-2xl border border-gray-300 rounded-md overflow-hidden">
+        <div class="bg-gray-50 px-4 py-2.5 flex items-center gap-2 text-sm text-gray-700 border-r border-gray-300 cursor-pointer whitespace-nowrap">
+            All Categories <i class="fas fa-chevron-down text-xs"></i>
+        </div>
+        <input type="text" placeholder="Search for products, brands and more..." class="w-full px-4 py-2.5 outline-none text-sm text-gray-700">
+        <button onclick="alert('Search functionality coming soon!')" class="bg-[#2563EB] text-white px-6 hover:bg-blue-700 transition">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <!-- User Actions -->
+    <div class="flex items-center gap-6">
+ <a href="/auth/myaccount.html" class="hidden md:flex items-center gap-2 text-sm text-gray-700 hover:text-blue-600">
+    <i class="far fa-user text-xl"></i>
+    <div class="leading-tight">
+        <div id="auth-greeting" class="text-gray-500 text-[11px]">Login</div>
+        <div id="auth-action" class="font-semibold">My Account</div>
+    </div>
+</a>
+          
+        <a href="javascript:void(0)" onclick="alert('Wishlist opened!')" class="relative text-gray-700 hover:text-blue-600">
+            <i class="far fa-heart text-2xl"></i>
+            <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+        </a>
+     <a href="javascript:void(0)" onclick="viewCart()" class="flex items-center gap-2 text-gray-700 hover:text-blue-600">
+    <div class="relative">
+        <i class="fas fa-shopping-cart text-2xl"></i>
+        <span id="cart-count" class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+    </div>
+    <div class="hidden md:block leading-tight ml-1">
+        <div class="text-gray-500 text-[11px]">Cart</div>
+        <div id="cart-total" class="font-semibold">₹0.00</div>
+    </div>
+</a>
+    </div>
+</header>
+
+<!-- Navigation Menu -->
+<nav class="px-4 md:px-8 border-b border-gray-200 bg-white">
+    <div class="flex items-center gap-6">
+        <button onclick="document.getElementById('shop-category').scrollIntoView({behavior: 'smooth'})" class="bg-[#2563EB] text-white px-5 py-3 flex items-center gap-2 font-medium text-sm hover:bg-blue-700 transition rounded-t-md cursor-pointer">
+            <i class="fas fa-bars"></i> All Categories <i class="fas fa-chevron-down text-xs ml-4"></i>
+        </button>
+        <div class="hidden lg:flex items-center gap-5 text-[14px] font-medium text-gray-600 w-full">
+            <a href="/category/laptops.html" class="hover:text-blue-600 transition">Laptops</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Mobiles</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Audio</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Wearables</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Smart Home</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Cameras</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Accessories</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Gaming</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Televisions</a>
+            <a href="#shop-category" class="hover:text-blue-600 transition">Home Appliances</a>
+        </div>
+        <a href="#best-sellers" class="hidden lg:flex items-center gap-1 text-[14px] font-bold text-red-500 ml-auto hover:text-red-600 transition whitespace-nowrap">
+            <i class="fas fa-fire"></i> Deals
+        </a>
+    </div>
+</nav>

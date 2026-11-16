@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore Home</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+
+    <!-- Header Injection -->
+    <div id="header-container"></div>
+
+    <!-- Main Content Area -->
+    <main class="px-4 md:px-8 py-8 max-w-[1600px] mx-auto w-full flex-grow flex flex-col gap-12">
+        <div id="banner-container"></div>
+        <div id="main-sections-container"></div>
+        
+        <!-- NEW: Injection for Blog, Reviews, and FAQ -->
+        <div id="bottom-sections-container"></div>
+    </main>
+
+    <!-- NEW: Footer Injection (Outside of 'main' to allow full-width background) -->
+    <div id="footer-container"></div>
+
+    <!-- Script to Import HTML Files -->
+    <script>
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+            } catch (error) {
+                console.error(`Error loading ${filePath}:`, error);
+                document.getElementById(elementId).innerHTML = `<p class="text-red-500 p-4 border border-red-300 bg-red-50 rounded">Error loading <b>${filePath}</b>. Ensure you are running this via a local server (Live Server).</p>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadComponent('header-container', '/components/header.html');
+            loadComponent('banner-container', '/components/banner.html');
+            loadComponent('main-sections-container', '/components/main-sections.html');
+            
+            // Loading the newly created files
+            loadComponent('bottom-sections-container', '/components/bottom-sections.html');
+            loadComponent('footer-container', '/components/footer.html');
+        });
+        
+    </script>
+
+  <script>
+        // --- 1. Cart State & Logic ---
+        let cart = JSON.parse(localStorage.getItem('techstore_cart')) || [];
+        let cartTotal = parseInt(localStorage.getItem('techstore_total')) || 0;
+
+        function addToCart(product) {
+            cart.push(product);
+            cartTotal += product.price;
+            localStorage.setItem('techstore_cart', JSON.stringify(cart));
+            localStorage.setItem('techstore_total', cartTotal);
+            updateCartUI();
+            alert(`${product.name} has been added to your cart.`);
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+            if (countEl) countEl.innerText = cart.length;
+            if (totalEl) totalEl.innerText = `₹${cartTotal.toLocaleString('en-IN')}`;
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert("Your cart is currently empty.");
+                return;
+            }
+            const proceed = confirm(`You have ${cart.length} items in your cart totaling ₹${cartTotal.toLocaleString('en-IN')}. Would you like to proceed to checkout?`);
+            
+            if (proceed) {
+                localStorage.setItem('techstore_cart', JSON.stringify(cart));
+                localStorage.setItem('techstore_total', cartTotal);
+                window.location.href = '/checkout.html'; 
+            }
+        }
+
+        // --- 2. Auth State Management ---
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('techstore_active_user');
+            
+            if (userData) {
+                const user = JSON.parse(userData);
+                const greetingEl = document.getElementById('auth-greeting');
+                const actionEl = document.getElementById('auth-action');
+                
+                // Get the parent link tag (we need to ID this in header.html if it's missing, but we can also target it via the actionEl)
+                const linkEl = actionEl ? actionEl.closest('a') : null; 
+                
+                if (greetingEl) {
+                    const firstName = user.name.split(' ')[0];
+                    greetingEl.innerText = `Hi, ${firstName}`;
+                }
+                
+                if (actionEl && linkEl) {
+                    actionEl.innerText = 'Log Out';
+                    linkEl.href = "javascript:void(0)";
+                    linkEl.onclick = function() {
+                        if (confirm("Are you sure you want to log out?")) {
+                            localStorage.removeItem('techstore_active_user');
+                            window.location.reload(); 
+                        }
+                    };
+                }
+            }
+        }
+
+        // --- 3. Component Loading ---
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Network response was not ok');
+                document.getElementById(elementId).innerHTML = await response.text();
+            } catch (error) {
+                console.error(`Error loading ${filePath}:`, error);
+            }
+        }
+
+        // --- 4. Initialization ---
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load header from the components folder
+            await loadComponent('header-container', 'components/header.html');
+            
+            // Apply Auth & Cart Updates
+            checkAuthStatus();
+            updateCartUI();
+            
+            // Load the rest of the components
+            await loadComponent('banner-container', 'components/banner.html');
+            await loadComponent('main-sections-container', 'components/main-sections.html');
+            await loadComponent('bottom-sections-container', 'components/bottom-sections.html');
+            await loadComponent('footer-container', 'components/footer.html');
+        });
+    </script>
+</body>
+</html>

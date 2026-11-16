@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptops - TechStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .custom-checkbox:checked { background-color: #2563EB; border-color: #2563EB; }
+    </style>
+</head>
+<body class="bg-[#f4f6f9] antialiased flex flex-col min-h-screen">
+
+    <!-- Header Injection -->
+    <div id="header-container"></div>
+
+    <main class="max-w-[1600px] mx-auto w-full px-4 md:px-8 py-6 flex-grow flex flex-col gap-6">
+        
+        <!-- Breadcrumb & Hero Banner -->
+        <div class="text-sm text-gray-500 font-medium">
+            <a href="/index.html" class="hover:text-blue-600">Home</a> <i class="fas fa-chevron-right text-[10px] mx-2"></i> <span class="text-gray-900">Laptops</span>
+        </div>
+        <div class="bg-gradient-to-r from-[#e8f0fe] to-[#d2e3fc] rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+            <div class="z-10 max-w-lg">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-[#111827] mb-3 leading-tight">Laptops<br><span class="text-3xl md:text-4xl font-bold">Power Your Possibilities</span></h1>
+                <p class="text-gray-600 text-base mb-8">Explore high-performance laptops for work, play and everything in between.</p>
+                <div class="flex flex-wrap gap-6 text-sm font-semibold text-gray-800">
+                    <span class="flex items-center gap-2"><i class="far fa-star text-blue-600 text-lg"></i> Top Brands</span>
+                    <span class="flex items-center gap-2"><i class="far fa-file-alt text-blue-600 text-lg"></i> Latest Models</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-tags text-blue-600 text-lg"></i> Best Prices</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout (Sidebar + Grid) -->
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+            
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-64 flex-shrink-0 bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col gap-6 sticky top-24">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                    <h3 class="font-bold text-gray-900 text-lg">Filters</h3>
+                    <button onclick="clearFilters()" class="text-blue-600 text-xs font-semibold hover:underline">Clear All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <div class="flex justify-between items-center mb-3 cursor-pointer">
+                        <h4 class="font-semibold text-sm text-gray-900">Category</h4>
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Gaming" class="filter-checkbox filter-category w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Gaming Laptops
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Business" class="filter-checkbox filter-category w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Business Laptops
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Student" class="filter-checkbox filter-category w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Student Laptops
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Brand Filter -->
+                <div class="border-t border-gray-100 pt-4">
+                    <div class="flex justify-between items-center mb-3 cursor-pointer">
+                        <h4 class="font-semibold text-sm text-gray-900">Brand</h4>
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Apple" class="filter-checkbox filter-brand w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Apple
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Dell" class="filter-checkbox filter-brand w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Dell
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Asus" class="filter-checkbox filter-brand w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Asus
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" value="Lenovo" class="filter-checkbox filter-brand w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 custom-checkbox"> Lenovo
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid Area -->
+            <div class="flex-grow w-full">
+                <!-- Grid Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-4">
+                    <h2 id="product-count" class="text-xl font-bold text-gray-900">Loading...</h2>
+                </div>
+
+                <!-- Dynamic Products Container -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+                    <!-- Products will be injected here via JavaScript -->
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Injection -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script>
+        // 1. The Product Database Array
+        const products = [
+            { id: 'L1', name: 'ASUS Vivobook 15', brand: 'Asus', category: 'Student', price: 49990, oldPrice: 62990, discount: '21% OFF', rating: '4.5', reviews: '1.2K', specs: 'Intel Core i5 | 16GB RAM | 512GB SSD', tag: 'Best Seller', tagColor: 'bg-red-500' },
+            { id: 'L2', name: 'Apple MacBook Air M3', brand: 'Apple', category: 'Business', price: 114900, oldPrice: null, discount: null, rating: '4.8', reviews: '892', specs: '8GB RAM | 256GB SSD | 13.6"', tag: 'New Launch', tagColor: 'bg-green-600' },
+            { id: 'L3', name: 'Dell Inspiron 14', brand: 'Dell', category: 'Business', price: 57990, oldPrice: 67990, discount: '15% OFF', rating: '4.4', reviews: '1.1K', specs: 'Intel Core i5 | 16GB RAM | 512GB SSD', tag: 'Popular', tagColor: 'bg-purple-600' },
+            { id: 'L4', name: 'Lenovo LOQ Gaming', brand: 'Lenovo', category: 'Gaming', price: 77990, oldPrice: 89990, discount: '13% OFF', rating: '4.6', reviews: '980', specs: 'AMD Ryzen 7 | 16GB RAM | 1TB SSD', tag: 'Gaming', tagColor: 'bg-orange-500' }
+        ];
+
+        // 2. Rendering Function
+        function renderProducts(itemsToRender) {
+            const grid = document.getElementById('product-grid');
+            const count = document.getElementById('product-count');
+            
+            grid.innerHTML = ''; // Clear current products
+            count.innerText = `${itemsToRender.length} Laptops`;
+
+            if (itemsToRender.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 font-medium">No laptops found matching your filters.</div>`;
+                return;
+            }
+
+            let htmlString = '';
+            itemsToRender.forEach(product => {
+                // Handle optional old price & discount tags safely
+                let priceSection = `<span class="text-gray-900 font-bold text-lg">₹${product.price.toLocaleString('en-IN')}</span>`;
+                let discountTag = '';
+                
+                if (product.oldPrice) {
+                    priceSection = `
+                        <span class="text-red-600 font-bold text-lg">₹${product.price.toLocaleString('en-IN')}</span>
+                        <span class="text-xs text-gray-400 line-through">₹${product.oldPrice.toLocaleString('en-IN')}</span>
+                    `;
+                    discountTag = `<span class="bg-green-100 text-green-700 text-[10px] font-bold px-1.5 py-0.5 rounded">${product.discount}</span>`;
+                }
+
+                htmlString += `
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 relative flex flex-col hover:shadow-lg transition">
+                        <span class="absolute top-3 left-3 ${product.tagColor} text-white text-[10px] font-bold px-2 py-0.5 rounded-sm">${product.tag}</span>
+                        <button class="absolute top-3 right-3 text-gray-400 hover:text-red-500 transition"><i class="far fa-heart"></i></button>
+                        <div class="h-40 flex items-center justify-center my-4">
+                            <div class="bg-gray-100 w-full h-full rounded flex items-center justify-center text-gray-400 text-xs">Laptop Img</div>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900 mb-1 leading-snug">${product.name}</h3>
+                        <p class="text-xs text-gray-500 mb-2">${product.specs}</p>
+                        <div class="flex items-center gap-1 text-yellow-400 text-[10px] mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-500 ml-1 font-medium text-xs">${product.rating} (${product.reviews})</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-baseline gap-2">
+                                ${priceSection}
+                            </div>
+                            ${discountTag}
+                        </div>
+                        <button onclick="addToCart({id: '${product.id}', name: '${product.name}', price: ${product.price}})" class="mt-auto w-full bg-blue-600 text-white py-2 rounded-md font-semibold text-sm hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart text-xs"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+            });
+            grid.innerHTML = htmlString;
+        }
+
+        // 3. Filtering Logic
+        function applyFilters() {
+            // Get all checked values
+            const checkedCategories = Array.from(document.querySelectorAll('.filter-category:checked')).map(cb => cb.value);
+            const checkedBrands = Array.from(document.querySelectorAll('.filter-brand:checked')).map(cb => cb.value);
+
+            const filteredProducts = products.filter(product => {
+                // If array is empty (nothing checked), allow everything. Otherwise, require a match.
+                const categoryMatch = checkedCategories.length === 0 || checkedCategories.includes(product.category);
+                const brandMatch = checkedBrands.length === 0 || checkedBrands.includes(product.brand);
+                
+                return categoryMatch && brandMatch;
+            });
+
+            renderProducts(filteredProducts);
+        }
+
+        function clearFilters() {
+            document.querySelectorAll('.filter-checkbox').forEach(cb => cb.checked = false);
+            applyFilters();
+        }
+
+        // Attach event listeners to all checkboxes
+        document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', applyFilters);
+        });
+
+        // --- Core Application Logic (Auth & Cart) ---
+        let cart = JSON.parse(localStorage.getItem('techstore_cart')) || [];
+        let cartTotal = parseInt(localStorage.getItem('techstore_total')) || 0;
+
+        function addToCart(product) {
+            cart.push(product);
+            cartTotal += product.price;
+            localStorage.setItem('techstore_cart', JSON.stringify(cart));
+            localStorage.setItem('techstore_total', cartTotal);
+            updateCartUI();
+            alert(`${product.name} added to cart!`);
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count-header'); // Targeting header dynamically
+            const totalEl = document.getElementById('cart-total-header');
+            if (countEl) countEl.innerText = cart.length;
+            if (totalEl) totalEl.innerText = `₹${cartTotal.toLocaleString('en-IN')}`;
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert("Your cart is currently empty.");
+                return;
+            }
+            
+            const proceed = confirm(`You have ${cart.length} items in your cart totaling ₹${cartTotal.toLocaleString('en-IN')}. Would you like to proceed to checkout?`);
+            
+            if (proceed) {
+                // Ensure cart data is saved before redirecting
+                localStorage.setItem('techstore_cart', JSON.stringify(cart));
+                localStorage.setItem('techstore_total', cartTotal);
+                
+                // Redirect to checkout at the root of your project
+                window.location.href = '/checkout.html'; 
+            }
+        }
+
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('techstore_active_user'); 
+            if (userData) {
+                const user = JSON.parse(userData);
+                const greetingEl = document.getElementById('auth-greeting');
+                if (greetingEl) greetingEl.innerText = `Hi, ${user.name.split(' ')[0]}`;
+            }
+        }
+
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Network response not ok');
+                document.getElementById(elementId).innerHTML = await response.text();
+            } catch (error) {
+                console.error(`Error loading ${filePath}:`, error);
+            }
+        }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+            // Load components from the new folder
+            await loadComponent('header-container', '../components/header.html');
+            await loadComponent('footer-container', '../components/footer.html');
+            
+            // Re-bind dynamic header IDs since we injected them
+            document.querySelector('.fa-shopping-cart').nextElementSibling.id = 'cart-count-header';
+            
+            checkAuthStatus();
+            updateCartUI();
+            
+            // Initial render of all products
+            renderProducts(products);
+        });
+    </script>
+</body>
+</html>

@@ -6,6 +6,10 @@ const path = require('path');
 const auth = require('../../../backend/auth');
 const customerAuth = require('../../../backend/customer-auth');
 const imageContentType = require('../../../backend/image-content-type');
+const {
+  staticImageDataUriUrl,
+  templateAssetKey
+} = require('../../../backend/static-assets');
 const { createInquiry, InquiryValidationError } = require('../../../backend/inquiries');
 const { createDownload, DownloadValidationError } = require('../../../backend/downloads');
 const {
@@ -26,6 +30,8 @@ if (process.env.MONGODB_DNS_SERVERS) {
 
 const DATABASE_NAME = process.env.MONGODB_DATABASE || 'codemarket';
 let bucketPromise;
+
+class StaticAssetUploadError extends Error {}
 
 function getBucket() {
   if (!process.env.MONGODB_URI) {
@@ -150,25 +156,6 @@ function contentTypeFor(fileName) {
   })[extension] || 'application/octet-stream';
 }
 
-async function writeAsset(bucket, filename, contents, contentType) {
-  const upload = bucket.openUploadStream(filename, {
-    metadata: { contentType }
-  });
-  const completed = new Promise((resolve, reject) => {
-    upload.once('finish', resolve);
-    upload.once('error', reject);
-  });
-
-  upload.end(contents);
-  await completed;
-
-  const previousFiles = await bucket.find({
-    filename,
-    _id: { $ne: upload.id }
-  }).toArray();
-  await Promise.all(previousFiles.map((file) => bucket.delete(file._id)));
-}
-
 async function readAll(bucket) {
   const files = await bucket.find().sort({ uploadDate: 1 }).toArray();
   const latestByKey = new Map();
@@ -280,26 +267,35 @@ function summarizeData(data) {
 
   return {
     ...data,
-    cm_templates: data.cm_templates.map((template) => ({
-      id: template.id,
-      title: typeof template.title === 'string' ? template.title.slice(0, 200) : '',
-      description: typeof template.description === 'string' ? template.description.slice(0, 2000) : '',
-      category: typeof template.category === 'string' ? template.category.slice(0, 200) : 'Others',
-      price: Number.isFinite(Number(template.price)) ? Number(template.price) : 0,
-      status: typeof template.status === 'string' ? template.status.slice(0, 40) : 'Draft',
-      badge: typeof template.badge === 'string' ? template.badge.slice(0, 40) : '',
-      image: typeof template.image === 'string' ? template.image : undefined,
-      gallery: Array.isArray(template.gallery)
-        ? template.gallery.filter((item) => typeof item === 'string').slice(0, 12)
-        : [],
-      demoUrl: typeof template.demoUrl === 'string' ? template.demoUrl.slice(0, 2000) : '',
-      fileName: typeof template.fileName === 'string' ? template.fileName.slice(0, 255) : '',
-      hasAppData: template.hasAppData === true,
-      appEntry: typeof template.appEntry === 'string' ? template.appEntry.slice(0, 255) : '',
-      createdAt: template.createdAt,
-      views: Number(template.views) || 0,
-      sales: Number(template.sales) || 0
-    }))
+    cm_templates: data.cm_templates.map((template) => {
+      const assetKey = templateAssetKey(template.id);
+
+      return {
+        id: template.id,
+        assetKey,
+        staticAssets: template.staticAssets === true,
+        title: typeof template.title === 'string' ? template.title.slice(0, 200) : '',
+        description: typeof template.description === 'string' ? template.description.slice(0, 2000) : '',
+        category: typeof template.category === 'string' ? template.category.slice(0, 200) : 'Others',
+        price: Number.isFinite(Number(template.price)) ? Number(template.price) : 0,
+        status: typeof template.status === 'string' ? template.status.slice(0, 40) : 'Draft',
+        badge: typeof template.badge === 'string' ? template.badge.slice(0, 40) : '',
+        image: typeof template.image === 'string'
+          ? staticImageDataUriUrl(assetKey, 'cover', template.image)
+          : undefined,
+        gallery: Array.isArray(template.gallery)
+          ? template.gallery.filter((item) => typeof item === 'string').slice(0, 12)
+            .map((item, index) => staticImageDataUriUrl(assetKey, `gallery/${index}`, item))
+          : [],
+        demoUrl: typeof template.demoUrl === 'string' ? template.demoUrl.slice(0, 2000) : '',
+        fileName: typeof template.fileName === 'string' ? template.fileName.slice(0, 255) : '',
+        hasAppData: template.hasAppData === true,
+        appEntry: typeof template.appEntry === 'string' ? template.appEntry.slice(0, 255) : '',
+        createdAt: template.createdAt,
+        views: Number(template.views) || 0,
+        sales: Number(template.sales) || 0
+      };
+    })
   };
 }
 
@@ -325,69 +321,28 @@ async function mergeTemplateAssets(bucket, incomingTemplates) {
   });
 }
 
-async function storeTemplateAssets(bucket, templates) {
+function storeTemplateAssets(templates) {
   if (!Array.isArray(templates)) return templates;
 
   const storedTemplates = [];
   for (const template of templates) {
-    const id = String(template.id);
-    const assetPrefix = `template-assets/${encodeURIComponent(id)}`;
-    const summary = { ...template };
-
-    const image = parseDataUri(template.image);
-    if (image) {
-      await writeAsset(bucket, `${assetPrefix}/image`, image.contents, image.contentType);
-      summary.image = `/api/assets/${encodeURIComponent(id)}/image`;
-    }
-
-    if (Array.isArray(template.gallery)) {
-      summary.gallery = [];
-      for (let index = 0; index < template.gallery.length; index += 1) {
-        const galleryImage = parseDataUri(template.gallery[index]);
-        if (!galleryImage) {
-          if (typeof template.gallery[index] === 'string') {
-            summary.gallery.push(template.gallery[index]);
-          }
-          continue;
-        }
-
-        await writeAsset(
-          bucket,
-          `${assetPrefix}/gallery/${index}`,
-          galleryImage.contents,
-          galleryImage.contentType
-        );
-        summary.gallery.push(`/api/assets/${encodeURIComponent(id)}/gallery/${index}`);
-      }
-    }
-
     const appData = template.appData;
-    const appFiles = appData && typeof appData === 'object' && !Array.isArray(appData)
-      ? Object.entries(appData)
-      : [];
-    const htmlEntry = appFiles.find(([fileName]) => fileName.toLowerCase() === 'index.html')
-      || appFiles.find(([fileName]) => /\.html?$/i.test(fileName));
+    const hasAppFiles = appData &&
+      typeof appData === 'object' &&
+      !Array.isArray(appData) &&
+      Object.keys(appData).length > 0;
+    const hasInlineImages = (typeof template.image === 'string' && /^data:/i.test(template.image)) ||
+      (Array.isArray(template.gallery) && template.gallery.some((image) =>
+        typeof image === 'string' && /^data:/i.test(image)
+      ));
+    if (hasAppFiles || hasInlineImages) {
+      throw new StaticAssetUploadError('Add images and app files to the deployed static assets instead of uploading them through the dashboard.');
+    }
 
-    if (appFiles.length) {
-      summary.hasAppData = true;
-      if (!template.appEntry && htmlEntry) summary.appEntry = htmlEntry[0];
-    } else if (appData !== undefined) {
+    const summary = { ...template };
+    if (appData !== undefined && !(appData === null && template.hasAppData === true)) {
       summary.hasAppData = false;
       if (appData === null) summary.appEntry = '';
-    }
-
-    for (const [fileName, contents] of appFiles) {
-      if (typeof contents !== 'string') {
-        throw new TypeError(`Template asset "${fileName}" must be a string`);
-      }
-
-      const embeddedAsset = parseDataUri(contents);
-      await writeAsset(
-        bucket,
-        `${assetPrefix}/app/${encodeURIComponent(fileName)}`,
-        embeddedAsset ? embeddedAsset.contents : Buffer.from(contents),
-        embeddedAsset ? embeddedAsset.contentType : contentTypeFor(fileName)
-      );
     }
 
     delete summary.appData;
@@ -399,7 +354,7 @@ async function storeTemplateAssets(bucket, templates) {
 async function writeValue(bucket, key, value) {
   if (key === 'cm_templates') {
     value = await mergeTemplateAssets(bucket, value);
-    value = await storeTemplateAssets(bucket, value);
+    value = storeTemplateAssets(value);
   }
 
   const upload = bucket.openUploadStream(key);
@@ -1013,6 +968,9 @@ exports.handler = async (event) => {
       await writeValue(await getBucket(), dataKeyMatch[1], value);
       return jsonResponse(200, { success: true });
     } catch (error) {
+      if (error instanceof StaticAssetUploadError) {
+        return jsonResponse(400, { error: error.message });
+      }
       console.error('POST /api/data/:key failed:', error);
       return jsonResponse(500, { error: 'Failed to save data store' });
     }

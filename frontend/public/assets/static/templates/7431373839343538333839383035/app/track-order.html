@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - TechStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-[#f4f6f9] antialiased min-h-screen flex flex-col">
+
+    <div id="header-container"></div>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-12 flex-grow">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-3">Track Your Order</h1>
+            <p class="text-gray-600 text-sm">Enter your Order ID and Email Address to see your delivery status.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 max-w-xl mx-auto">
+            <form id="track-form" class="flex flex-col gap-5">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-1">Order ID</label>
+                    <input type="text" id="order-id" placeholder="e.g. TS-987654321" class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500 text-sm" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-1">Email Address</label>
+                    <input type="email" id="order-email" placeholder="Email used during checkout" class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500 text-sm" required>
+                </div>
+                <button type="submit" class="w-full bg-[#2563EB] text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition shadow-sm mt-2">
+                    Track Order
+                </button>
+            </form>
+
+            <!-- Tracking Result (Hidden by default) -->
+            <div id="tracking-result" class="hidden mt-8 pt-8 border-t border-gray-100">
+                <h3 class="font-bold text-gray-900 mb-6">Status: <span class="text-blue-600">On the way</span></h3>
+                
+                <div class="relative pl-6 border-l-2 border-blue-600 space-y-6">
+                    <div class="relative">
+                        <div class="absolute -left-[31px] bg-blue-600 w-4 h-4 rounded-full border-4 border-white"></div>
+                        <p class="font-bold text-sm text-gray-900">Out for Delivery</p>
+                        <p class="text-xs text-gray-500">Today, 09:45 AM</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] bg-blue-600 w-4 h-4 rounded-full border-4 border-white"></div>
+                        <p class="font-bold text-sm text-gray-900">Arrived at local hub</p>
+                        <p class="text-xs text-gray-500">Yesterday, 14:30 PM</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] bg-gray-300 w-4 h-4 rounded-full border-4 border-white"></div>
+                        <p class="font-bold text-sm text-gray-400">Order Placed</p>
+                        <p class="text-xs text-gray-400">Sept 10, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script>
+        document.getElementById('track-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate an API call delay, then show results
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Locating...";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('tracking-result').classList.remove('hidden');
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 800);
+        });
+
+        // --- Core Application Logic (Auth & Cart) ---
+        let cart = JSON.parse(localStorage.getItem('techstore_cart')) || [];
+        let cartTotal = parseInt(localStorage.getItem('techstore_total')) || 0;
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count'); 
+            const totalEl = document.getElementById('cart-total');
+            if (countEl) countEl.innerText = cart.length;
+            if (totalEl) totalEl.innerText = `₹${cartTotal.toLocaleString('en-IN')}`;
+        }
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('techstore_active_user'); 
+            if (userData) {
+                const user = JSON.parse(userData);
+                const greetingEl = document.getElementById('auth-greeting');
+                const actionEl = document.getElementById('auth-action');
+                const linkEl = actionEl ? actionEl.closest('a') : null;
+                if (greetingEl) greetingEl.innerText = `Hi, ${user.name.split(' ')[0]}`;
+                if (actionEl && linkEl) {
+                    actionEl.innerText = 'Log Out';
+                    linkEl.href = "javascript:void(0)";
+                    linkEl.onclick = function() {
+                        if (confirm("Are you sure you want to log out?")) {
+                            localStorage.removeItem('techstore_active_user');
+                            window.location.reload(); 
+                        }
+                    };
+                }
+            }
+        }
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Network response not ok');
+                document.getElementById(elementId).innerHTML = await response.text();
+            } catch (error) {
+                console.error(`Error loading ${filePath}:`, error);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load from components folder (looking up one level)
+            await loadComponent('header-container', '../components/header.html');
+            await loadComponent('footer-container', '../components/footer.html');
+            checkAuthStatus();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

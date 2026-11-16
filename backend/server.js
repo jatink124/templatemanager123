@@ -9,6 +9,7 @@ const { randomUUID } = require('node:crypto');
 const bodyParser = require('body-parser');
 const MongoDataStore = require('./mongo-data-store');
 const imageContentType = require('./image-content-type');
+const { templateAssetKey } = require('./static-assets');
 const auth = require('./auth');
 const customerAuth = require('./customer-auth');
 const { createInquiry, InquiryValidationError } = require('./inquiries');
@@ -55,6 +56,10 @@ app.use(bodyParser.json({
     }
 }));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
+app.use('/api/assets/static', express.static(
+    path.join(FRONTEND_DIR, 'public', 'assets', 'static'),
+    { fallthrough: true, maxAge: '1h' }
+));
 
 function isAdminRequest(req) {
     return auth.isAuthenticated(req.headers.cookie);
@@ -76,6 +81,7 @@ function publicStoreData(data) {
                         !Array.isArray(appData) &&
                         Object.keys(appData).length > 0;
                     publicTemplate.hasAppData = publicTemplate.hasAppData === true || Boolean(hasAppFiles);
+                    publicTemplate.assetKey = templateAssetKey(publicTemplate.id);
 
                     if (typeof publicTemplate.image === 'string' &&
                         publicTemplate.image.startsWith('data:')) {
@@ -100,6 +106,12 @@ function publicStoreData(data) {
 
 function adminStoreData(data) {
     const { cm_customers, ...adminData } = data;
+    if (Array.isArray(adminData.cm_templates)) {
+        adminData.cm_templates = adminData.cm_templates.map((template) => ({
+            ...template,
+            assetKey: templateAssetKey(template.id)
+        }));
+    }
     return adminData;
 }
 

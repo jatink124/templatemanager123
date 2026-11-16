@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Locator - TechStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#f4f6f9] antialiased min-h-screen flex flex-col">
+
+    <div id="header-container"></div>
+
+    <main class="max-w-[1400px] mx-auto w-full px-4 py-8 flex-grow flex flex-col">
+        
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Find a Store Near You</h1>
+            <p class="text-gray-600 text-sm">Experience our latest technology in person.</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6 h-full flex-grow">
+            <!-- Sidebar: Search & Results -->
+            <div class="w-full lg:w-[400px] flex-shrink-0 flex flex-col gap-4">
+                
+                <!-- Search Box -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3.5 top-3.5 text-gray-400"></i>
+                        <input type="text" placeholder="Enter City or PIN code" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-blue-500 text-sm shadow-sm">
+                        <button class="absolute right-2 top-2 bg-blue-600 text-white p-1.5 rounded-md hover:bg-blue-700 transition"><i class="fas fa-location-arrow text-xs w-5"></i></button>
+                    </div>
+                </div>
+
+                <!-- Results List -->
+                <div class="flex flex-col gap-4 overflow-y-auto pr-2 no-scrollbar" style="max-height: 600px;">
+                    <!-- Store 1 -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-blue-500 relative cursor-pointer">
+                        <span class="absolute top-4 right-4 text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">2.4 km</span>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">TechStore Flagship</h3>
+                        <p class="text-sm text-gray-600 mb-3 line-clamp-2">Nexus Mall, Level 2, Koramangala, Bengaluru, 560095</p>
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                            <i class="far fa-clock text-blue-500"></i> Open today: 10:00 AM - 9:30 PM
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
+                            <i class="fas fa-phone-alt text-blue-500"></i> +91 80 1234 5678
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-50 text-blue-600 py-2 rounded-md font-semibold text-xs border border-blue-100 hover:bg-blue-100 transition">Get Directions</button>
+                            <button class="flex-1 bg-white text-gray-700 py-2 rounded-md font-semibold text-xs border border-gray-300 hover:bg-gray-50 transition">Store Details</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Store 2 -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 cursor-pointer hover:border-gray-300 transition">
+                        <span class="absolute top-4 right-4 text-xs font-bold text-gray-500">5.8 km</span>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">TechStore Hub</h3>
+                        <p class="text-sm text-gray-600 mb-3 line-clamp-2">Phoenix Marketcity, Whitefield Main Rd, Bengaluru, 560048</p>
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                            <i class="far fa-clock text-blue-500"></i> Open today: 11:00 AM - 9:00 PM
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
+                            <i class="fas fa-phone-alt text-blue-500"></i> +91 80 9876 5432
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-blue-50 text-blue-600 py-2 rounded-md font-semibold text-xs border border-blue-100 hover:bg-blue-100 transition">Get Directions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Map Area -->
+            <div class="w-full flex-grow bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden relative min-h-[400px]">
+                <!-- Placeholder for actual Google Maps iframe -->
+                <div class="absolute inset-0 bg-[#e5e7eb] flex flex-col items-center justify-center text-gray-500">
+                    <i class="fas fa-map-marked-alt text-5xl mb-3 text-gray-400"></i>
+                    <p class="font-semibold text-sm">Interactive Map View</p>
+                    <p class="text-xs">Google Maps Integration Goes Here</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script>
+        // --- Core Application Logic (Auth & Cart) ---
+        let cart = JSON.parse(localStorage.getItem('techstore_cart')) || [];
+        let cartTotal = parseInt(localStorage.getItem('techstore_total')) || 0;
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count'); 
+            const totalEl = document.getElementById('cart-total');
+            if (countEl) countEl.innerText = cart.length;
+            if (totalEl) totalEl.innerText = `₹${cartTotal.toLocaleString('en-IN')}`;
+        }
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('techstore_active_user'); 
+            if (userData) {
+                const user = JSON.parse(userData);
+                const greetingEl = document.getElementById('auth-greeting');
+                const actionEl = document.getElementById('auth-action');
+                const linkEl = actionEl ? actionEl.closest('a') : null;
+                if (greetingEl) greetingEl.innerText = `Hi, ${user.name.split(' ')[0]}`;
+                if (actionEl && linkEl) {
+                    actionEl.innerText = 'Log Out';
+                    linkEl.href = "javascript:void(0)";
+                    linkEl.onclick = function() {
+                        if (confirm("Are you sure you want to log out?")) {
+                            localStorage.removeItem('techstore_active_user');
+                            window.location.reload(); 
+                        }
+                    };
+                }
+            }
+        }
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Network response not ok');
+                document.getElementById(elementId).innerHTML = await response.text();
+            } catch (error) {
+                console.error(`Error loading ${filePath}:`, error);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load from components folder (looking up one level)
+            await loadComponent('header-container', '../components/header.html');
+            await loadComponent('footer-container', '../components/footer.html');
+            checkAuthStatus();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

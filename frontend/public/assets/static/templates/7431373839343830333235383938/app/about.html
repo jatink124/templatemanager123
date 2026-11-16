@@ -1,0 +1,109 @@
+<!-- about.html -->
+
+<!-- Top Section: About Intro & Stats -->
+<section class="w-full flex flex-col lg:flex-row bg-brand-light">
+    
+    <!-- Left & Center Area (Text + Image) -->
+    <div class="relative w-full lg:w-[72%] xl:w-[75%] flex flex-col">
+        
+        <!-- Background Image Container -->
+        <div class="absolute inset-y-0 right-0 w-full lg:w-[65%] z-0">
+            <!-- Gradient Overlay to fade the image seamlessly into the left background color -->
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-light via-brand-light/40 to-transparent to-30% z-10"></div>
+            
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop" 
+                 alt="Experienced Attorney" 
+                 class="w-full h-full object-cover object-top opacity-95">
+        </div>
+
+        <!-- Text Content -->
+        <div class="relative z-20 w-full lg:w-[75%] xl:w-[65%] px-6 lg:pl-12 xl:pl-20 py-16 lg:py-24 flex flex-col justify-center h-full">
+            <div class="text-[12px] font-bold text-gray-500 tracking-[0.2em] uppercase mb-4">
+                About Anderson & Blake
+            </div>
+            
+            <h2 class="text-4xl sm:text-5xl lg:text-[52px] font-serif font-bold text-brand-dark mb-6 leading-[1.1] tracking-tight">
+                Committed to Justice.<br>
+                Focused on You.
+            </h2>
+            
+            <p class="text-gray-600 text-[16px] leading-relaxed mb-8 max-w-[480px]">
+                With decades of combined experience, our attorneys provide strategic legal solutions with integrity, professionalism, and a client-first approach. We believe in making the legal process clear, transparent and results driven.
+            </p>
+            
+            <button class="bg-brand-gold text-white px-8 py-3.5 rounded text-sm font-semibold hover:bg-brand-goldHover transition flex items-center gap-2 w-max">
+                Learn More About Us <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Right Sidebar Stats Area -->
+    <div class="w-full lg:w-[28%] xl:w-[25%] bg-brand-dark flex flex-col justify-center py-16 px-10 xl:px-14 border-l border-white/5 relative z-20">
+        <div class="flex flex-col gap-12 max-w-xs mx-auto lg:mx-0">
+            
+            <!-- Stat 1 -->
+            <div class="flex items-center gap-5">
+                <div class="text-brand-gold text-[38px] shrink-0">
+                    <i class="ph-fill ph-users-three"></i>
+                </div>
+                <div class="flex flex-col">
+                    <div class="text-3xl font-serif font-bold text-white mb-0.5">2,500+</div>
+                    <div class="text-[13px] text-gray-300">Clients Served</div>
+                </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="flex items-center gap-5">
+                <div class="text-brand-gold text-[38px] shrink-0">
+                    <i class="ph-fill ph-file-text"></i>
+                </div>
+                <div class="flex flex-col">
+                    <div class="text-3xl font-serif font-bold text-white mb-0.5">15+</div>
+                    <div class="text-[13px] text-gray-300">Years of Experience</div>
+                </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="flex items-center gap-5">
+                <div class="text-brand-gold text-[38px] shrink-0">
+                    <i class="ph-fill ph-trophy"></i>
+                </div>
+                <div class="flex flex-col">
+                    <div class="text-3xl font-serif font-bold text-white mb-0.5">98%</div>
+                    <div class="text-[13px] text-gray-300">Case Success Rate</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Bottom Section: Call To Action Banner -->
+<section class="relative w-full py-10 lg:py-14 flex items-center justify-center overflow-hidden bg-brand-dark border-t border-white/10">
+    
+    <!-- Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+        <!-- Deep blue overlay to ensure text readability -->
+        <div class="absolute inset-0 bg-brand-dark/85 z-10"></div>
+        <!-- Architectural pillars background -->
+        <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=1600&auto=format&fit=crop" 
+             alt="Courthouse Pillars" 
+             class="w-full h-full object-cover opacity-60 mix-blend-luminosity">
+    </div>
+    
+    <!-- Content -->
+    <div class="relative z-20 max-w-3xl mx-auto px-6 text-center flex flex-col items-center">
+        <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-4 tracking-tight">
+            Need Legal Advice?
+        </h2>
+        
+        <p class="text-gray-200 text-[16px] md:text-[17px] mb-8">
+            Schedule a confidential consultation with our experienced attorneys today.
+        </p>
+        
+        <button class="bg-brand-gold text-white px-8 py-3.5 rounded text-sm font-semibold hover:bg-brand-goldHover transition flex items-center gap-2 shadow-lg shadow-black/20">
+            Schedule a Consultation <i class="ph-bold ph-arrow-right"></i>
+        </button>
+    </div>
+    
+</section>

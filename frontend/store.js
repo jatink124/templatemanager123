@@ -16,6 +16,11 @@
 
   const PLACEHOLDER =
     "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80";
+  function templateAssetKey(templateId) {
+    return Array.from(new TextEncoder().encode(String(templateId)))
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+  }
 
   const DEFAULT_CATEGORIES = [
     { id: "c1", name: "Web Templates", icon: "ph-desktop", color: "brand", active: true },
@@ -110,6 +115,9 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(value)
+    }).then(response => {
+        if (response.ok) return;
+        throw new Error(`Data API returned ${response.status}`);
     }).catch(err => console.error("Failed to save to backend:", err));
 
     document.dispatchEvent(new CustomEvent("cm:changed", { detail: { key } }));
@@ -194,8 +202,9 @@
     },
     addTemplate(data) {
       const list = Store.templates();
+      const id = data.id || "t" + Date.now();
       const item = {
-        id: "t" + Date.now(),
+        id,
         title: data.title,
         description: data.description || "",
         category: data.category || "Others",
@@ -209,6 +218,9 @@
         fileName: data.fileName || "",
         appData: data.appData || null,
         appEntry: data.appEntry || "",
+        hasAppData: data.hasAppData === true || Boolean(data.appEntry),
+        assetKey: templateAssetKey(id),
+        staticAssets: data.staticAssets === true || Boolean(data.appEntry),
         views: 0,
         sales: 0,
         createdAt: new Date().toISOString(),
@@ -519,7 +531,13 @@
 
       function stage() {
         if (mode === "app" && (t.hasAppData || t.appData)) {
-            const appUrl = `${API_URL}/assets/${encodeURIComponent(String(t.id))}/app/${encodeURIComponent(t.appEntry || "index.html")}`;
+            const appPath = String(t.appEntry || "index.html")
+              .split("/")
+              .map(encodeURIComponent)
+              .join("/");
+            const appUrl = t.staticAssets && t.assetKey
+              ? `${API_URL}/assets/static/templates/${encodeURIComponent(t.assetKey)}/app/${appPath}`
+              : `${API_URL}/assets/${encodeURIComponent(String(t.id))}/app/${appPath}`;
             return `<iframe src="${esc(appUrl)}" title="Interactive preview of ${esc(t.title)}" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:100%;border:0;background:#fff;display:block"></iframe>`;
         }
         if (mode === "live" && t.demoUrl) {

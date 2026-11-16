@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TechStore</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-login-gradient {
+            background: linear-gradient(135deg, #e0ebff 0%, #f0f5ff 100%);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-[#f8fafc]">
+
+    <!-- Simplified Header matching the image -->
+    <header class="py-4 px-6 md:px-12 bg-white flex items-center justify-between shadow-sm sticky top-0 z-50">
+        <a href="index.html" class="flex items-center gap-2">
+            <i class="fas fa-shopping-bag text-[#2563EB] text-2xl md:text-3xl"></i>
+            <span class="text-xl md:text-2xl font-bold text-[#111827] tracking-tight">TechStore</span>
+        </a>
+        
+        <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-600">
+            <a href="#" class="hover:text-blue-600">Laptops</a>
+            <a href="#" class="hover:text-blue-600">Mobiles</a>
+            <a href="#" class="hover:text-blue-600">Audio</a>
+            <a href="#" class="hover:text-blue-600">Smart Home</a>
+            <a href="#" class="hover:text-blue-600">Cameras</a>
+            <a href="#" class="text-red-500 font-bold">Deals</a>
+        </div>
+
+        <div class="hidden md:flex items-center border border-gray-200 rounded-md bg-gray-50 px-3 py-2 w-80">
+            <i class="fas fa-search text-gray-400 text-sm"></i>
+            <input type="text" placeholder="Search products, brands and more..." class="bg-transparent outline-none w-full ml-2 text-sm text-gray-700">
+        </div>
+
+        <div class="flex items-center gap-5 text-gray-700">
+            <a href="#" class="hover:text-blue-600"><i class="far fa-heart text-xl"></i></a>
+            <a href="#" class="hover:text-blue-600 relative">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+            </a>
+            <a href="login.html" class="flex items-center gap-2 text-blue-600 font-semibold text-sm">
+                <i class="far fa-user text-xl"></i> My Account
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow flex flex-col lg:flex-row w-full h-full">
+        
+        <!-- Left Side: Promo Content -->
+        <div class="lg:w-1/2 bg-login-gradient p-8 md:p-12 lg:p-20 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10">
+                <p class="text-blue-600 text-xs font-bold tracking-widest uppercase mb-3">Welcome Back</p>
+                <h1 class="text-4xl md:text-5xl lg:text-[56px] font-extrabold text-[#111827] mb-4 leading-[1.1]">Your Tech<br>Journey Continues</h1>
+                <p class="text-slate-600 text-lg mb-10 max-w-md">Log in to your account and get a smoother, smarter shopping experience.</p>
+                
+                <!-- Features Grid -->
+                <div class="grid grid-cols-4 gap-4 max-w-md mb-12">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-500 shadow-sm mb-2"><i class="fas fa-shopping-bag"></i></div>
+                        <span class="text-xs font-medium text-slate-700">Track<br>Your Orders</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-500 shadow-sm mb-2"><i class="fas fa-heart"></i></div>
+                        <span class="text-xs font-medium text-slate-700">Save Your<br>Favorites</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-500 shadow-sm mb-2"><i class="fas fa-cog"></i></div>
+                        <span class="text-xs font-medium text-slate-700">Manage<br>Your Profile</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-500 shadow-sm mb-2"><i class="fas fa-percentage"></i></div>
+                        <span class="text-xs font-medium text-slate-700">Access<br>Exclusive Deals</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Composite Image Placeholder -->
+            <div class="relative w-full max-w-lg mx-auto mt-auto z-10 hidden md:block">
+                <!-- Replace src with your actual image path -->
+                <img src="images/login-promo.png" alt="Tech Products" class="w-full h-auto object-contain drop-shadow-2xl">
+            </div>
+
+            <!-- Bottom Trust Badges -->
+            <div class="mt-8 flex flex-wrap gap-6 border-t border-blue-200/50 pt-6 relative z-10">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-users text-blue-500 text-xl"></i>
+                    <div>
+                        <p class="font-bold text-[#111827] text-sm leading-tight">1M+</p>
+                        <p class="text-xs text-slate-500">Happy Customers</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-shield-alt text-blue-500 text-xl"></i>
+                    <div>
+                        <p class="font-bold text-[#111827] text-sm leading-tight">100%</p>
+                        <p class="text-xs text-slate-500">Secure Shopping</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-truck text-blue-500 text-xl"></i>
+                    <div>
+                        <p class="font-bold text-[#111827] text-sm leading-tight">Fast & Reliable</p>
+                        <p class="text-xs text-slate-500">Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="lg:w-1/2 flex items-center justify-center p-6 md:p-12">
+            <div class="w-full max-w-md flex flex-col items-center">
+                
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] w-full border border-gray-100">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-[#111827] mb-2">Log In to Your Account</h2>
+                        <p class="text-sm text-slate-500">Access your orders, wishlist, and exclusive offers.</p>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="flex w-full border-b border-gray-200 mb-6">
+                        <button class="w-1/2 pb-3 text-sm font-bold text-blue-600 border-b-2 border-blue-600">Log In</button>
+                        <button class="w-1/2 pb-3 text-sm font-medium text-slate-500 hover:text-slate-800 transition">Create Account</button>
+                    </div>
+
+                    <!-- Social Login -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <button class="flex items-center justify-center gap-2 border border-gray-200 rounded-lg py-2.5 text-sm font-medium text-slate-700 hover:bg-gray-50 transition">
+                            <i class="fab fa-google text-red-500"></i> Continue with Google
+                        </button>
+                        <button class="flex items-center justify-center gap-2 border border-gray-200 rounded-lg py-2.5 text-sm font-medium text-slate-700 hover:bg-gray-50 transition">
+                            <i class="fab fa-apple text-black"></i> Continue with Apple
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-6">
+                        <hr class="flex-grow border-gray-200">
+                        <span class="text-xs text-gray-400 font-medium">OR</span>
+                        <hr class="flex-grow border-gray-200">
+                    </div>
+
+                    <!-- Form -->
+                    <form id="loginForm" class="flex flex-col gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-[#111827] mb-1">Email Address</label>
+                            <div class="relative">
+                                <i class="far fa-envelope absolute left-3.5 top-3 text-gray-400"></i>
+                                <input type="email" id="email" placeholder="you@example.com" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-blue-500 text-sm transition" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-sm font-semibold text-[#111827]">Password</label>
+                                <a href="#" class="text-xs text-blue-600 font-medium hover:underline">Forgot Password?</a>
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute left-3.5 top-3 text-gray-400"></i>
+                                <input type="password" id="password" placeholder="Enter your password" class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-blue-500 text-sm transition" required>
+                                <i class="far fa-eye absolute right-3.5 top-3 text-gray-400 cursor-pointer hover:text-gray-600"></i>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-2 mb-2">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-gray-300 cursor-pointer" checked>
+                                <span class="text-sm text-slate-700 font-medium">Keep me signed in</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-[#2563EB] text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition flex justify-center items-center gap-2 shadow-sm">
+                            Log In <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                    </form>
+
+                    <!-- Bottom CTA Box -->
+                    <div class="mt-8 bg-[#F0F7FF] rounded-xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 flex-shrink-0">
+                            <i class="fas fa-gift text-xl"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-[#111827] text-sm">New Here?</h4>
+                            <p class="text-xs text-slate-600 leading-snug">Join now and get exclusive offers, earlier access to deals, and more!</p>
+                        </div>
+                        <button class="bg-white border border-blue-200 text-blue-600 px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-50 transition flex-shrink-0">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer Trust Indicators -->
+                <div class="flex items-center justify-center gap-6 mt-8 text-xs text-slate-500">
+                    <div class="flex items-center gap-2"><i class="fas fa-lock"></i> Your data is safe with us</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-headset"></i> 24/7 Customer Support</div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Form Submission & LocalStorage logic
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            
+            // Store user session in LocalStorage
+            localStorage.setItem('techstore_user', JSON.stringify({
+                email: email,
+                isLoggedIn: true
+            }));
+            
+            // Redirect to index page
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node --env-file-if-exists=.env ./backend/server.js"
+    "start": "node --env-file-if-exists=.env ./backend/server.js",
+    "assets:export": "node --env-file-if-exists=.env ./backend/migrate-assets-to-static.js --export",
+    "assets:apply:after-deploy": "node --env-file-if-exists=.env ./backend/migrate-assets-to-static.js --apply --confirm-static-deployed",
+    "assets:cleanup:after-deploy": "node --env-file-if-exists=.env ./backend/migrate-assets-to-static.js --cleanup --confirm-static-deployed"
   }
 }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article - TechStore Blog</title>
+<meta name="description" content="Read the full buying guide on the TechStore blog.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/base.css">
+<script src="/assets/app.js"></script>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+<div id="site-header"></div>
+<main id="main" class="px-4 md:px-8 py-10 max-w-[800px] mx-auto w-full flex-grow"></main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const a = ARTICLES.find(x => x.id === id);
+  const main = document.getElementById("main");
+  if (!a) {
+    main.innerHTML = `<div class="text-center py-20"><h1 class="text-2xl font-bold mb-3">Article not found</h1>
+      <a href="blog.html" class="text-blue-600 font-semibold">Back to blog</a></div>`;
+    return;
+  }
+  document.title = a.title + " - TechStore Blog";
+  main.innerHTML = `
+    <nav class="text-xs text-gray-500 mb-4"><a href="home.html" class="hover:text-blue-600">Home</a> / <a href="blog.html" class="hover:text-blue-600">Blog</a></nav>
+    <h1 class="text-3xl font-bold mb-4 leading-tight">${a.title}</h1>
+    <img src="${a.img}" alt="${a.title}" class="w-full h-64 object-cover rounded-xl mb-6">
+    <p class="text-gray-700 leading-relaxed mb-4">${a.body}</p>
+    <p class="text-gray-700 leading-relaxed mb-8">Still unsure? Compare live prices and specs across our catalogue, or reach our team through the help centre - we answer every question within a day.</p>
+    <div class="flex gap-3">
+      <a href="products.html" class="bg-[#2563EB] text-white px-6 py-2.5 rounded-md text-sm font-semibold">Shop related products</a>
+      <a href="blog.html" class="border border-gray-300 px-6 py-2.5 rounded-md text-sm font-semibold">More articles</a>
+    </div>`;
+});
+</script>
+</body>
+</html>

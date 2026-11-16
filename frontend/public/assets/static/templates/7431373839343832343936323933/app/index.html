@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson & Blake - Modern Legal Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { brand: { gold: '#b89565', goldHover: '#a38152', dark: '#0a1622', light: '#fafafa' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fafafa; }
+        ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b89565; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-brand-light text-gray-800 font-sans flex flex-col min-h-screen overflow-x-hidden antialiased">
+
+    <!-- Fluid Full-Width Header -->
+    <header id="main-header" class="bg-white/80 backdrop-blur-md border-b border-gray-100 py-4 px-6 md:px-10 lg:px-16 xl:px-24 sticky top-0 z-50">
+        <div class="w-full flex items-center justify-between">
+            
+            <div class="flex items-center gap-3 cursor-pointer" onclick="loadPage('home', event)">
+                <div class="w-10 h-10 rounded-xl bg-brand-dark flex items-center justify-center text-brand-gold text-xl shadow-sm">
+                    <i class="ph-fill ph-scales"></i>
+                </div>
+                <div class="flex flex-col hidden sm:flex">
+                    <div class="text-xl font-bold text-gray-900 leading-none tracking-tight">Anderson & Blake</div>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-1 bg-gray-50/50 px-2 py-1.5 rounded-full border border-gray-100 font-medium text-[13px]">
+                <a href="#" onclick="loadPage('home', event)" id="nav-home" class="nav-item px-4 py-2 rounded-full text-brand-dark bg-white shadow-sm font-semibold transition-all">Home</a>
+                <a href="#" onclick="loadPage('about', event)" id="nav-about" class="nav-item px-4 py-2 rounded-full text-gray-500 hover:text-gray-900 transition-all">About</a>
+                <a href="#" onclick="loadPage('practicearea', event)" id="nav-practicearea" class="nav-item px-4 py-2 rounded-full text-gray-500 hover:text-gray-900 transition-all">Practice Areas</a>
+                <a href="#" onclick="loadPage('team', event)" id="nav-team" class="nav-item px-4 py-2 rounded-full text-gray-500 hover:text-gray-900 transition-all">Team</a>
+                <a href="#" onclick="loadPage('testimonials', event)" id="nav-testimonials" class="nav-item px-4 py-2 rounded-full text-gray-500 hover:text-gray-900 transition-all">Testimonials</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button class="bg-brand-dark text-white px-6 py-2.5 rounded-full text-[13px] font-semibold hover:bg-gray-800 transition shadow-md flex items-center gap-2">
+                    <span class="hidden sm:inline">Client Portal</span> <i class="ph-bold ph-arrow-right"></i>
+                </button>
+                <button class="lg:hidden text-2xl text-brand-dark">
+                    <i class="ph-bold ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full">
+        
+        <!-- HOME SECTION -->
+        <div id="section-home" class="relative w-full min-h-[calc(100vh-80px)] flex items-center overflow-hidden bg-brand-light">
+            <div class="absolute inset-0 z-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+            <div class="w-full px-6 md:px-10 lg:px-16 xl:px-24 py-20 relative z-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+                
+                <div class="w-full lg:w-[45%] xl:w-[40%] flex flex-col items-start">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-6 text-[12px] font-semibold text-brand-dark">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-gold"></span>
+                        </span>
+                        Accepting New Clients
+                    </div>
+                    
+                    <h1 class="text-[44px] sm:text-5xl lg:text-[56px] xl:text-[64px] font-bold leading-[1.05] mb-6 text-brand-dark tracking-tighter">
+                        Strategic Counsel <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-600">for Modern Challenges.</span>
+                    </h1>
+                    
+                    <p class="text-gray-500 text-[16px] sm:text-[17px] mb-10 max-w-[480px] leading-relaxed">
+                        We combine decades of legal expertise with a modernized, transparent approach to protect your individual and business interests.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-3 mb-12">
+                        <button class="bg-brand-dark text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-gray-900 transition-all shadow-lg hover:-translate-y-0.5 flex items-center gap-2 w-full sm:w-auto justify-center">
+                            Schedule Consultation <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                        <button onclick="loadPage('practicearea', event)" class="bg-white border border-gray-200 text-brand-dark px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-gray-50 transition-all shadow-sm w-full sm:w-auto justify-center">
+                            View Practice Areas
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 pt-6 border-t border-gray-200/60 w-full">
+                        <div class="flex flex-col">
+                            <span class="text-2xl font-bold text-brand-dark">98%</span>
+                            <span class="text-[12px] font-medium text-gray-500 uppercase tracking-wide">Success Rate</span>
+                        </div>
+                        <div class="w-px h-10 bg-gray-200"></div>
+                        <div class="flex flex-col">
+                            <span class="text-2xl font-bold text-brand-dark">2.5k+</span>
+                            <span class="text-[12px] font-medium text-gray-500 uppercase tracking-wide">Cases Closed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-[55%] xl:w-[60%] relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-gold/30 to-brand-dark/10 rounded-[2rem] transform rotate-2 scale-105 z-0 blur-lg opacity-60"></div>
+                    <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=1600&auto=format&fit=crop" alt="Legal Architecture" class="relative z-10 w-full h-[400px] sm:h-[500px] lg:h-[600px] object-cover rounded-[2rem] shadow-2xl border border-white">
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT SECTION -->
+        <div id="section-about" class="w-full py-20 lg:py-28 bg-white relative overflow-hidden">
+            <div class="absolute inset-0 z-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-30"></div>
+            <div class="w-full px-6 md:px-10 lg:px-16 xl:px-24 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16">
+                
+                <div class="w-full lg:w-[45%] xl:w-[40%] flex flex-col items-start">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-light border border-gray-200 shadow-sm mb-6 text-[12px] font-semibold text-brand-dark">
+                        About Anderson & Blake
+                    </div>
+                    
+                    <h2 class="text-4xl sm:text-5xl lg:text-[52px] font-bold text-brand-dark mb-6 leading-[1.1] tracking-tight">
+                        Committed to Justice.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-600">Focused on You.</span>
+                    </h2>
+                    
+                    <p class="text-gray-500 text-[16px] leading-relaxed mb-8 max-w-[480px]">
+                        With decades of combined experience, our attorneys provide strategic legal solutions with integrity, professionalism, and a client-first approach[cite: 1]. We believe in making the legal process clear, transparent and results driven[cite: 1].
+                    </p>
+                    
+                    <button class="bg-brand-dark text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-gray-900 transition-all shadow-lg hover:-translate-y-0.5 flex items-center gap-2 w-full sm:w-auto justify-center">
+                        Learn More About Us <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="w-full lg:w-[50%] xl:w-[55%] relative">
+                    <div class="relative rounded-[2rem] overflow-hidden border border-gray-100 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop" 
+                             alt="Experienced Attorney" 
+                             class="w-full h-[400px] md:h-[500px] object-cover object-top">
+                    </div>
+
+                    <div class="hidden sm:flex absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md border border-gray-100 rounded-[20px] p-5 shadow-xl items-center gap-4 animate-bounce-slow z-20">
+                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center text-brand-gold text-2xl">
+                            <i class="ph-fill ph-users-three"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-brand-dark">2,500+</div>
+                            <div class="text-[12px] font-medium text-gray-500 uppercase">Clients Served[cite: 1]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRACTICE AREAS SECTION -->
+        <div id="section-practicearea" class="bg-brand-light/40 border-y border-gray-100 w-full py-20 lg:py-28 relative">
+            <div class="w-full px-6 md:px-10 lg:px-16 xl:px-24">
+                
+                <div class="flex flex-col items-center text-center mb-16">
+                    <h2 class="text-3xl md:text-[42px] font-bold text-brand-dark mb-4 tracking-tight">
+                        Specialized Practice Areas
+                    </h2>
+                    <p class="text-gray-500 text-[16px] max-w-xl">
+                        Comprehensive, modular legal services tailored to your needs[cite: 5].
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer w-full">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-light shadow-sm border border-gray-100 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph-fill ph-briefcase"></i>
+                        </div>
+                        <h3 class="font-bold text-brand-dark text-lg mb-3 tracking-tight">Business Law[cite: 5]</h3>
+                        <p class="text-gray-500 text-[14px] leading-relaxed mb-8 flex-grow">
+                            Contracts, compliance, mergers and acquisitions[cite: 5].
+                        </p>
+                        <div class="text-brand-dark font-semibold text-[13px] flex items-center gap-1.5 group-hover:text-brand-gold transition-colors mt-auto">
+                            Explore Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer w-full">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-light shadow-sm border border-gray-100 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph-fill ph-house-line"></i>
+                        </div>
+                        <h3 class="font-bold text-brand-dark text-lg mb-3 tracking-tight">Real Estate Law[cite: 5]</h3>
+                        <p class="text-gray-500 text-[14px] leading-relaxed mb-8 flex-grow">
+                            Property transactions, lease agreements and disputes[cite: 5].
+                        </p>
+                        <div class="text-brand-dark font-semibold text-[13px] flex items-center gap-1.5 group-hover:text-brand-gold transition-colors mt-auto">
+                            Explore Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer w-full">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-light shadow-sm border border-gray-100 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph-fill ph-users-three"></i>
+                        </div>
+                        <h3 class="font-bold text-brand-dark text-lg mb-3 tracking-tight">Family Law[cite: 5]</h3>
+                        <p class="text-gray-500 text-[14px] leading-relaxed mb-8 flex-grow">
+                            Divorce, child custody, adoption and more[cite: 5].
+                        </p>
+                        <div class="text-brand-dark font-semibold text-[13px] flex items-center gap-1.5 group-hover:text-brand-gold transition-colors mt-auto">
+                            Explore Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer w-full">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-light shadow-sm border border-gray-100 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="ph-fill ph-gavel"></i>
+                        </div>
+                        <h3 class="font-bold text-brand-dark text-lg mb-3 tracking-tight">Criminal Defense[cite: 5]</h3>
+                        <p class="text-gray-500 text-[14px] leading-relaxed mb-8 flex-grow">
+                            Protecting your rights with strong representation[cite: 5].
+                        </p>
+                        <div class="text-brand-dark font-semibold text-[13px] flex items-center gap-1.5 group-hover:text-brand-gold transition-colors mt-auto">
+                            Explore Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TEAM SECTION -->
+        <div id="section-team" class="bg-white w-full py-20 lg:py-28">
+            <div class="w-full px-6 md:px-10 lg:px-16 xl:px-24">
+                
+                <div class="flex flex-col items-center text-center mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-light border border-gray-200 shadow-sm mb-6 text-[12px] font-semibold text-brand-dark uppercase tracking-wider">
+                        Our Attorneys[cite: 7]
+                    </div>
+                    <h2 class="text-3xl md:text-[42px] font-bold text-brand-dark mb-4 tracking-tight">
+                        Meet the Team[cite: 7]
+                    </h2>
+                    <p class="text-gray-500 text-[16px] max-w-2xl leading-relaxed">
+                        Our dedicated team of legal professionals brings decades of combined experience, specialized expertise, and a relentless commitment to protecting your rights and achieving your goals[cite: 7].
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=600&auto=format&fit=crop" 
+                             alt="Robert Anderson" 
+                             class="w-full h-[280px] object-cover object-top rounded-[16px] mb-5">
+                        
+                        <div class="px-2 pb-2">
+                            <h3 class="text-lg font-bold text-brand-dark mb-1 tracking-tight group-hover:text-brand-gold transition-colors">Robert Anderson[cite: 7]</h3>
+                            <p class="text-brand-gold text-[12px] font-bold uppercase tracking-wide mb-3">Founding Partner[cite: 7]</p>
+                            <p class="text-gray-500 text-[13px] leading-relaxed mb-5">
+                                Specializing in corporate litigation and complex business disputes with over 25 years of courtroom experience[cite: 7].
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                        <img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?q=80&w=600&auto=format&fit=crop" 
+                             alt="Eleanor Blake" 
+                             class="w-full h-[280px] object-cover object-top rounded-[16px] mb-5">
+                        
+                        <div class="px-2 pb-2">
+                            <h3 class="text-lg font-bold text-brand-dark mb-1 tracking-tight group-hover:text-brand-gold transition-colors">Eleanor Blake[cite: 7]</h3>
+                            <p class="text-brand-gold text-[12px] font-bold uppercase tracking-wide mb-3">Founding Partner[cite: 7]</p>
+                            <p class="text-gray-500 text-[13px] leading-relaxed mb-5">
+                                A renowned expert in family law and estate planning, dedicated to securing the future for individuals and families[cite: 7].
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop" 
+                             alt="Michael Chang" 
+                             class="w-full h-[280px] object-cover object-top rounded-[16px] mb-5">
+                        
+                        <div class="px-2 pb-2">
+                            <h3 class="text-lg font-bold text-brand-dark mb-1 tracking-tight group-hover:text-brand-gold transition-colors">Michael Chang[cite: 7]</h3>
+                            <p class="text-brand-gold text-[12px] font-bold uppercase tracking-wide mb-3">Senior Associate[cite: 7]</p>
+                            <p class="text-gray-500 text-[13px] leading-relaxed mb-5">
+                                Focuses on real estate transactions, commercial leasing, and navigating complex property disputes[cite: 7].
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600&auto=format&fit=crop" 
+                             alt="Sarah Jenkins" 
+                             class="w-full h-[280px] object-cover object-top rounded-[16px] mb-5">
+                        
+                        <div class="px-2 pb-2">
+                            <h3 class="text-lg font-bold text-brand-dark mb-1 tracking-tight group-hover:text-brand-gold transition-colors">Sarah Jenkins[cite: 7]</h3>
+                            <p class="text-brand-gold text-[12px] font-bold uppercase tracking-wide mb-3">Criminal Defense[cite: 7]</p>
+                            <p class="text-gray-500 text-[13px] leading-relaxed mb-5">
+                                A fierce advocate for civil rights, providing strong representation for clients facing criminal charges[cite: 7].
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTIMONIALS SECTION -->
+        <div id="section-testimonials" class="bg-brand-light/40 border-t border-gray-100 w-full py-20 lg:py-28">
+            <div class="w-full px-6 md:px-10 lg:px-16 xl:px-24">
+                
+                <div class="flex flex-col items-center mb-16">
+                    <h2 class="text-3xl md:text-[42px] font-bold text-brand-dark mb-4 tracking-tight text-center">
+                        What Our Clients Say[cite: 8]
+                    </h2>
+                    <p class="text-gray-500 text-[16px] text-center max-w-lg">
+                        Trusted by individuals and businesses across the country[cite: 8]. Hear directly from the people we've represented.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300">
+                        <div class="text-brand-gold/30 text-4xl mb-4 leading-none">
+                            <i class="ph-fill ph-quotes"></i>
+                        </div>
+                        <p class="text-brand-dark text-[15px] leading-relaxed mb-8 flex-grow">
+                            "Professional, knowledgeable and compassionate[cite: 8]. They guided me through a difficult time with clarity and care[cite: 8]."
+                        </p>
+                        <div class="flex items-center gap-4 pt-6 border-t border-gray-200/60">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" 
+                                 alt="Sarah Mitchell" 
+                                 class="w-10 h-10 rounded-full object-cover shrink-0">
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-[14px] mb-0.5">Sarah Mitchell[cite: 8]</h4>
+                                <p class="text-gray-500 text-[12px] uppercase tracking-wide">Individual Client[cite: 8]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300">
+                        <div class="text-brand-gold/30 text-4xl mb-4 leading-none">
+                            <i class="ph-fill ph-quotes"></i>
+                        </div>
+                        <p class="text-brand-dark text-[15px] leading-relaxed mb-8 flex-grow">
+                            "Excellent legal expertise and a team that truly understands business needs[cite: 8]. Highly recommended[cite: 8]!"
+                        </p>
+                        <div class="flex items-center gap-4 pt-6 border-t border-gray-200/60">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=150&auto=format&fit=crop" 
+                                 alt="James Carter" 
+                                 class="w-10 h-10 rounded-full object-cover shrink-0 object-top">
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-[14px] mb-0.5">James Carter[cite: 8]</h4>
+                                <p class="text-gray-500 text-[12px] uppercase tracking-wide">Business Owner[cite: 8]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-[24px] p-8 flex flex-col hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300">
+                        <div class="text-brand-gold/30 text-4xl mb-4 leading-none">
+                            <i class="ph-fill ph-quotes"></i>
+                        </div>
+                        <p class="text-brand-dark text-[15px] leading-relaxed mb-8 flex-grow">
+                            "They made a complex process simple and stress-free[cite: 8]. I always felt supported and informed[cite: 8]."
+                        </p>
+                        <div class="flex items-center gap-4 pt-6 border-t border-gray-200/60">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=150&auto=format&fit=crop" 
+                                 alt="Priya Desai" 
+                                 class="w-10 h-10 rounded-full object-cover shrink-0">
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-[14px] mb-0.5">Priya Desai[cite: 8]</h4>
+                                <p class="text-gray-500 text-[12px] uppercase tracking-wide">Real Estate Client[cite: 8]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER SECTION -->
+        <div id="section-footer" class="w-full flex flex-col mt-auto bg-brand-dark">
+            <div class="w-full px-6 md:px-10 lg:px-16 xl:px-24 py-16">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-16">
+                    
+                    <div class="lg:col-span-4 pr-4">
+                        <div class="flex items-center gap-3 mb-6 cursor-pointer" onclick="loadPage('home', event)">
+                            <div class="w-10 h-10 rounded-xl bg-brand-light/10 flex items-center justify-center text-brand-gold text-xl shadow-sm">
+                                <i class="ph-fill ph-scales"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-white leading-none tracking-tight">Anderson & Blake[cite: 2]</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-[14px] leading-relaxed mb-6">
+                            Trusted Legal Partners. Real Solutions[cite: 2].<br>
+                            Providing practical legal advice and representation since 1998[cite: 2].
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-gold transition"><i class="ph-fill ph-facebook-logo"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-gold transition"><i class="ph-fill ph-linkedin-logo"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-gold transition"><i class="ph-fill ph-twitter-logo"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-bold text-[15px] mb-6">Firm[cite: 2]</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" onclick="loadPage('home', event)" class="text-gray-400 hover:text-brand-gold transition text-[14px]">Home[cite: 2]</a></li>
+                            <li><a href="#" onclick="loadPage('about', event)" class="text-gray-400 hover:text-brand-gold transition text-[14px]">About Us[cite: 2]</a></li>
+                            <li><a href="#" onclick="loadPage('team', event)" class="text-gray-400 hover:text-brand-gold transition text-[14px]">Our Attorneys[cite: 2]</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <h4 class="text-white font-bold text-[15px] mb-6">Practice Areas[cite: 2]</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-brand-gold transition text-[14px]">Corporate Law[cite: 2]</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-brand-gold transition text-[14px]">Family Law[cite: 2]</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-brand-gold transition text-[14px]">Criminal Defense[cite: 2]</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-brand-gold transition text-[14px]">Real Estate[cite: 2]</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <h4 class="text-white font-bold text-[15px] mb-6">Contact Us[cite: 2]</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-map-pin text-brand-gold text-lg shrink-0 mt-0.5"></i>
+                                <span class="text-gray-400 text-[14px]">450 Legal Avenue, Suite 300<br>New York, NY 10001[cite: 2]</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="ph-fill ph-phone text-brand-gold text-lg shrink-0"></i>
+                                <span class="text-gray-400 text-[14px]">(555) 123-4567[cite: 2]</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="ph-fill ph-envelope-simple text-brand-gold text-lg shrink-0"></i>
+                                <span class="text-gray-400 text-[14px]">consult@andersonblake.com[cite: 2]</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-500 text-[13px]">
+                        &copy; 2026 Anderson & Blake, Attorneys at Law[cite: 2]. All rights reserved[cite: 2].
+                    </p>
+                    <div class="flex items-center gap-4 text-[13px] text-gray-500">
+                        <a href="#" class="hover:text-white transition">Disclaimer[cite: 2]</a>
+                        <span class="text-gray-700">|</span>
+                        <a href="#" class="hover:text-white transition">Privacy Policy[cite: 2]</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+    </main>
+
+    <script>
+        function loadPage(pageName, event) {
+            if(event) event.preventDefault();
+            
+            // Update active styling in navbar
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('text-brand-dark', 'bg-white', 'shadow-sm', 'font-semibold');
+                el.classList.add('text-gray-500');
+            });
+            
+            const activeLink = document.getElementById('nav-' + pageName);
+            if(activeLink) {
+                activeLink.classList.remove('text-gray-500');
+                activeLink.classList.add('text-brand-dark', 'bg-white', 'shadow-sm', 'font-semibold');
+            }
+
+            // Scroll to the targeted section smoothly
+            const targetSection = document.getElementById('section-' + pageName);
+            if (targetSection) {
+                const headerHeight = document.getElementById('main-header').offsetHeight;
+                const sectionPosition = targetSection.getBoundingClientRect().top + window.pageYOffset;
+                const offsetPosition = sectionPosition - headerHeight;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>

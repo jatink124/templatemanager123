@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - TechStore</title>
+<meta name="description" content="Enter your delivery address and payment preference to place your TechStore order.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/base.css">
+<script src="/assets/app.js"></script>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+<div id="site-header"></div>
+<main class="px-4 md:px-8 py-8 max-w-[1100px] mx-auto w-full flex-grow">
+  <h1 class="text-2xl md:text-3xl font-bold mb-6">Checkout</h1>
+  <div id="body"></div>
+</main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cart = store.cart();
+  const body = document.getElementById("body");
+  if (!cart.length) {
+    body.innerHTML = `<p class="text-gray-500 py-16 text-center">Your cart is empty. <a href="products.html" class="text-blue-600 font-semibold">Shop now</a></p>`;
+    return;
+  }
+  const total = cartTotal();
+  const shipping = total >= 999 ? 0 : 99;
+  const u = store.user();
+  const field = (id, label, type = "text", extra = "") =>
+    `<label class="block"><span class="text-xs font-semibold text-gray-600">${label}</span>
+      <input id="${id}" ${extra} required type="${type}" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm outline-none focus:border-blue-600"></label>`;
+
+  body.innerHTML = `
+  <form id="form" class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
+    <div class="flex flex-col gap-6">
+      <section class="border border-gray-200 rounded-xl p-6">
+        <h2 class="font-bold mb-4">Delivery details</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${field("name", "Full name", "text", u ? `value="${u.name}"` : "")}
+          ${field("email", "Email", "email", u ? `value="${u.email}"` : "")}
+          ${field("phone", "Phone", "tel", 'pattern="[0-9]{10}" placeholder="10-digit number"')}
+          ${field("pin", "PIN code", "text", 'pattern="[0-9]{6}"')}
+        </div>
+        <div class="mt-4">${field("address", "Address")}</div>
+        <div class="grid grid-cols-2 gap-4 mt-4">${field("city", "City")}${field("state", "State")}</div>
+      </section>
+      <section class="border border-gray-200 rounded-xl p-6">
+        <h2 class="font-bold mb-4">Payment method</h2>
+        <div class="flex flex-col gap-3 text-sm">
+          <label class="flex items-center gap-3 border border-gray-200 rounded-md p-3 cursor-pointer"><input type="radio" name="pay" value="UPI" checked> UPI</label>
+          <label class="flex items-center gap-3 border border-gray-200 rounded-md p-3 cursor-pointer"><input type="radio" name="pay" value="Card"> Credit / Debit card</label>
+          <label class="flex items-center gap-3 border border-gray-200 rounded-md p-3 cursor-pointer"><input type="radio" name="pay" value="COD"> Cash on delivery</label>
+        </div>
+      </section>
+    </div>
+    <aside class="border border-gray-200 rounded-xl p-6 h-max">
+      <h2 class="font-bold mb-4">Order Summary</h2>
+      ${cart.map(i => { const p = product(i.id); return `<div class="flex justify-between text-sm mb-2"><span class="text-gray-600 pr-3">${p.name} x${i.qty}</span><span>${money(p.price*i.qty)}</span></div>`; }).join("")}
+      <div class="flex justify-between text-sm border-t border-gray-200 pt-2 mt-2"><span class="text-gray-500">Shipping</span><span>${shipping?money(shipping):"Free"}</span></div>
+      <div class="flex justify-between font-bold text-lg border-t border-gray-200 pt-3 mt-3"><span>Total</span><span>${money(total+shipping)}</span></div>
+      <button class="mt-6 w-full bg-[#2563EB] text-white py-3 rounded-md font-semibold text-sm hover:bg-blue-700">Place Order</button>
+    </aside>
+  </form>`;
+
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const order = {
+      id: "TS" + Math.floor(100000 + Math.random() * 899999),
+      date: new Date().toISOString(),
+      items: store.cart(),
+      total: total + shipping,
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      address: document.getElementById("address").value + ", " + document.getElementById("city").value + " " + document.getElementById("pin").value,
+      pay: document.querySelector('input[name="pay"]:checked').value,
+      status: "Confirmed",
+    };
+    const orders = store.read("ts_orders", []);
+    orders.unshift(order);
+    store.write("ts_orders", orders);
+    store.write("ts_cart", []);
+    location.href = "order-success.html?id=" + order.id;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products - TechStore</title>
+<meta name="description" content="Browse every TechStore product: filter by category, price and rating, then sort to find your next device.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/base.css">
+<script src="/assets/app.js"></script>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+<div id="site-header"></div>
+<main class="px-4 md:px-8 py-8 max-w-[1600px] mx-auto w-full flex-grow">
+  <nav class="text-xs text-gray-500 mb-4"><a href="home.html" class="hover:text-blue-600">Home</a> / <span id="crumb">All Products</span></nav>
+  <h1 id="title" class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">All Products</h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8">
+    <aside class="border border-gray-200 rounded-xl p-5 h-max">
+      <h2 class="font-bold text-sm mb-3">Category</h2>
+      <div id="catFilter" class="flex flex-col gap-2 text-sm text-gray-700 mb-6"></div>
+      <h2 class="font-bold text-sm mb-3">Max price</h2>
+      <input id="price" type="range" min="2000" max="160000" step="1000" value="160000" class="w-full">
+      <p class="text-xs text-gray-500 mt-1">Up to <span id="priceLabel"></span></p>
+      <button onclick="location.href='products.html'" class="mt-6 w-full border border-gray-300 py-2 rounded-md text-sm font-semibold hover:bg-gray-50">Clear filters</button>
+    </aside>
+
+    <section>
+      <div class="flex justify-between items-center mb-4 gap-4">
+        <p id="count" class="text-sm text-gray-500"></p>
+        <select id="sort" class="border border-gray-300 rounded-md text-sm px-3 py-2">
+          <option value="pop">Sort: Popularity</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+      <div id="grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      <p id="empty" class="hidden text-center text-gray-500 py-16">No products match your filters. <a href="products.html" class="text-blue-600 font-semibold">Reset</a></p>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(location.search);
+  let cat = params.get("cat") || "";
+  const tag = params.get("tag") || "";
+  const q = (params.get("q") || "").toLowerCase();
+  const priceEl = document.getElementById("price");
+
+  const tagNames = { new: "New Arrivals", best: "Best Sellers", sale: "On Sale", featured: "Featured" };
+  const heading = q ? `Results for "${params.get("q")}"` : tag ? tagNames[tag] : cat ? (CATEGORIES.find(c=>c.slug===cat)?.name || "Products") : "All Products";
+  document.getElementById("title").textContent = heading;
+  document.getElementById("crumb").textContent = heading;
+  document.title = heading + " - TechStore";
+
+  document.getElementById("catFilter").innerHTML =
+    [{slug:"",name:"All categories"}].concat(CATEGORIES).map(c => `
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="radio" name="cat" value="${c.slug}" ${c.slug===cat?"checked":""}> ${c.name}
+      </label>`).join("");
+
+  document.querySelectorAll('input[name="cat"]').forEach(r => r.addEventListener("change", e => { cat = e.target.value; render(); }));
+  priceEl.addEventListener("input", render);
+  document.getElementById("sort").addEventListener("change", render);
+
+  function render() {
+    const max = +priceEl.value;
+    document.getElementById("priceLabel").textContent = money(max);
+    let list = PRODUCTS.filter(p =>
+      (!cat || p.cat === cat) &&
+      (!tag || p.tags.includes(tag)) &&
+      (!q || (p.name + " " + p.cat + " " + p.desc).toLowerCase().includes(q)) &&
+      p.price <= max);
+    const s = document.getElementById("sort").value;
+    if (s === "low") list.sort((a,b)=>a.price-b.price);
+    if (s === "high") list.sort((a,b)=>b.price-a.price);
+    if (s === "rating") list.sort((a,b)=>b.rating-a.rating);
+    document.getElementById("count").textContent = list.length + " product" + (list.length===1?"":"s");
+    document.getElementById("grid").innerHTML = list.map(productCard).join("");
+    document.getElementById("empty").classList.toggle("hidden", list.length > 0);
+  }
+  render();
+});
+</script>
+</body>
+</html>

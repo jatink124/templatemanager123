@@ -1,8 +1,7 @@
 <!-- Upload Template (fragment loaded into dashboard.html) -->
-<!-- Requires JSZip CDN in parent dashboard window -->
 <div class="mb-8">
     <h1 id="uploadTitle" class="text-[1.75rem] font-bold text-gray-900 mb-2">Upload New Template</h1>
-    <p id="uploadSubtitle" class="text-gray-500 text-sm">Add your template files and details. Published templates appear on the storefront instantly.</p>
+    <p id="uploadSubtitle" class="text-gray-500 text-sm">Add your template details. Published templates appear on the storefront instantly.</p>
 </div>
 
 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8 mb-8">
@@ -29,31 +28,33 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <!-- 2. Files -->
         <div>
-            <h3 class="text-base font-bold text-gray-900 mb-4">2. Upload Files &amp; Preview</h3>
+            <h3 class="text-base font-bold text-gray-900 mb-4">2. Assets &amp; Preview</h3>
             
-            <!-- Interactive ZIP Upload zone for JSZip parsing -->
-            <label for="zipInput" class="border-2 border-dashed border-brand-300 bg-brand-50/40 rounded-2xl p-8 flex flex-col items-center justify-center text-center h-[240px] cursor-pointer hover:bg-brand-50 transition-colors">
-                <div class="text-brand-600 mb-3"><i class="ph ph-file-zip text-4xl"></i></div>
-                <h4 class="font-bold text-gray-900 mb-1">Upload App Files (ZIP)</h4>
-                <p id="zipLabel" class="text-gray-500 text-sm mb-5">Upload SaaS views to generate live app preview</p>
-                <span class="bg-brand-600 text-white px-6 py-2.5 rounded-lg font-medium text-sm shadow-sm">Choose ZIP File</span>
-            </label>
-            <input id="zipInput" type="file" accept=".zip" class="hidden">
+            <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                Netlify cannot persist dashboard file uploads. Add images and app files under
+                <code>frontend/public/assets/static/templates/&lt;asset-key&gt;/</code> in the repository,
+                then deploy them with the site. Save a template once to generate its key; edit it to see that key.
+            </div>
 
             <div class="mt-5">
-                <div class="text-sm font-medium text-gray-700 mb-1.5">Static Cover image</div>
+                <div class="text-sm font-medium text-gray-700 mb-1.5">Cover image asset URL</div>
                 <div class="flex items-center gap-4">
                     <img id="previewImg" src="" alt="Template preview" class="w-24 h-16 rounded-lg object-cover border border-gray-200 bg-gray-50">
                     <div class="space-y-2">
-                        <input id="imageInput" type="file" accept="image/*" class="block text-xs">
-                        <input id="imageUrl" type="text" placeholder="…or paste an image URL" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
+                        <input id="imageUrl" type="text" placeholder="/api/assets/static/templates/&lt;asset-key&gt;/cover.jpg" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
                     </div>
                 </div>
             </div>
 
             <div class="mt-5">
-                <div class="text-sm font-medium text-gray-700 mb-1.5">Extra static screens (optional)</div>
-                <input id="galleryInput" type="file" accept="image/*" multiple class="block text-xs">
+                <label for="galleryUrls" class="text-sm font-medium text-gray-700 mb-1.5 block">Gallery image asset URLs (one per line)</label>
+                <textarea id="galleryUrls" rows="3" placeholder="/api/assets/static/templates/&lt;asset-key&gt;/gallery/0.jpg" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500"></textarea>
+            </div>
+
+            <div class="mt-5">
+                <label for="appEntryInput" class="text-sm font-medium text-gray-700 mb-1.5 block">App entry file (optional)</label>
+                <input id="appEntryInput" type="text" placeholder="index.html" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
+                <p id="assetKeyHelp" class="mt-1 text-xs text-gray-500"></p>
             </div>
 
             <div class="mt-5">
@@ -171,8 +172,6 @@
     let customCategories = []; 
     let imageData = "";
     let gallery = [];
-    let fileName = "";
-    let appData = null; 
     let appEntry = "";
 
     // Render Categories Function
@@ -270,8 +269,9 @@
             image: imageData || Store.PLACEHOLDER,
             gallery,
             demoUrl: document.getElementById("demoInput").value.trim(),
-            appData, 
-            appEntry: appEntry || (editing && editing.appEntry) || "",
+            appEntry: document.getElementById("appEntryInput").value.trim() || appEntry,
+            hasAppData: Boolean(document.getElementById("appEntryInput").value.trim() || appEntry),
+            staticAssets: Boolean(document.getElementById("appEntryInput").value.trim() || appEntry),
             downloads,
             rating,
             views: 0,
@@ -283,87 +283,17 @@
         document.getElementById("descCount").textContent = e.target.value.length + "/200";
     });
 
-    document.getElementById("zipInput").addEventListener("change", async e => {
-        const f = e.target.files[0];
-        if (!f) return;
-        fileName = f.name;
-        
-        const label = document.getElementById("zipLabel");
-        label.innerHTML = `<span class="text-brand-600">Extracting ${Store.escape(f.name)}...</span>`;
-        
-        try {
-            if (typeof JSZip === 'undefined') {
-                throw new Error("JSZip library not loaded on dashboard.");
-            }
-            
-            const jszip = new JSZip();
-            const zip = await jszip.loadAsync(f);
-            appData = {};
-            
-            const TEXT_EXT = [".html", ".htm", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".md"];
-            const MIME = {
-                ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-                ".gif": "image/gif", ".webp": "image/webp", ".avif": "image/avif",
-                ".bmp": "image/bmp", ".tif": "image/tiff", ".tiff": "image/tiff",
-                ".ico": "image/x-icon",
-                ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf"
-            };
-            const filePromises = [];
-            zip.forEach((relativePath, zipEntry) => {
-                if (zipEntry.dir) return;
-                const name = relativePath.replace(/\\/g, "/").replace(/^\.\/+/, "");
-                const dot = name.lastIndexOf(".");
-                const ext = dot >= 0 ? name.slice(dot).toLowerCase() : "";
-                if (TEXT_EXT.includes(ext)) {
-                    filePromises.push(
-                        zipEntry.async("string").then(content => { appData[name] = content; })
-                    );
-                } else if (MIME[ext]) {
-                    filePromises.push(
-                        zipEntry.async("base64").then(b64 => { appData[name] = "data:" + MIME[ext] + ";base64," + b64; })
-                    );
-                }
-            });
-
-            await Promise.all(filePromises);
-            const htmlFiles = Object.keys(appData).filter(name => /\.html?$/i.test(name));
-            appEntry = htmlFiles.find(name => name.toLowerCase() === "index.html")
-                || htmlFiles.find(name => name.split("/").pop().toLowerCase() === "index.html")
-                || htmlFiles[0]
-                || "";
-            
-            const viewsCount = Object.keys(appData).length;
-            if (viewsCount > 0) {
-                label.innerHTML = `<span class="text-green-600 font-semibold"><i class="ph-bold ph-check-circle"></i> Extracted ${viewsCount} views successfully</span>`;
-                Store.toast(`Interactive SaaS App logic loaded (${viewsCount} views)`);
-            } else {
-                label.innerHTML = `<span class="text-orange-500">No HTML views found in ZIP</span>`;
-            }
-            
-        } catch(err) {
-            console.error("ZIP processing failed:", err);
-            label.innerHTML = `<span class="text-red-500">Failed to process ZIP file</span>`;
-        }
-    });
-
-    document.getElementById("imageInput").addEventListener("change", async e => {
-        const f = e.target.files[0];
-        if (!f) return;
-        imageData = await Store.fileToDataUrl(f);
-        document.getElementById("previewImg").src = imageData;
-    });
-
-    document.getElementById("imageUrl").addEventListener("change", e => {
+    document.getElementById("imageUrl").addEventListener("input", e => {
         imageData = e.target.value.trim();
-        if (imageData) document.getElementById("previewImg").src = imageData;
+        document.getElementById("previewImg").src = imageData || Store.PLACEHOLDER;
     });
 
-    document.getElementById("galleryInput").addEventListener("change", async e => {
-        gallery = [];
-        for (const f of Array.from(e.target.files).slice(0, 6)) {
-            gallery.push(await Store.fileToDataUrl(f));
-        }
-        if (gallery.length) Store.toast(gallery.length + " extra screen(s) added");
+    document.getElementById("galleryUrls").addEventListener("input", e => {
+        gallery = e.target.value.split(/\r?\n/).map(url => url.trim()).filter(Boolean).slice(0, 12);
+    });
+
+    document.getElementById("appEntryInput").addEventListener("input", e => {
+        appEntry = e.target.value.trim();
     });
 
     document.getElementById("previewDraft").addEventListener("click", () => Store.openPreview(draft()));
@@ -390,12 +320,14 @@
             ...draft(),
             title,
             status: document.getElementById("statusInput").value,
-            fileName: fileName || (editing ? editing.fileName : ""),
+            fileName: editing ? editing.fileName : "",
         };
+        if ([payload.image, ...payload.gallery].some(value => /^data:/i.test(value))) {
+            Store.toast("Add files under frontend/public/assets/static and use their /api/assets/static/ URLs");
+            return;
+        }
 
         if (editing) {
-            if (!payload.appData) delete payload.appData;
-            if (!gallery.length) delete payload.gallery;
             delete payload.views;
             
             // To ensure the updateTemplate in store.js doesn't overwrite our new badge,
@@ -429,8 +361,6 @@
         selectedCategory = editing.category;
         imageData = editing.image || "";
         gallery = editing.gallery || [];
-        fileName = editing.fileName || "";
-        appData = editing.appData || null;
         appEntry = editing.appEntry || "";
 
         document.getElementById("uploadTitle").textContent = "Edit Template";
@@ -453,12 +383,15 @@
 
         document.getElementById("demoInput").value = editing.demoUrl || "";
         document.getElementById("statusInput").value = editing.status === "Draft" ? "Draft" : "Published";
+        document.getElementById("imageUrl").value = imageData;
+        document.getElementById("galleryUrls").value = gallery.join("\n");
+        document.getElementById("appEntryInput").value = appEntry;
+        document.getElementById("assetKeyHelp").textContent = editing.assetKey
+            ? `Static asset folder key: ${editing.assetKey}`
+            : "";
         document.getElementById("previewImg").src = editing.image || Store.PLACEHOLDER;
         document.getElementById("saveTemplate").textContent = "Save Changes";
         document.getElementById("deleteTemplate").classList.remove("hidden");
-        if (appData) {
-            document.getElementById("zipLabel").innerHTML = `<span class="text-green-600 font-semibold">Current app has ${Object.keys(appData).length} view(s) — upload a new ZIP to replace</span>`;
-        }
     }
 
     // Initial Render

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart - TechStore</title>
+<meta name="description" content="Review the items in your TechStore cart, update quantities and continue to checkout.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/base.css">
+<script src="/assets/app.js"></script>
+</head>
+<body class="bg-white antialiased flex flex-col min-h-screen">
+<div id="site-header"></div>
+<main class="px-4 md:px-8 py-8 max-w-[1200px] mx-auto w-full flex-grow">
+  <h1 class="text-2xl md:text-3xl font-bold mb-6">Your Cart</h1>
+  <div id="body"></div>
+</main>
+<div id="site-footer"></div>
+<script>
+function renderCart() {
+  const cart = store.cart();
+  const body = document.getElementById("body");
+  if (!cart.length) {
+    body.innerHTML = `<div class="text-center py-20 border border-dashed border-gray-300 rounded-xl">
+      <i class="fas fa-shopping-cart text-4xl text-gray-300 mb-4"></i>
+      <p class="text-gray-500 mb-6">Your cart is empty.</p>
+      <a href="products.html" class="bg-[#2563EB] text-white px-6 py-2.5 rounded-md text-sm font-semibold">Start shopping</a></div>`;
+    return;
+  }
+  const total = cartTotal();
+  const shipping = total >= 999 ? 0 : 99;
+  body.innerHTML = `
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
+    <div class="flex flex-col gap-4">
+      ${cart.map(i => { const p = product(i.id); return `
+        <div class="flex gap-4 border border-gray-200 rounded-xl p-4 items-center">
+          <img src="${p.img}" alt="${p.name}" class="w-24 h-24 object-contain bg-[#f4f6f9] rounded-lg">
+          <div class="flex-1">
+            <a href="product.html?id=${p.id}" class="font-semibold text-sm hover:text-blue-600">${p.name}</a>
+            <p class="text-[#e02424] font-bold mt-1">${money(p.price)}</p>
+            <div class="flex items-center gap-3 mt-3">
+              <div class="flex items-center border border-gray-300 rounded-md">
+                <button onclick="setQty('${p.id}', ${i.qty - 1}); renderCart()" class="px-3 py-1">-</button>
+                <span class="px-3 text-sm font-semibold">${i.qty}</span>
+                <button onclick="setQty('${p.id}', ${i.qty + 1}); renderCart()" class="px-3 py-1">+</button>
+              </div>
+              <button onclick="setQty('${p.id}', 0); renderCart()" class="text-xs text-gray-500 hover:text-red-500">Remove</button>
+            </div>
+          </div>
+          <p class="font-bold text-sm hidden sm:block">${money(p.price * i.qty)}</p>
+        </div>`; }).join("")}
+      <a href="products.html" class="text-blue-600 text-sm font-semibold mt-2"><i class="fas fa-arrow-left text-xs"></i> Continue shopping</a>
+    </div>
+    <aside class="border border-gray-200 rounded-xl p-6 h-max">
+      <h2 class="font-bold mb-4">Order Summary</h2>
+      <div class="flex justify-between text-sm mb-2"><span class="text-gray-500">Subtotal</span><span>${money(total)}</span></div>
+      <div class="flex justify-between text-sm mb-2"><span class="text-gray-500">Shipping</span><span>${shipping ? money(shipping) : "Free"}</span></div>
+      <div class="flex justify-between font-bold text-lg border-t border-gray-200 pt-3 mt-3"><span>Total</span><span>${money(total + shipping)}</span></div>
+      <a href="checkout.html" class="mt-6 block text-center bg-[#2563EB] text-white py-3 rounded-md font-semibold text-sm hover:bg-blue-700">Proceed to Checkout</a>
+      <p class="text-xs text-gray-500 mt-3 text-center">Free shipping on orders above &#8377;999</p>
+    </aside>
+  </div>`;
+}
+document.addEventListener("DOMContentLoaded", renderCart);
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixFlow Plumbing Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 
+                            50: '#F0F7FF',
+                            100: '#E0EFFF',
+                            500: '#0056B3', 
+                            600: '#004A9E', 
+                            900: '#0A192F' 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Global Navigation Shell -->
+    <header class="bg-white border-b border-gray-100 py-4 px-6 lg:px-12 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="loadPage('home', event)">
+                <div class="text-brand-500 text-3xl"><i class="ph-fill ph-house-line relative"><i class="ph-fill ph-drop text-xl absolute -bottom-1 -right-1 text-blue-300"></i></i></div>
+                <div>
+                    <div class="text-xl font-extrabold text-brand-900 leading-none tracking-tight">FixFlow</div>
+                    <div class="text-[9px] text-gray-500 font-bold tracking-[0.2em] uppercase mt-1">Plumbing Services</div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-[15px]">
+                <a href="#" onclick="loadPage('home', event)" id="nav-home" class="nav-item text-brand-500 border-b-2 border-brand-500 pb-1">Home</a>
+                <a href="#" onclick="loadPage('services', event)" id="nav-services" class="nav-item text-gray-700 hover:text-brand-500 transition-colors pb-1 border-b-2 border-transparent">Services</a>
+                <a href="#" onclick="loadPage('about', event)" id="nav-about" class="nav-item text-gray-700 hover:text-brand-500 transition-colors pb-1 border-b-2 border-transparent">About</a>
+                <a href="#" onclick="loadPage('how-it-works', event)" id="nav-why-us" class="nav-item text-gray-700 hover:text-brand-500 transition-colors pb-1 border-b-2 border-transparent">Why Us</a>
+                <a href="#" onclick="loadPage('testimonials', event)" id="nav-testimonials" class="nav-item text-gray-700 hover:text-brand-500 transition-colors pb-1 border-b-2 border-transparent">Testimonials</a>
+                <a href="#" onclick="loadPage('footer', event)" id="nav-contact" class="nav-item text-gray-700 hover:text-brand-500 transition-colors pb-1 border-b-2 border-transparent">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-8">
+                <div class="hidden xl:flex items-center gap-3">
+                    <div class="text-brand-500 text-2xl">
+                        <i class="ph-fill ph-phone-call"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-900 leading-tight">+91 98765 43210</div>
+                        <div class="text-[11px] font-medium text-gray-500">24/7 Emergency Support</div>
+                    </div>
+                </div>
+                <button class="bg-brand-500 text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-600 transition shadow-md">
+                    Get a Free Quote
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="app-content" class="flex-1 w-full">
+        <!-- Fetched views inject here -->
+    </main>
+<script>
+    // 1. The function that handles clicking on navigation links
+    async function loadPage(pageName, event) {
+        if(event) event.preventDefault();
+        
+        // Update active state in nav
+        document.querySelectorAll('.nav-item').forEach(el => {
+            el.classList.remove('text-brand-500', 'border-brand-500');
+            el.classList.add('text-gray-700', 'border-transparent');
+        });
+        
+        const activeLink = document.getElementById('nav-' + pageName);
+        if(activeLink) {
+            activeLink.classList.remove('text-gray-700', 'border-transparent');
+            activeLink.classList.add('text-brand-500', 'border-brand-500');
+        }
+
+        const appContent = document.getElementById('app-content');
+        appContent.innerHTML = '<div class="flex items-center justify-center h-[60vh]"><i class="ph ph-spinner animate-spin text-4xl text-brand-500"></i></div>';
+        
+        try {
+            // If clicking Home, load ALL sections stacked together
+            if (pageName === 'home') {
+                const [homeRes, servicesRes, aboutRes, howItWorksRes, testimonialsRes, footerRes] = await Promise.all([
+                    fetch('home.html'),
+                    fetch('services.html'),
+                    fetch('about.html'),
+                    fetch('how-it-works.html'),
+                    fetch('testimonials.html'),
+                    fetch('footer.html')
+                ]);
+
+                appContent.innerHTML = 
+                    (await homeRes.text()) + 
+                    (await servicesRes.text()) + 
+                    (await aboutRes.text()) + 
+                    (await howItWorksRes.text()) + 
+                    (await testimonialsRes.text()) + 
+                    (await footerRes.text());
+            } 
+            // If clicking any other link, load just that specific section
+            else {
+                const response = await fetch(`${pageName}.html`);
+                if (!response.ok) throw new Error(`Could not load ${pageName}.html`);
+                appContent.innerHTML = await response.text();
+            }
+        } catch (error) {
+            appContent.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-[60vh] text-gray-500">
+                    <i class="ph ph-warning-octagon text-4xl mb-4"></i>
+                    <h2 class="text-xl font-semibold mb-2">View Not Found</h2>
+                    <p>Ensure <strong>${pageName}.html</strong> exists in your folder.</p>
+                </div>
+            `;
+        }
+    }
+
+    // 2. Initial Load: Trigger the 'home' view which stacks all the files
+    document.addEventListener('DOMContentLoaded', () => {
+        loadPage('home');
+    });
+</script>
+</body>
+</html>
