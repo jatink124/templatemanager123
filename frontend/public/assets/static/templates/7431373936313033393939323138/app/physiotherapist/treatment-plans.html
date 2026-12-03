@@ -1,0 +1,537 @@
+<!-- treatment-plans.html -->
+<section id="treatment-plans" class="relative w-full py-8 md:py-12 lg:py-24 overflow-hidden bg-gradient-to-b from-[#F5F2FF] via-[#FAF9FF] to-[#F1ECFF]">
+  <!-- Decorative Soft Background Blobs & Bottom Wave -->
+  <div class="pointer-events-none absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-[#6832E3]/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute top-10 -right-24 w-[520px] h-[520px] rounded-full bg-[#7C4DFF]/10 blur-3xl"></div>
+  <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-32 text-[#EAE2FF]/90" viewBox="0 0 1440 140" fill="none" preserveAspectRatio="none">
+    <path d="M0 70C260 15 540 125 860 75C1130 32 1300 95 1440 65V140H0V70Z" fill="currentColor" />
+  </svg>
+
+  <div class="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10 relative z-10">
+
+    <!-- ========================================================= -->
+    <!-- TOP CENTERED SECTION HEADER (Compact on Mobile & Tablet)  -->
+    <!-- ========================================================= -->
+    <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8 lg:mb-14">
+      <!-- Top Pill Badge -->
+      <div class="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 py-1 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[#EAE3FF] border border-[#DDD3FF] text-[#14142B] font-extrabold text-[11px] sm:text-xs lg:text-sm mb-2.5 sm:mb-3.5 lg:mb-5 shadow-2xs">
+        <i class="ph-fill ph-stack text-[#5B26D6] text-sm sm:text-base lg:text-lg"></i>
+        <span>Treatment Plans</span>
+      </div>
+
+      <!-- Display Headline with Curved Underline Under "Recovery Plan" -->
+      <h2 class="text-[26px] leading-[1.12] sm:text-[36px] lg:text-[52px] font-extrabold text-[#14142B] sm:leading-[1.12] tracking-tight mb-2 sm:mb-3 lg:mb-4">
+        A Clear
+        <span class="relative inline-block text-[#5B26D6]">
+          Recovery Plan
+          <svg class="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-2.5 sm:h-3 text-[#5B26D6]" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none">
+            <path d="M3 10C68 3 192 2 257 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </span>
+        for Every Patient
+      </h2>
+
+      <!-- Subtitle -->
+      <p class="text-[#3A3A52] text-[13px] sm:text-[15px] lg:text-[17px] leading-snug lg:leading-relaxed max-w-2xl mx-auto mt-1.5 sm:mt-2 lg:mt-3">
+        Turn a patient&rsquo;s visit into a step-by-step recovery journey &mdash; with goals, exercises, and progress tracking in one place.
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CENTER SHOWCASE: Compact Banner on Mobile/Tablet, 3-Col lg+ -->
+    <!-- ========================================================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center mb-7 sm:mb-10 lg:mb-14">
+
+      <!-- LEFT COLUMN (4 Cols on lg+): Horizontal Split Card on Mobile/Tablet, Original Portrait on Desktop -->
+      <div class="lg:col-span-4 relative flex flex-col items-center lg:items-start">
+        <!-- Handwritten Note & Curved Arrow (Desktop lg+ only; compact badge used on <1024px) -->
+        <div class="hidden lg:flex items-center gap-2 mb-3 lg:ml-1 select-none">
+          <div class="-rotate-6 text-[13px] xl:text-[14px] font-extrabold text-[#14142B] leading-tight">
+            From<br />Assessment<br />to Recovery
+          </div>
+          <svg class="w-9 h-9 text-[#5B26D6] mt-2 shrink-0" viewBox="0 0 44 44" fill="none">
+            <path d="M4 10C20 10 30 18 33 35" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+            <path d="M26 30L33 36L38 28" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Physiotherapist & Patient Card: Compact Horizontal Strip on Mobile/Tablet (<1024px), Tall Portrait on Desktop (lg+) -->
+        <div class="relative w-full lg:max-w-[420px] rounded-2xl lg:rounded-[28px] overflow-hidden shadow-[0_16px_40px_-12px_rgba(30,27,75,0.16)] lg:shadow-[0_22px_50px_-12px_rgba(30,27,75,0.2)] border-2 lg:border-4 border-white bg-gradient-to-r lg:bg-gradient-to-b from-[#EDE8FF] to-[#DCD4FF] flex flex-row lg:flex-col items-center lg:items-stretch">
+          <img
+            src="images/components/subimages/patientsrecovery.png"
+            alt="Physiotherapist guiding shoulder mobility rehabilitation"
+            class="w-[125px] sm:w-[210px] lg:w-full h-[112px] sm:h-[145px] lg:h-[320px] xl:h-[360px] object-cover object-top shrink-0 block"
+          />
+          <div class="flex-1 bg-white/95 backdrop-blur-md p-3 sm:p-4 lg:px-3.5 lg:py-2 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-1.5 border-l lg:border-l-0 lg:border-t border-[#ECE7FF]">
+            <div>
+              <div class="lg:hidden text-[10px] font-extrabold uppercase tracking-wider text-[#5B26D6] mb-0.5">From Assessment to Recovery</div>
+              <span class="text-[13px] sm:text-[15px] lg:text-[11px] font-extrabold text-[#14142B] block">Guided Mobility</span>
+              <p class="lg:hidden text-[11px] sm:text-[12px] text-[#4E4B66] leading-snug mt-0.5">Personalized week-by-week rehab milestones &amp; home exercises.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#EFEAFF] text-[#5B26D6] text-[10px] font-bold shrink-0">Phase 3 Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER COLUMN (6 Cols on lg+): Interactive PhysioPro App Mockup -->
+      <div class="lg:col-span-6 relative">
+        <!-- Decorative Top-Right Spark Lines -->
+        <svg class="hidden lg:block absolute -top-7 right-3 w-9 h-9 text-[#5B26D6] pointer-events-none" viewBox="0 0 36 36" fill="none">
+          <path d="M6 22L14 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M14 26L26 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M18 31L31 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+
+        <div
+          id="tp-app-window"
+          class="bg-white rounded-[22px] lg:rounded-[26px] shadow-[0_24px_60px_-15px_rgba(82,53,176,0.22)] border-2 lg:border-[3px] border-[#DFD7FF] overflow-hidden flex flex-col sm:flex-row"
+        >
+          <!-- Dark Navy Left App Sidebar (Compact Top Bar on Mobile, Left Rail on sm+) -->
+          <div class="bg-[#1B1D36] text-white sm:w-[135px] lg:w-[145px] shrink-0 px-3.5 py-2.5 sm:p-3.5 flex sm:flex-col items-center sm:items-stretch justify-between sm:justify-start gap-2 overflow-x-auto">
+            <!-- Brand -->
+            <div class="flex items-center gap-2 mb-0 sm:mb-4 lg:mb-5 shrink-0">
+              <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#5B26D6] flex items-center justify-center text-white text-xs sm:text-sm">
+                <i class="ph-bold ph-person-simple-run"></i>
+              </div>
+              <span class="font-extrabold text-[13px] tracking-tight">PhysioPro</span>
+            </div>
+
+            <!-- Nav Items -->
+            <div class="flex sm:flex-col gap-1 sm:gap-1.5 text-[10.5px] sm:text-[11px] font-semibold">
+              <div class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-lg text-slate-300/80">
+                <i class="ph ph-house text-sm"></i>
+                <span class="hidden sm:inline">Dashboard</span>
+              </div>
+              <div class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-lg text-slate-300/80">
+                <i class="ph ph-user text-sm"></i>
+                <span class="hidden sm:inline">Patients</span>
+              </div>
+              <div class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-lg text-slate-300/80">
+                <i class="ph ph-calendar-blank text-sm"></i>
+                <span class="hidden sm:inline">Appointments</span>
+              </div>
+              <div class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#5B26D6] to-[#6D35EB] text-white font-bold shadow-sm">
+                <i class="ph-bold ph-clipboard-text text-sm"></i>
+                <span>Treatment Plans</span>
+              </div>
+              <div class="hidden sm:flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-300/80">
+                <i class="ph ph-barbell text-sm"></i>
+                <span>Exercises</span>
+              </div>
+              <div class="hidden sm:flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-300/80">
+                <i class="ph ph-receipt text-sm"></i>
+                <span>Billing</span>
+              </div>
+              <div class="hidden sm:flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-300/80">
+                <i class="ph ph-chart-bar text-sm"></i>
+                <span>Reports</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main White App Content Panel -->
+          <div class="flex-1 p-3 sm:p-4 bg-[#FAF9FF] flex flex-col justify-between gap-2.5 sm:gap-3.5 min-w-0">
+            
+            <!-- Patient Top Bar -->
+            <div class="bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border border-[#ECE7FF] flex items-center justify-between gap-2 shadow-2xs">
+              <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=140"
+                  alt="Rahul Mehta"
+                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-[#DFD7FF] shrink-0"
+                />
+                <div class="min-w-0">
+                  <div class="text-[12.5px] sm:text-[13px] font-extrabold text-[#14142B] leading-tight truncate">Rahul Mehta</div>
+                  <div class="text-[10.5px] sm:text-[11px] text-[#4E4B66] truncate">Knee Rehabilitation</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- 4 Weeks Program Badge -->
+                <div class="bg-[#FAF9FF] rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 border border-[#ECE7FF] flex items-center gap-1.5 sm:gap-2">
+                  <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xs shrink-0">
+                    <i class="ph-bold ph-calendar-blank"></i>
+                  </div>
+                  <div>
+                    <div class="text-[9.5px] sm:text-[10px] font-extrabold text-[#14142B] leading-none">4 Weeks</div>
+                    <div class="text-[8.5px] sm:text-[9px] text-[#4E4B66] mt-0.5">Program</div>
+                  </div>
+                </div>
+
+                <!-- Circular Progress Ring (60% Completed) -->
+                <div class="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
+                  <svg class="w-11 h-11 sm:w-12 sm:h-12 -rotate-90" viewBox="0 0 56 56">
+                    <circle cx="28" cy="28" r="23" fill="none" stroke="#E5E7EB" stroke-width="4.5" />
+                    <circle
+                      id="tp-progress-ring"
+                      cx="28"
+                      cy="28"
+                      r="23"
+                      fill="none"
+                      stroke="#22C55E"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                      stroke-dasharray="144.5"
+                      stroke-dashoffset="57.8"
+                      class="transition-all duration-300"
+                    />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
+                    <span id="tp-progress-pct" class="text-[10.5px] sm:text-[11px] font-extrabold text-[#14142B]">60%</span>
+                    <span class="text-[6.5px] sm:text-[7px] font-semibold text-[#4E4B66] mt-0.5">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Two-Column App Split: Side-by-Side on Tablet (sm+) & Desktop (xl+) -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-stretch">
+              
+              <!-- Your Recovery Plan Timeline (7 Cols on sm+) -->
+              <div class="sm:col-span-7 bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border border-[#ECE7FF] shadow-2xs flex flex-col justify-between">
+                <div class="text-[11.5px] sm:text-[12px] font-extrabold text-[#14142B] mb-1.5 sm:mb-2">Your Recovery Plan</div>
+                <div class="relative space-y-1 sm:space-y-1.5">
+                  <div class="pointer-events-none absolute left-[17px] top-4 bottom-4 w-[2px] bg-[#22C55E]/35"></div>
+
+                  <button type="button" data-week="1" class="tp-week-btn w-full flex items-center gap-2 p-1.5 rounded-xl hover:bg-[#FAF9FF] text-left transition relative z-10 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-[#22C55E] text-white flex items-center justify-center text-[10px] shrink-0">
+                      <i class="ph-bold ph-check"></i>
+                    </span>
+                    <span class="text-[10.5px] font-bold text-[#14142B]">Week 1 &ndash; Reduce Pain &amp; Swelling</span>
+                  </button>
+
+                  <button type="button" data-week="2" class="tp-week-btn w-full flex items-center gap-2 p-1.5 rounded-xl hover:bg-[#FAF9FF] text-left transition relative z-10 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-[#22C55E] text-white flex items-center justify-center text-[10px] shrink-0">
+                      <i class="ph-bold ph-check"></i>
+                    </span>
+                    <span class="text-[10.5px] font-bold text-[#14142B]">Week 2 &ndash; Restore Mobility</span>
+                  </button>
+
+                  <button type="button" data-week="3" class="tp-week-btn w-full flex items-center justify-between gap-1.5 p-1.5 rounded-xl bg-[#EFEAFF] border border-[#D4C6FF] text-left transition relative z-10 cursor-pointer">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-5 h-5 rounded-full bg-[#5B26D6] text-white flex items-center justify-center shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                      </span>
+                      <span class="text-[10.5px] font-extrabold text-[#5B26D6] truncate">Week 3 &ndash; Build Strength</span>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded-full bg-[#DDD3FF] text-[#5B26D6] text-[8.5px] font-extrabold shrink-0">Current</span>
+                  </button>
+
+                  <button type="button" data-week="4" class="tp-week-btn w-full flex items-center gap-2 p-1.5 rounded-xl hover:bg-[#FAF9FF] text-left transition relative z-10 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span class="text-[10.5px] font-bold text-[#4E4B66]">Week 4 &ndash; Improve Function</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- This Week's Exercises (5 Cols on sm+, 2-Col Grid on Mobile <640px) -->
+              <div class="sm:col-span-5 bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border border-[#ECE7FF] shadow-2xs flex flex-col justify-between">
+                <div class="text-[11.5px] sm:text-[12px] font-extrabold text-[#14142B] mb-1.5 sm:mb-2">This Week&rsquo;s Exercises</div>
+                <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 flex-1">
+                  
+                  <!-- Exercise Card 1: Glute Bridge -->
+                  <div class="p-2 rounded-xl bg-[#FAF9FF] border border-[#ECE7FF] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-1.5 mb-1.5">
+                      <div
+                        data-video="Glute Bridge — 3 Sets × 12 Reps"
+                        class="tp-video-trigger relative w-16 sm:w-20 h-10 sm:h-11 rounded-lg overflow-hidden bg-slate-200 cursor-pointer group shrink-0"
+                      >
+                        <img
+                          src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=300"
+                          alt="Glute Bridge exercise"
+                          class="w-full h-full object-cover group-hover:scale-105 transition"
+                        />
+                        <div class="absolute inset-0 bg-black/25 flex items-center justify-center">
+                          <span class="w-5 h-5 rounded-full bg-white/95 text-[#14142B] flex items-center justify-center shadow">
+                            <i class="ph-fill ph-play text-[9px] ml-0.5"></i>
+                          </span>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-ex="1"
+                        aria-label="Toggle Glute Bridge completion"
+                        class="tp-ex-toggle w-5 h-5 rounded-full bg-[#22C55E] text-white flex items-center justify-center text-[10px] shrink-0 transition cursor-pointer"
+                      >
+                        <i class="ph-bold ph-check"></i>
+                      </button>
+                    </div>
+                    <div>
+                      <div class="text-[10.5px] font-extrabold text-[#14142B] leading-tight">Glute Bridge</div>
+                      <div class="text-[9.5px] text-[#4E4B66] mt-0.5">3 Sets &times; 12 Reps</div>
+                    </div>
+                  </div>
+
+                  <!-- Exercise Card 2: Mini Squat -->
+                  <div class="p-2 rounded-xl bg-[#FAF9FF] border border-[#ECE7FF] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
+                    <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0 w-full">
+                      <div
+                        data-video="Mini Squat — 3 Sets × 12 Reps"
+                        class="tp-video-trigger relative w-10 h-10 rounded-lg overflow-hidden bg-slate-200 cursor-pointer group shrink-0"
+                      >
+                        <img
+                          src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=240"
+                          alt="Mini Squat exercise"
+                          class="w-full h-full object-cover group-hover:scale-105 transition"
+                        />
+                      </div>
+                      <div class="hidden sm:block min-w-0">
+                        <div class="text-[10.5px] font-extrabold text-[#14142B] truncate">Mini Squat</div>
+                        <div class="text-[9.5px] text-[#4E4B66]">3 Sets &times; 12 Reps</div>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-ex="2"
+                        aria-label="Toggle Mini Squat completion"
+                        class="tp-ex-toggle sm:ml-auto w-5 h-5 rounded-full bg-white border-2 border-slate-300 text-transparent flex items-center justify-center text-[10px] shrink-0 transition cursor-pointer"
+                      >
+                        <i class="ph-bold ph-check"></i>
+                      </button>
+                    </div>
+                    <div class="sm:hidden">
+                      <div class="text-[10.5px] font-extrabold text-[#14142B] truncate">Mini Squat</div>
+                      <div class="text-[9.5px] text-[#4E4B66]">3 Sets &times; 12 Reps</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (2 Cols on lg+): 3-Col Horizontal Strip on Mobile/Tablet, Vertical Stack on Desktop -->
+      <div class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3 lg:space-y-0 lg:gap-4">
+        
+        <!-- Card 1: Faster Recovery -->
+        <div class="bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5 lg:gap-3 hover:-translate-y-0.5 transition">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-lg sm:rounded-xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center text-base lg:text-lg shrink-0">
+            <i class="ph-bold ph-trend-up"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[11px] sm:text-[13px] lg:text-[14px] font-extrabold text-[#14142B] leading-tight lg:leading-snug">Faster Recovery</h3>
+            <p class="hidden sm:block text-[10.5px] lg:text-[11.5px] text-[#4E4B66] leading-snug mt-0.5">Patients heal with a structured plan.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Higher Adherence -->
+        <div class="bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5 lg:gap-3 hover:-translate-y-0.5 transition">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-lg sm:rounded-xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-base lg:text-lg shrink-0">
+            <i class="ph-bold ph-calendar-check"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[11px] sm:text-[13px] lg:text-[14px] font-extrabold text-[#14142B] leading-tight lg:leading-snug">Higher Adherence</h3>
+            <p class="hidden sm:block text-[10.5px] lg:text-[11.5px] text-[#4E4B66] leading-snug mt-0.5">Patients actually do their exercises.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Better Outcomes -->
+        <div class="bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5 lg:gap-3 hover:-translate-y-0.5 transition">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-lg sm:rounded-xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-base lg:text-lg shrink-0">
+            <i class="ph-bold ph-users-three"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[11px] sm:text-[13px] lg:text-[14px] font-extrabold text-[#14142B] leading-tight lg:leading-snug">Better Outcomes</h3>
+            <p class="hidden sm:block text-[10.5px] lg:text-[11.5px] text-[#4E4B66] leading-snug mt-0.5">Track progress and reduce relapses.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- HOW IT WORKS? 4-STEP WORKFLOW CARDS (2x2 Mobile/Tablet)   -->
+    <!-- ========================================================= -->
+    <div class="mt-4 lg:mt-6">
+      <div class="flex justify-center mb-4 sm:mb-6 lg:mb-7">
+        <div class="px-5 py-1.5 sm:px-6 sm:py-2 rounded-xl bg-[#EAE3FF] border border-[#DDD3FF] text-[#14142B] font-extrabold text-base sm:text-lg lg:text-xl shadow-2xs">
+          How It Works?
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5 items-stretch">
+        <!-- Step 1: Assess -->
+        <div class="relative bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 lg:p-5 shadow-[0_14px_34px_-12px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3.5 lg:gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl sm:text-2xl lg:text-3xl shrink-0">
+            <i class="ph-duotone ph-clipboard-text"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 mb-0.5 sm:mb-1">
+              <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#5B26D6] text-white text-[10px] sm:text-[11px] font-extrabold flex items-center justify-center">1</span>
+              <span class="text-[13px] sm:text-[14px] lg:text-[15px] font-extrabold text-[#14142B]">Assess</span>
+            </div>
+            <p class="text-[11px] sm:text-[12px] text-[#4E4B66] leading-snug">Record the patient&rsquo;s condition and goals.</p>
+          </div>
+          <i class="hidden lg:inline-block ph-bold ph-arrow-right text-[#5B26D6] text-base absolute -right-3.5 top-1/2 -translate-y-1/2 z-20"></i>
+        </div>
+
+        <!-- Step 2: Plan -->
+        <div class="relative bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 lg:p-5 shadow-[0_14px_34px_-12px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3.5 lg:gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl sm:text-2xl lg:text-3xl shrink-0">
+            <i class="ph-duotone ph-target"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 mb-0.5 sm:mb-1">
+              <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#5B26D6] text-white text-[10px] sm:text-[11px] font-extrabold flex items-center justify-center">2</span>
+              <span class="text-[13px] sm:text-[14px] lg:text-[15px] font-extrabold text-[#14142B]">Plan</span>
+            </div>
+            <p class="text-[11px] sm:text-[12px] text-[#4E4B66] leading-snug">Create a personalized recovery program.</p>
+          </div>
+          <i class="hidden lg:inline-block ph-bold ph-arrow-right text-[#5B26D6] text-base absolute -right-3.5 top-1/2 -translate-y-1/2 z-20"></i>
+        </div>
+
+        <!-- Step 3: Guide -->
+        <div class="relative bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 lg:p-5 shadow-[0_14px_34px_-12px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3.5 lg:gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl sm:text-2xl lg:text-3xl shrink-0">
+            <i class="ph-duotone ph-video-camera"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 mb-0.5 sm:mb-1">
+              <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#5B26D6] text-white text-[10px] sm:text-[11px] font-extrabold flex items-center justify-center">3</span>
+              <span class="text-[13px] sm:text-[14px] lg:text-[15px] font-extrabold text-[#14142B]">Guide</span>
+            </div>
+            <p class="text-[11px] sm:text-[12px] text-[#4E4B66] leading-snug">Assign easy, video-based exercises.</p>
+          </div>
+          <i class="hidden lg:inline-block ph-bold ph-arrow-right text-[#5B26D6] text-base absolute -right-3.5 top-1/2 -translate-y-1/2 z-20"></i>
+        </div>
+
+        <!-- Step 4: Track -->
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 lg:p-5 shadow-[0_14px_34px_-12px_rgba(30,27,75,0.1)] border border-[#E6E0FF] flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3.5 lg:gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl sm:text-2xl lg:text-3xl shrink-0">
+            <i class="ph-duotone ph-chart-line-up"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 mb-0.5 sm:mb-1">
+              <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#5B26D6] text-white text-[10px] sm:text-[11px] font-extrabold flex items-center justify-center">4</span>
+              <span class="text-[13px] sm:text-[14px] lg:text-[15px] font-extrabold text-[#14142B]">Track</span>
+            </div>
+            <p class="text-[11px] sm:text-[12px] text-[#4E4B66] leading-snug">Monitor completion and recovery progress.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Centered CTA Button -->
+      <div class="mt-6 sm:mt-8 lg:mt-9 flex justify-center">
+        <button
+          type="button"
+          id="tp-start-cta"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#5B26D6] to-[#6D35EB] hover:from-[#4C1DBB] hover:to-[#5B26D6] text-white font-bold text-[13.5px] sm:text-sm lg:text-[15px] px-7 sm:px-9 py-3.5 lg:py-4 rounded-xl sm:rounded-2xl shadow-[0_14px_32px_-8px_rgba(91,38,214,0.45)] transition cursor-pointer"
+        >
+          <span>Start Creating Treatment Plans</span>
+          <i class="ph-bold ph-arrow-right text-base"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Exercise Video Preview / Plan Builder Modal -->
+  <div id="tp-modal" class="hidden fixed inset-0 z-50 bg-[#14142B]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#DFD7FF]">
+      <div class="flex items-center justify-between mb-4">
+        <span id="tp-modal-badge" class="px-3 py-1 rounded-full bg-[#EFEAFF] text-[#5B26D6] text-xs font-extrabold">Recovery Plan Builder</span>
+        <button type="button" id="tp-close-modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+          <i class="ph-bold ph-x text-sm"></i>
+        </button>
+      </div>
+      <h3 id="tp-modal-title" class="text-xl font-extrabold text-[#14142B] mb-1">Create Patient Treatment Plan</h3>
+      <p id="tp-modal-desc" class="text-xs text-[#4E4B66] mb-4">Assign weekly milestones and guided home exercises in seconds.</p>
+      <form id="tp-plan-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#14142B] mb-1">Patient Name</label>
+          <input type="text" value="Rahul Mehta" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7FF] text-xs sm:text-sm font-semibold text-[#14142B] focus:outline-none focus:border-[#5B26D6]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#14142B] mb-1">Condition</label>
+            <input type="text" value="Knee Rehabilitation" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7FF] text-xs sm:text-sm font-semibold text-[#14142B] focus:outline-none focus:border-[#5B26D6]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#14142B] mb-1">Duration</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7FF] text-xs sm:text-sm font-semibold text-[#14142B] focus:outline-none focus:border-[#5B26D6]">
+              <option selected>4 Weeks Program</option>
+              <option>6 Weeks Program</option>
+              <option>8 Weeks Program</option>
+            </select>
+          </div>
+        </div>
+        <div id="tp-plan-saved" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          Treatment plan saved and shared with patient!
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-[#5B26D6] to-[#6D35EB] hover:from-[#4C1DBB] hover:to-[#5B26D6] text-white font-bold text-sm py-3 rounded-full shadow-md transition cursor-pointer mt-2">
+          Save &amp; Assign Plan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function initTreatmentPlans() {
+      const progressPct = document.getElementById('tp-progress-pct');
+      const progressRing = document.getElementById('tp-progress-ring');
+      const modal = document.getElementById('tp-modal');
+      const modalBadge = document.getElementById('tp-modal-badge');
+      const modalTitle = document.getElementById('tp-modal-title');
+      const modalDesc = document.getElementById('tp-modal-desc');
+      const planSaved = document.getElementById('tp-plan-saved');
+
+      if (!progressPct || !progressRing) return;
+
+      function updateProgress(pct) {
+        const circumference = 144.5;
+        const offset = circumference - (pct / 100) * circumference;
+        progressPct.textContent = `${pct}%`;
+        progressRing.style.strokeDashoffset = offset.toFixed(1);
+      }
+
+      document.querySelectorAll('.tp-ex-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isDone = btn.classList.toggle('bg-[#22C55E]');
+          btn.classList.toggle('text-white', isDone);
+          btn.classList.toggle('bg-white', !isDone);
+          btn.classList.toggle('border-2', !isDone);
+          btn.classList.toggle('border-slate-300', !isDone);
+          btn.classList.toggle('text-transparent', !isDone);
+
+          const doneCount = document.querySelectorAll('.tp-ex-toggle.bg-\\[\\#22C55E\\]').length;
+          updateProgress(doneCount === 2 ? 75 : doneCount === 1 ? 60 : 50);
+        });
+      });
+
+      document.getElementById('tp-start-cta').addEventListener('click', () => {
+        modalBadge.textContent = 'Recovery Plan Builder';
+        modalTitle.textContent = 'Create Patient Treatment Plan';
+        modalDesc.textContent = 'Assign weekly milestones and guided home exercises in seconds.';
+        planSaved.classList.add('hidden');
+        modal.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.tp-video-trigger').forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          modalBadge.textContent = 'Guided Video Exercise';
+          modalTitle.textContent = thumb.dataset.video || 'Exercise Demonstration';
+          modalDesc.textContent = 'Patient-friendly video guide with rep counter and posture cues.';
+          planSaved.classList.add('hidden');
+          modal.classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('tp-close-modal').addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+
+      document.getElementById('tp-plan-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        planSaved.classList.remove('hidden');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    })();
+  </script>
+</section>

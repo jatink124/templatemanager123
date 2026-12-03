@@ -51,7 +51,7 @@
 
             <nav class="flex gap-1 overflow-x-auto p-2 lg:block lg:space-y-1 lg:overflow-visible lg:p-4">
                 <a href="#" onclick="loadPage('dashboard', event)" id="nav-dashboard" class="nav-item flex shrink-0 items-center gap-2 px-3 py-2 rounded-xl transition-colors font-medium whitespace-nowrap lg:gap-3 lg:px-4 lg:py-3"><i class="ph ph-house text-lg"></i> Dashboard</a>
-                <a href="#" onclick="window.editTemplateId=null;loadPage('upload', event)" id="nav-upload" class="nav-item flex shrink-0 items-center gap-2 px-3 py-2 rounded-xl transition-colors font-medium whitespace-nowrap lg:gap-3 lg:px-4 lg:py-3"><i class="ph ph-cloud-arrow-up text-lg"></i> Upload Template</a>
+                <a href="#" onclick="loadPage('upload', event)" id="nav-upload" class="nav-item flex shrink-0 items-center gap-2 px-3 py-2 rounded-xl transition-colors font-medium whitespace-nowrap lg:gap-3 lg:px-4 lg:py-3"><i class="ph ph-cloud-arrow-up text-lg"></i> Upload Template</a>
                 <a href="#" onclick="loadPage('templates', event)" id="nav-templates" class="nav-item flex shrink-0 items-center gap-2 px-3 py-2 rounded-xl transition-colors font-medium whitespace-nowrap lg:gap-3 lg:px-4 lg:py-3"><i class="ph ph-stack text-lg"></i> My Templates</a>
                 <a href="#" onclick="loadPage('categories', event)" id="nav-categories" class="nav-item flex shrink-0 items-center gap-2 px-3 py-2 rounded-xl transition-colors font-medium whitespace-nowrap lg:gap-3 lg:px-4 lg:py-3"><i class="ph ph-squares-four text-lg"></i> Categories</a>
                 <a href="#" onclick="loadPage('sales', event)" id="nav-sales" class="nav-item flex shrink-0 items-center gap-2 px-3 py-2 rounded-xl transition-colors font-medium whitespace-nowrap lg:gap-3 lg:px-4 lg:py-3"><i class="ph ph-chart-line-up text-lg"></i> Sales</a>
@@ -213,7 +213,7 @@
                                         <button onclick="toggleTemplateStatus('${t.id}')" title="Publish / unpublish" class="text-gray-400 hover:text-green-600 mr-3"><i class="ph-bold ${t.status === "Published" ? "ph-eye-slash" : "ph-upload-simple"} text-lg"></i></button>
                                         <button onclick="deleteTemplate('${t.id}')" title="Delete" class="text-gray-400 hover:text-red-500"><i class="ph-bold ph-trash text-lg"></i></button>
                                     </td>
-                                </tr>`).join("") : `<tr><td colspan="6" class="py-10 px-6 text-center text-gray-500">No templates yet. <a href="#" onclick="window.editTemplateId=null;loadPage('upload', event)" class="text-brand-600 font-semibold">Upload your first one</a>.</td></tr>`}
+                                </tr>`).join("") : `<tr><td colspan="6" class="py-10 px-6 text-center text-gray-500">No templates yet. <a href="#" onclick="loadPage('upload', event)" class="text-brand-600 font-semibold">Upload your first one</a>.</td></tr>`}
 
                             </tbody>
                         </table>
@@ -224,7 +224,7 @@
                     <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
                         <h4 class="font-bold text-gray-900 mb-4">Quick Actions</h4>
                         <div class="space-y-3">
-                            <a href="#" onclick="window.editTemplateId=null;loadPage('upload', event)" class="flex items-center gap-3 p-3 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm"><i class="ph-bold ph-cloud-arrow-up text-lg"></i> Upload a template</a>
+                            <a href="#" onclick="loadPage('upload', event)" class="flex items-center gap-3 p-3 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm"><i class="ph-bold ph-cloud-arrow-up text-lg"></i> Upload a template</a>
                             <a href="#" onclick="loadPage('categories', event)" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-semibold text-sm"><i class="ph-bold ph-squares-four text-lg"></i> Manage categories</a>
                             <a href="index.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 font-semibold text-sm"><i class="ph-bold ph-storefront text-lg"></i> Preview storefront</a>
                         </div>
@@ -312,8 +312,7 @@
 
         // ---- Shared CRUD helpers available to every page fragment ----
         function editTemplate(id) {
-            window.editTemplateId = id;
-            loadPage("upload");
+            loadPage("upload", null, id);
         }
 
         function toggleTemplateStatus(id) {
@@ -360,8 +359,11 @@
             });
         }
 
-        async function loadPage(pageName, event) {
+        async function loadPage(pageName, event, templateId) {
             if (event) event.preventDefault();
+            if (pageName === "upload") {
+                window.editTemplateId = templateId ? String(templateId) : null;
+            }
             currentPage = pageName;
             setActiveNav(pageName);
 

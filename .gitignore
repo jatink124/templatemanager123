@@ -1,5 +1,8 @@
 .env
 .env.*
 !.env.example
+frontend/api/config.php
+frontend/public.zip
+frontend/public.7z.tmp
 node_modules/
 

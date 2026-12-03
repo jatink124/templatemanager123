@@ -82,6 +82,11 @@
   const API_URL = window.CODEMARKET_API_URL || `${window.location.origin}/api`;
   let customerUser = null;
 
+  function resolveTemplateAssetUrl(value) {
+    if (typeof value !== "string" || !value.startsWith("/api/")) return value;
+    return new URL(value, API_URL).href;
+  }
+
   async function customerAuthRequest(path, body) {
     const response = await fetch(`${API_URL}/customer/auth/${path}`, {
       method: "POST",
@@ -106,7 +111,7 @@
     return memoryDB[key] || fallback;
   }
 
-  // Write to memory AND send to the Node backend
+  // Write to memory and send the update to the API.
   function write(key, value) {
     memoryDB[key] = value; // Update memory immediately
     
@@ -422,8 +427,15 @@
       try {
         const items = JSON.parse(saved);
         if (!Array.isArray(items)) throw new Error("Saved cart data is invalid");
-        return items.map((item) => typeof item === "string" ? item : item?.templateId || item?.id)
-          .filter((id) => typeof id === "string" && id);
+        const templates = Store.templates();
+        const validIds = items.map((item) => typeof item === "string" ? item : item?.templateId || item?.id)
+          .filter((id) => typeof id === "string" && id)
+          .filter((id) => templates.some((template) => template.id === id && template.status === "Published"));
+        if (validIds.length !== items.length) {
+          if (validIds.length) localStorage.setItem(KEYS.cart, JSON.stringify(validIds));
+          else localStorage.removeItem(KEYS.cart);
+        }
+        return validIds;
       } catch (error) {
         console.error("Could not read the saved cart.", error);
         return [];
@@ -696,7 +708,7 @@
 
  global.Store = Store;
 
-  // Fetch data from Node.js before starting the app
+  // Fetch saved data before starting the app.
   const isAdminPage = window.location.pathname.toLowerCase().endsWith("/dashboard.html");
   const dataUrl = `${API_URL}/data${isAdminPage ? "" : "?scope=public"}`;
   fetch(dataUrl)
@@ -706,6 +718,15 @@
     })
     .then(data => {
         memoryDB = data;
+        if (Array.isArray(memoryDB[KEYS.templates])) {
+          memoryDB[KEYS.templates] = memoryDB[KEYS.templates].map(template => ({
+            ...template,
+            image: resolveTemplateAssetUrl(template.image),
+            gallery: Array.isArray(template.gallery)
+              ? template.gallery.map(resolveTemplateAssetUrl)
+              : template.gallery,
+          }));
+        }
         // If the DB is completely empty, run the seeder
         if (Object.keys(memoryDB).length === 0) {
             Store.seed();

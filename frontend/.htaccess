@@ -1,0 +1,20 @@
+Options -Indexes
+RewriteEngine On
+
+# Keep Google Identity Services popup communication available.
+<IfModule mod_headers.c>
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+</IfModule>
+
+# Public template files are stored outside the API dispatcher.
+RewriteRule ^api/assets/static/(.*)$ public/assets/static/$1 [L,NC]
+
+# Protect the seller dashboard before Apache serves the static HTML file.
+RewriteRule ^dashboard\.html$ api/index.php?route=dashboard [QSA,L,NC]
+RewriteRule ^health/?$ api/index.php?route=health [QSA,L,NC]
+RewriteRule ^api/index\.php$ - [L]
+RewriteRule ^api(?:/.*)?$ api/index.php [QSA,L,NC]
+
+<FilesMatch "^(config\.php|config\.php\.example)$">
+    Require all denied
+</FilesMatch>

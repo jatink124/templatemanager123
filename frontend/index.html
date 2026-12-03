@@ -680,6 +680,7 @@ function card(t) {
     const errorMessage = document.getElementById('customer-auth-error');
     let activeArea = 'cart';
     let isRegistering = false;
+    let continueToCheckoutAfterSignIn = false;
     let googleClientId = '';
     let googleInitialized = false;
 
@@ -774,30 +775,50 @@ function card(t) {
             const checkoutButton = content.querySelector('#customer-checkout');
             if (checkoutButton) checkoutButton.addEventListener('click', async () => {
                 if (!customer) {
+                    continueToCheckoutAfterSignIn = true;
                     showLogin();
                     document.getElementById('customer-auth-description').textContent =
-                        'Sign in to complete your purchase. Your cart will be kept.';
+                        'Continue with Google or sign in to complete your purchase. Your cart will be kept.';
                     if (!googleInitialized) setupGoogleSignIn();
                     return;
                 }
 
-                checkoutButton.disabled = true;
-                checkoutButton.textContent = 'Connecting to Stripe...';
-                areaError.classList.add('hidden');
-                try {
-                    const session = await Store.createCheckoutSession(templates.map((item) => item.id));
-                    window.location.assign(session.url);
-                } catch (error) {
-                    areaError.textContent = error.message;
-                    areaError.classList.remove('hidden');
-                    checkoutButton.disabled = false;
-                    checkoutButton.textContent = 'Continue to secure checkout';
-                }
+                await startCheckout(templates.map((item) => item.id), checkoutButton, areaError);
             });
         }
 
         loginView.classList.add('hidden');
         accountView.classList.remove('hidden');
+    }
+
+    async function startCheckout(templateIds, button, areaError) {
+        button.disabled = true;
+        button.textContent = 'Connecting to checkout...';
+        areaError.classList.add('hidden');
+        try {
+            const session = await Store.createCheckoutSession(templateIds);
+            window.location.assign(session.url);
+        } catch (error) {
+            areaError.textContent = error.message;
+            areaError.classList.remove('hidden');
+            button.disabled = false;
+            button.textContent = 'Continue to secure checkout';
+        }
+    }
+
+    async function completeSignIn(customer) {
+        renderCustomerArea(customer);
+        if (!continueToCheckoutAfterSignIn) return;
+        continueToCheckoutAfterSignIn = false;
+
+        const checkoutButton = document.getElementById('customer-area-content').querySelector('#customer-checkout');
+        const areaError = document.getElementById('customer-area-error');
+        if (!checkoutButton) return;
+        const templateIds = Store.cart().map((item) => typeof item === 'string' ? item : item?.templateId || item?.id)
+            .filter((id) => id && Store.template(String(id))?.status === 'Published')
+            .map(String);
+        if (!templateIds.length) return;
+        await startCheckout(templateIds, checkoutButton, areaError);
     }
 
     async function finishSignIn(signInPromise) {
@@ -806,7 +827,7 @@ function card(t) {
         errorMessage.classList.add('hidden');
         try {
             const customer = await signInPromise;
-            renderCustomerArea(customer);
+            await completeSignIn(customer);
         } catch (error) {
             errorMessage.textContent = error.message;
             errorMessage.classList.remove('hidden');
@@ -912,7 +933,7 @@ function card(t) {
             : Store.customerLogin(emailInput.value, passwordInput.value);
         try {
             const customer = await result;
-            renderCustomerArea(customer);
+            await completeSignIn(customer);
         } catch (error) {
             errorMessage.textContent = error.message;
             errorMessage.classList.remove('hidden');

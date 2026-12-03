@@ -1,169 +1,215 @@
 <!-- Upload Template (fragment loaded into dashboard.html) -->
-<div class="mb-8">
-    <h1 id="uploadTitle" class="text-[1.75rem] font-bold text-gray-900 mb-2">Upload New Template</h1>
-    <p id="uploadSubtitle" class="text-gray-500 text-sm">Add your template details. Published templates appear on the storefront instantly.</p>
-</div>
-
-<div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8 mb-8">
-
-   <!-- 1. Category -->
-<div class="mb-10">
-    <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold text-gray-900">1. Select Category</h3>
-        <button id="showNewCatInput" class="text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors flex items-center gap-1">
-            <i class="ph-bold ph-plus"></i> Add Custom
-        </button>
-    </div>
-    
-    <div id="catPicker" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-4"></div>
-    
-    <!-- Hidden input container for new categories -->
-    <div id="newCatContainer" class="hidden flex items-center gap-3 bg-gray-50 p-3 rounded-xl border border-gray-200">
-        <i class="ph ph-folder-star text-xl text-gray-400 pl-2"></i>
-        <input id="newCatInput" type="text" placeholder="Enter new category (e.g. Dashboards)" class="flex-1 bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-500 shadow-sm">
-        <button id="addNewCatBtn" class="bg-gray-900 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors shadow-sm">Add</button>
-    </div>
-</div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <!-- 2. Files -->
-        <div>
-            <h3 class="text-base font-bold text-gray-900 mb-4">2. Assets &amp; Preview</h3>
-            
-            <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-                Netlify cannot persist dashboard file uploads. Add images and app files under
-                <code>frontend/public/assets/static/templates/&lt;asset-key&gt;/</code> in the repository,
-                then deploy them with the site. Save a template once to generate its key; edit it to see that key.
+<div class="mx-auto max-w-7xl space-y-6 pb-10">
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#21183f] via-[#342565] to-brand-700 px-6 py-7 text-white shadow-lg sm:px-8 sm:py-9">
+        <div class="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full bg-purple-300/10 blur-3xl"></div>
+        <div class="relative flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+            <div class="max-w-2xl">
+                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-purple-100">
+                    <i class="ph-bold ph-sparkle"></i> SELLER STUDIO
+                </div>
+                <h1 id="uploadTitle" class="text-3xl font-bold tracking-tight sm:text-4xl">Upload New Template</h1>
+                <p id="uploadSubtitle" class="mt-3 max-w-xl text-sm leading-6 text-purple-100/80 sm:text-base">Share your work with the marketplace. Add the details, preview your listing, then publish when you’re ready.</p>
             </div>
-
-            <div class="mt-5">
-                <div class="text-sm font-medium text-gray-700 mb-1.5">Cover image asset URL</div>
-                <div class="flex items-center gap-4">
-                    <img id="previewImg" src="" alt="Template preview" class="w-24 h-16 rounded-lg object-cover border border-gray-200 bg-gray-50">
-                    <div class="space-y-2">
-                        <input id="imageUrl" type="text" placeholder="/api/assets/static/templates/&lt;asset-key&gt;/cover.jpg" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
-                    </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 p-4 md:min-w-64">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xl"><i class="ph ph-check-circle"></i></span>
+                <div>
+                    <div class="text-sm font-semibold">A great listing starts here</div>
+                    <div class="mt-1 text-xs text-purple-100/75">You can edit everything later</div>
                 </div>
             </div>
+        </div>
+        <div class="relative mt-8 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:max-w-2xl sm:gap-5">
+            <div class="flex items-center gap-2 text-xs font-semibold text-white sm:text-sm"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-brand-700">1</span> Category</div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-white sm:text-sm"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white">2</span> Details</div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-white sm:text-sm"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white">3</span> Assets</div>
+        </div>
+    </header>
 
-            <div class="mt-5">
-                <label for="galleryUrls" class="text-sm font-medium text-gray-700 mb-1.5 block">Gallery image asset URLs (one per line)</label>
-                <textarea id="galleryUrls" rows="3" placeholder="/api/assets/static/templates/&lt;asset-key&gt;/gallery/0.jpg" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500"></textarea>
+    <section class="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-5 flex flex-wrap items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-700"><i class="ph ph-squares-four"></i></span>
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900">Choose a category</h2>
+                    <p class="mt-1 text-sm text-gray-500">Help customers find your template.</p>
+                </div>
             </div>
-
-            <div class="mt-5">
-                <label for="appEntryInput" class="text-sm font-medium text-gray-700 mb-1.5 block">App entry file (optional)</label>
-                <input id="appEntryInput" type="text" placeholder="index.html" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
-                <p id="assetKeyHelp" class="mt-1 text-xs text-gray-500"></p>
-            </div>
-
-            <div class="mt-5">
-                <div class="text-sm font-medium text-gray-700 mb-1.5">Live demo URL (fallback)</div>
-                <input id="demoInput" type="url" placeholder="https://your-demo-site.com" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500 shadow-sm">
-            </div>
-
-            <button id="previewDraft" class="mt-5 w-full bg-gray-900 text-white hover:bg-gray-800 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors">
-                <i class="ph-bold ph-play-circle"></i> Launch Live Preview
+            <button id="showNewCatInput" class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
+                <i class="ph-bold ph-plus"></i> Add custom
             </button>
         </div>
+        <div id="catPicker" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+        <div id="newCatContainer" class="hidden mt-4 flex items-center gap-3 rounded-xl border border-dashed border-brand-200 bg-brand-50/60 p-3">
+            <i class="ph ph-folder-star pl-1 text-xl text-brand-600"></i>
+            <input id="newCatInput" type="text" placeholder="e.g. Dashboards" class="min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15">
+            <button id="addNewCatBtn" class="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800">Add category</button>
+        </div>
+    </section>
 
+    <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)]">
+        <section class="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-7">
+            <div class="mb-6 flex items-start gap-3 border-b border-gray-100 pb-5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-lg text-indigo-600"><i class="ph ph-notebook"></i></span>
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900">Template details</h2>
+                    <p class="mt-1 text-sm text-gray-500">Make the value of your work clear at a glance.</p>
+                </div>
+            </div>
 
-        <!-- 3. Basic info -->
-        <div>
-            <h3 class="text-base font-bold text-gray-900 mb-4">3. Basic Information</h3>
             <div class="space-y-5">
-                <input id="titleInput" type="text" placeholder="Template Title" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 shadow-sm">
-
+                <div>
+                    <label for="titleInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Template title <span class="text-red-500">*</span></label>
+                    <input id="titleInput" type="text" placeholder="e.g. Modern SaaS Dashboard" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm transition placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                </div>
                 <div class="relative">
-                    <textarea id="descInput" maxlength="200" placeholder="Short Description (1-2 lines)" rows="3" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 shadow-sm resize-none"></textarea>
-                    <div id="descCount" class="absolute bottom-3 right-3 text-[11px] text-gray-400 font-medium">0/200</div>
+                    <label for="descInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Short description</label>
+                    <textarea id="descInput" maxlength="200" placeholder="What makes this template useful? Keep it clear and concise." rows="3" class="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 pb-8 text-sm shadow-sm transition placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10"></textarea>
+                    <div id="descCount" class="absolute bottom-3 right-3 text-xs font-medium text-gray-400">0/200</div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <!-- NEW: Pricing Tier (Free / Premium) -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <div class="text-sm font-medium text-gray-700 mb-1.5">Pricing Tier</div>
-                        <select id="badgeInput" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm shadow-sm focus:outline-none">
+                        <label for="badgeInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Pricing tier</label>
+                        <select id="badgeInput" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
                             <option value="Free">Free</option>
                             <option value="Premium">Premium</option>
                         </select>
                     </div>
-                    
-                    <!-- Price Field -->
                     <div>
-                        <div class="text-sm font-medium text-gray-700 mb-1.5">Price (USD)</div>
-                        <div class="flex items-center w-full bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm focus-within:border-brand-500">
-                            <span class="pl-4 pr-2 text-gray-500 border-r border-gray-200 bg-gray-50 py-2.5">$</span>
-                            <input id="priceInput" type="number" min="0" step="1" placeholder="e.g. 0 for Free" class="w-full pl-3 pr-4 py-2.5 text-sm focus:outline-none">
+                        <label for="priceInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Price (USD)</label>
+                        <div class="flex overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10">
+                            <span class="flex items-center border-r border-gray-200 bg-gray-50 px-4 text-sm font-medium text-gray-500">$</span>
+                            <input id="priceInput" type="number" min="0" step="1" placeholder="0" class="w-full px-3 py-3 text-sm focus:outline-none">
                         </div>
                     </div>
                 </div>
 
-                <!-- Tags Field -->
                 <div>
-                    <div class="text-sm font-medium text-gray-700 mb-1.5">Tags</div>
-                    <input id="tagsInput" type="text" placeholder="react, saas, analytics" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500 shadow-sm">
+                    <label for="tagsInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Search tags</label>
+                    <input id="tagsInput" type="text" placeholder="react, saas, analytics" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm transition placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                    <p class="mt-1.5 text-xs text-gray-400">Separate tags with commas (up to 5).</p>
                 </div>
-                
-                <!-- Features Selection Block -->
-                <div>
-                    <div class="text-sm font-medium text-gray-700 mb-2">Included Features</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" value="responsive" class="feature-cb w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[13px] text-gray-700 font-medium">Responsive</span>
+
+                <fieldset>
+                    <legend class="mb-2 text-sm font-semibold text-gray-700">Included features</legend>
+                    <div class="grid grid-cols-1 gap-2 rounded-xl border border-gray-100 bg-gray-50/80 p-4 sm:grid-cols-2">
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-white">
+                            <input type="checkbox" value="responsive" class="feature-cb h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                            <span>Responsive</span>
                         </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" value="seo" class="feature-cb w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[13px] text-gray-700 font-medium">SEO Optimized</span>
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-white">
+                            <input type="checkbox" value="seo" class="feature-cb h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                            <span>SEO optimized</span>
                         </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" value="customize" class="feature-cb w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[13px] text-gray-700 font-medium">Easy to Customize</span>
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-white">
+                            <input type="checkbox" value="customize" class="feature-cb h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                            <span>Easy to customize</span>
                         </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" value="ecommerce" class="feature-cb w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[13px] text-gray-700 font-medium">E-commerce Ready</span>
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-white">
+                            <input type="checkbox" value="ecommerce" class="feature-cb h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                            <span>E-commerce ready</span>
                         </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" value="booking" class="feature-cb w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[13px] text-gray-700 font-medium">Booking System</span>
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-white">
+                            <input type="checkbox" value="booking" class="feature-cb h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                            <span>Booking system</span>
                         </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" value="multipage" class="feature-cb w-4 h-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
-                            <span class="text-[13px] text-gray-700 font-medium">Multi-page</span>
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-gray-700 transition hover:bg-white">
+                            <input type="checkbox" value="multipage" class="feature-cb h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand accent-brand">
+                            <span>Multi-page</span>
                         </label>
                     </div>
+                </fieldset>
+
+                <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2">
+                    <div>
+                        <label for="statusInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Listing status</label>
+                        <select id="statusInput" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                            <option value="Published">Published (visible immediately)</option>
+                            <option value="Draft">Draft (hidden from storefront)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="trendInput" class="mb-1.5 block text-sm font-semibold text-gray-700">Highlight collection</label>
+                        <select id="trendInput" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                            <option value="new">New</option>
+                            <option value="popular">Popular</option>
+                            <option value="trending">Trending</option>
+                        </select>
+                    </div>
                 </div>
-
-           
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-    <div>
-        <div class="text-sm font-medium text-gray-700 mb-1.5">Status</div>
-        <select id="statusInput" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm shadow-sm focus:outline-none">
-            <option value="Published">Published (visible immediately)</option>
-            <option value="Draft">Draft (hidden from storefront)</option>
-        </select>
-    </div>
-    <div>
-        <div class="text-sm font-medium text-gray-700 mb-1.5">Highlight Collection</div>
-        <select id="trendInput" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm shadow-sm focus:outline-none">
-            <option value="new">New</option>
-            <option value="popular">Popular</option>
-            <option value="trending">Trending</option>
-        </select>
-    </div>
-</div>
-
-                <div class="flex justify-end gap-3 pt-2">
-                    <button id="deleteTemplate" class="hidden px-6 py-3 rounded-xl text-sm font-semibold text-red-600 bg-red-50 border border-red-100 hover:bg-red-100">Delete</button>
-                    <button id="resetForm" class="px-6 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">Clear</button>
-                    <button id="saveTemplate" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-3 rounded-xl font-medium text-sm shadow-sm">Upload to Market</button>
-                </div>
-
             </div>
-        </div>
+        </section>
+
+        <section class="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-7">
+            <div class="mb-6 flex items-start gap-3 border-b border-gray-100 pb-5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-lg text-emerald-600"><i class="ph ph-image"></i></span>
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900">Upload template &amp; images</h2>
+                    <p class="mt-1 text-sm text-gray-500">Choose the ZIP, cover, and gallery images in one place.</p>
+                </div>
+            </div>
+
+            <div class="mb-5 flex gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-sm text-blue-900" role="status">
+                <i class="ph-fill ph-info mt-0.5 shrink-0 text-lg text-blue-600"></i>
+                <p class="leading-5">Choose the template ZIP and its images, then upload them directly to the server. ZIP files go into <code class="break-all rounded bg-white/80 px-1 py-0.5 text-xs">public/assets/static/templates/&lt;asset-key&gt;/app/</code>; cover and gallery images go beside the <code class="rounded bg-white/80 px-1 py-0.5 text-xs">app/</code> folder.</p>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <label for="templateZipInput" class="mb-1.5 block text-sm font-semibold text-gray-700">1. Template website ZIP</label>
+                    <input id="templateZipInput" type="file" accept=".zip,application/zip" class="block w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand-700">
+                    <p class="mt-1 text-xs text-gray-500">Required for folder preview. Include an HTML entry page; maximum 50 MB.</p>
+                </div>
+
+                <div>
+                    <label for="coverImageInput" class="mb-1.5 block text-sm font-semibold text-gray-700">2. Cover image <span class="font-normal text-gray-400">(optional)</span></label>
+                    <div class="flex flex-col gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3 sm:flex-row sm:items-center">
+                        <img id="previewImg" src="" alt="Template cover preview" class="h-20 w-28 shrink-0 rounded-lg border border-gray-200 bg-white object-cover">
+                        <input id="coverImageInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="min-w-0 flex-1 text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-semibold file:text-gray-700 file:shadow-sm">
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">JPG, PNG, GIF, or WebP; maximum 5 MB.</p>
+                </div>
+
+                <div>
+                    <label for="galleryImagesInput" class="mb-1.5 block text-sm font-semibold text-gray-700">3. Gallery images <span class="font-normal text-gray-400">(optional, up to 12)</span></label>
+                    <input id="galleryImagesInput" type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp" class="block w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand-700">
+                    <p id="galleryImagesStatus" class="mt-1 text-xs text-gray-500">JPG, PNG, GIF, or WebP; maximum 5 MB each.</p>
+                </div>
+
+                <button id="uploadTemplateFiles" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60">
+                    <i class="ph-bold ph-upload-simple"></i> Upload ZIP &amp; images
+                </button>
+                <p id="templateFilesStatus" class="text-center text-xs text-gray-500" role="status">Requires PHP ZipArchive and a writable templates folder. ZIP: up to 50 MB; each image: up to 5 MB; total: 120 MB.</p>
+            </div>
+
+            <div class="mt-5">
+                <details class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                    <summary class="cursor-pointer text-sm font-semibold text-gray-700">Advanced preview settings</summary>
+                    <label for="appEntryInput" class="mb-1.5 mt-4 block text-sm font-semibold text-gray-700">App entry file <span class="font-normal text-gray-400">(auto-detected; editable)</span></label>
+                    <input id="appEntryInput" type="text" placeholder="index.html" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15">
+                    <p id="assetKeyHelp" class="mt-1.5 text-xs text-gray-500"></p>
+
+                    <label for="demoInput" class="mb-1.5 mt-4 block text-sm font-semibold text-gray-700">External live demo URL <span class="font-normal text-gray-400">(optional)</span></label>
+                    <input id="demoInput" type="url" placeholder="https://your-demo-site.com" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15">
+                </details>
+            </div>
+
+            <button id="previewDraft" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-900 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800">
+                <i class="ph-bold ph-play-circle text-lg"></i> Preview listing
+            </button>
+        </section>
     </div>
+
+    <footer class="flex flex-col-reverse gap-3 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <button id="deleteTemplate" class="hidden rounded-xl border border-red-100 bg-red-50 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-100">Delete template</button>
+        <p class="text-center text-xs text-gray-500 sm:text-left"><i class="ph ph-lock-key mr-1"></i> Changes take effect on your listing after saving.</p>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row">
+            <button id="resetForm" class="rounded-xl px-5 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-100">Clear form</button>
+            <button id="saveTemplate" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-500/20">
+                <i class="ph-bold ph-cloud-arrow-up"></i> Upload to market
+            </button>
+        </div>
+    </footer>
 </div>
 
 <script>
@@ -173,18 +219,32 @@
     let imageData = "";
     let gallery = [];
     let appEntry = "";
+    let templateZipFile = null;
+    let coverImageFile = null;
+    let galleryImageFiles = [];
+    let templateFilesUploaded = false;
+    let templateUploadId = null;
+    let uploadedAssetKey = "";
+    let coverPreviewUrl = "";
 
     // Render Categories Function
     function renderCats() {
         const storeCats = Store.activeCategories ? Store.activeCategories() : [];
         const cats = [...storeCats, ...customCategories];
+
+        // Keep the template's saved category visible while editing, even if that
+        // category has since been deactivated or removed from the category list.
+        if (selectedCategory && !cats.some(c => c.name === selectedCategory)) {
+            cats.push({ name: selectedCategory, icon: "ph-folder-star" });
+        }
         
         if (!selectedCategory && cats[0]) selectedCategory = cats[0].name;
         
         document.getElementById("catPicker").innerHTML = cats.map(c => `
-            <button data-cat="${Store.escape(c.name)}" class="cat-btn flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all ${selectedCategory === c.name ? "border-brand-500 bg-brand-50 text-brand-700" : "border-gray-200 text-gray-600 hover:border-gray-300"}">
-                <i class="ph ${c.icon || 'ph-folder'} text-2xl mb-2"></i>
-                <span class="text-xs font-semibold text-center leading-tight">${Store.escape(c.name)}</span>
+            <button type="button" data-cat="${Store.escape(c.name)}" aria-pressed="${selectedCategory === c.name}" class="cat-btn group flex items-center gap-3 rounded-xl border p-3 text-left transition hover:-translate-y-0.5 ${selectedCategory === c.name ? "border-brand-500 bg-brand-50 text-brand-700 ring-2 ring-brand-500/10" : "border-gray-200 bg-white text-gray-600 hover:border-brand-200 hover:bg-gray-50"}">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${selectedCategory === c.name ? "bg-white text-brand-600" : "bg-gray-100 text-gray-500 group-hover:text-brand-600"}"><i class="ph ${c.icon || 'ph-folder'} text-xl"></i></span>
+                <span class="min-w-0 flex-1 truncate text-sm font-semibold">${Store.escape(c.name)}</span>
+                <i class="ph-bold ${selectedCategory === c.name ? "ph-check-circle text-brand-600" : "ph-circle text-gray-300"} text-base"></i>
             </button>`).join("");
             
         document.querySelectorAll(".cat-btn").forEach(b => b.addEventListener("click", (e) => {
@@ -258,6 +318,8 @@
         const rating = trend === 'popular' ? 4.9 : (trend === 'trending' ? 4.8 : 5.0);
 
         return {
+            id: editing ? String(editing.id) : templateUploadId || undefined,
+            assetKey: uploadedAssetKey || (editing && editing.assetKey) || "",
             title: document.getElementById("titleInput").value.trim() || "Untitled SaaS Template",
             description: document.getElementById("descInput").value.trim(),
             category: selectedCategory || "Others",
@@ -283,20 +345,132 @@
         document.getElementById("descCount").textContent = e.target.value.length + "/200";
     });
 
-    document.getElementById("imageUrl").addEventListener("input", e => {
-        imageData = e.target.value.trim();
-        document.getElementById("previewImg").src = imageData || Store.PLACEHOLDER;
-    });
-
-    document.getElementById("galleryUrls").addEventListener("input", e => {
-        gallery = e.target.value.split(/\r?\n/).map(url => url.trim()).filter(Boolean).slice(0, 12);
-    });
-
     document.getElementById("appEntryInput").addEventListener("input", e => {
         appEntry = e.target.value.trim();
     });
 
-    document.getElementById("previewDraft").addEventListener("click", () => Store.openPreview(draft()));
+    document.getElementById("templateZipInput").addEventListener("change", e => {
+        templateZipFile = e.target.files[0] || null;
+        templateFilesUploaded = false;
+        const status = document.getElementById("templateFilesStatus");
+        status.classList.remove("text-red-600");
+        status.textContent = templateZipFile
+            ? `${templateZipFile.name} selected. Add images if needed, then upload all files together.`
+            : "Requires PHP ZipArchive and a writable templates folder. ZIP: up to 50 MB; each image: up to 5 MB; total: 120 MB.";
+    });
+
+    document.getElementById("coverImageInput").addEventListener("change", e => {
+        coverImageFile = e.target.files[0] || null;
+        templateFilesUploaded = false;
+        if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
+        coverPreviewUrl = coverImageFile ? URL.createObjectURL(coverImageFile) : "";
+        document.getElementById("previewImg").src = coverPreviewUrl || imageData || Store.PLACEHOLDER;
+        const status = document.getElementById("templateFilesStatus");
+        status.classList.remove("text-red-600");
+        status.textContent = coverImageFile
+            ? `${coverImageFile.name} selected as the cover. Upload all files together.`
+            : "Cover image selection cleared.";
+    });
+
+    document.getElementById("galleryImagesInput").addEventListener("change", e => {
+        const selectedImages = Array.from(e.target.files || []);
+        const status = document.getElementById("galleryImagesStatus");
+        if (selectedImages.length > 12) {
+            e.target.value = "";
+            galleryImageFiles = [];
+            templateFilesUploaded = false;
+            status.textContent = "Choose no more than 12 gallery images.";
+            status.classList.add("text-red-600");
+            return;
+        }
+        galleryImageFiles = selectedImages;
+        templateFilesUploaded = false;
+        status.classList.remove("text-red-600");
+        status.textContent = selectedImages.length
+            ? `${selectedImages.length} gallery image${selectedImages.length === 1 ? "" : "s"} selected.`
+            : "JPG, PNG, GIF, or WebP; maximum 5 MB each.";
+    });
+
+    document.getElementById("uploadTemplateFiles").addEventListener("click", async () => {
+        const status = document.getElementById("templateFilesStatus");
+        const button = document.getElementById("uploadTemplateFiles");
+        if (!templateZipFile) {
+            status.textContent = "Choose the template ZIP before uploading.";
+            status.classList.add("text-red-600");
+            return;
+        }
+        if (!/\.zip$/i.test(templateZipFile.name)) {
+            status.textContent = "The template file must be a .zip archive.";
+            status.classList.add("text-red-600");
+            return;
+        }
+        if (templateZipFile.size > 50 * 1024 * 1024) {
+            status.textContent = "The template ZIP must be 50 MB or smaller.";
+            status.classList.add("text-red-600");
+            return;
+        }
+        if ([coverImageFile, ...galleryImageFiles].some(file => file && file.size > 5 * 1024 * 1024)) {
+            status.textContent = "Each cover or gallery image must be 5 MB or smaller.";
+            status.classList.add("text-red-600");
+            return;
+        }
+
+        const uploadId = editing ? String(editing.id) : (templateUploadId || `t${Date.now()}`);
+        const formData = new FormData();
+        formData.append("templateZip", templateZipFile);
+        if (coverImageFile) formData.append("coverImage", coverImageFile);
+        galleryImageFiles.forEach(file => formData.append("galleryImages[]", file));
+        button.disabled = true;
+        status.classList.remove("text-red-600");
+        status.textContent = "Uploading and saving your ZIP and images...";
+
+        try {
+            const response = await fetch(
+                `${window.CODEMARKET_API_URL}/templates/${encodeURIComponent(uploadId)}/app`,
+                { method: "POST", credentials: "same-origin", body: formData }
+            );
+            let result = {};
+            try {
+                result = await response.json();
+            } catch (error) {
+                if (response.ok) throw new Error("The upload response was invalid.");
+            }
+            if (!response.ok) throw new Error(result.error || `Upload failed (${response.status}).`);
+            if (!result.appEntry || !result.assetKey) throw new Error("The server did not return the template entry file.");
+
+            templateUploadId = uploadId;
+            uploadedAssetKey = result.assetKey;
+            templateFilesUploaded = true;
+            appEntry = result.appEntry;
+            document.getElementById("appEntryInput").value = appEntry;
+            if (result.coverUrl) {
+                imageData = result.coverUrl;
+                if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
+                coverPreviewUrl = "";
+                document.getElementById("previewImg").src = imageData;
+            }
+            if (galleryImageFiles.length) gallery = result.galleryUrls || [];
+            document.getElementById("assetKeyHelp").textContent = `Static asset folder key: ${uploadedAssetKey}`;
+            status.textContent = `Uploaded ${result.fileCount} template files and ${Number(Boolean(result.coverUrl)) + (result.galleryUrls || []).length} images.`;
+        } catch (error) {
+            status.textContent = error.message || "Could not upload the ZIP.";
+            status.classList.add("text-red-600");
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    document.getElementById("previewDraft").addEventListener("click", () => {
+        if (templateZipFile && !templateFilesUploaded) {
+            const message = "Upload the selected ZIP and images before previewing the interactive template.";
+            const status = document.getElementById("templateFilesStatus");
+            status.textContent = message;
+            status.classList.add("text-red-600");
+            Store.toast(message);
+            return;
+        }
+        Store.openPreview(draft());
+    });
 
     document.getElementById("resetForm").addEventListener("click", () => {
         window.editTemplateId = null;
@@ -315,12 +489,18 @@
     document.getElementById("saveTemplate").addEventListener("click", () => {
         const title = document.getElementById("titleInput").value.trim();
         if (!title) { Store.toast("Please add a template title"); return; }
+        if ((templateZipFile || coverImageFile || galleryImageFiles.length) && !templateFilesUploaded) {
+            Store.toast("Upload the selected ZIP and images before saving the listing");
+            return;
+        }
 
         const payload = {
             ...draft(),
             title,
             status: document.getElementById("statusInput").value,
-            fileName: editing ? editing.fileName : "",
+            fileName: templateFilesUploaded && templateZipFile
+                ? templateZipFile.name
+                : editing ? editing.fileName : "",
         };
         if ([payload.image, ...payload.gallery].some(value => /^data:/i.test(value))) {
             Store.toast("Add files under frontend/public/assets/static and use their /api/assets/static/ URLs");
@@ -383,8 +563,6 @@
 
         document.getElementById("demoInput").value = editing.demoUrl || "";
         document.getElementById("statusInput").value = editing.status === "Draft" ? "Draft" : "Published";
-        document.getElementById("imageUrl").value = imageData;
-        document.getElementById("galleryUrls").value = gallery.join("\n");
         document.getElementById("appEntryInput").value = appEntry;
         document.getElementById("assetKeyHelp").textContent = editing.assetKey
             ? `Static asset folder key: ${editing.assetKey}`
@@ -392,6 +570,10 @@
         document.getElementById("previewImg").src = editing.image || Store.PLACEHOLDER;
         document.getElementById("saveTemplate").textContent = "Save Changes";
         document.getElementById("deleteTemplate").classList.remove("hidden");
+    } else {
+        document.getElementById("titleInput").value = "";
+        document.getElementById("uploadTitle").textContent = "Upload New Template";
+        document.getElementById("uploadSubtitle").textContent = "Share your work with the marketplace. Add the details, preview your listing, then publish when you’re ready.";
     }
 
     // Initial Render

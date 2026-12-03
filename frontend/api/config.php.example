@@ -1,0 +1,23 @@
+<?php
+return [
+    'DB_HOST' => 'localhost',
+    'DB_NAME' => 'codetemplatemarket',
+    'DB_USER' => 'root',
+    'DB_PASSWORD' => '',
+    'ADMIN_USERNAME' => 'root',
+    'ADMIN_PASSWORD' => '',
+    'SESSION_SECRET' => 'replace-with-a-random-secret-of-at-least-32-characters',
+    'CUSTOMER_SESSION_SECRET' => 'replace-with-a-different-random-secret-of-at-least-32-characters',
+    'CUSTOMER_SIGNIN_NOTIFY_EMAIL' => '',
+    'CUSTOMER_SIGNIN_FROM_EMAIL' => '',
+    'SMTP_HOST' => '',
+    'SMTP_PORT' => '465',
+    'SMTP_ENCRYPTION' => 'ssl',
+    'SMTP_USERNAME' => '',
+    'SMTP_PASSWORD' => '',
+    'GOOGLE_CLIENT_ID' => '',
+    'STRIPE_SECRET_KEY' => '',
+    'STRIPE_WEBHOOK_SECRET' => '',
+    'PUBLIC_APP_URL' => 'https://your-domain.example',
+    'CORS_ALLOWED_ORIGINS' => '',
+];

@@ -1,0 +1,605 @@
+<!-- smart-booking.html -->
+<section id="smart-booking" class="relative w-full py-8 md:py-12 lg:py-24 overflow-hidden bg-gradient-to-br from-[#F7F5FF] via-[#FAF9FF] to-[#EFEAFF]">
+  <!-- Soft Ambient Glows & Wave Backdrop -->
+  <div class="pointer-events-none absolute -top-24 -left-24 w-[500px] h-[500px] rounded-full bg-[#6832E3]/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute top-1/3 right-0 w-[620px] h-[620px] rounded-full bg-[#7C4DFF]/10 blur-3xl"></div>
+  <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-36 text-[#EDE8FF]/80" viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none">
+    <path d="M0 90C280 20 520 150 840 95C1120 45 1290 105 1440 75V160H0V90Z" fill="currentColor" />
+  </svg>
+
+  <div class="max-w-[1400px] mx-auto px-3.5 sm:px-6 lg:px-12 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-7 lg:gap-6 items-center">
+
+     <!-- ========================================================= -->
+      <!-- LEFT COLUMN: Compact Mobile + Tablet Split Hero           -->
+      <!-- ========================================================= -->
+      <div class="lg:col-span-5 relative flex flex-col sm:flex-row lg:block items-start sm:items-center justify-between gap-4 sm:gap-5">
+        
+        <!-- Left Text & Benefits Wrapper -->
+        <div class="w-full sm:flex-1 lg:flex-none lg:w-full">
+          <!-- Mobile Top Split: Headline/Badge on Left + Compact Physio Image on Right (<640px) -->
+          <div class="w-full sm:w-auto flex items-center justify-between gap-3 mb-2.5 sm:mb-0">
+            <div class="flex-1 min-w-0">
+              <!-- Top Pill Badge -->
+              <div class="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 py-1 sm:px-3.5 sm:py-1.5 lg:px-4 lg:py-2 rounded-lg sm:rounded-xl bg-[#EAE3FF] text-[#1E1B3A] font-bold text-[11px] sm:text-xs lg:text-sm mb-2.5 sm:mb-3 lg:mb-6 shadow-2xs">
+                <i class="ph-bold ph-calendar-blank text-[#5B26D6] text-sm sm:text-base lg:text-lg"></i>
+                <span>Smart Booking</span>
+              </div>
+
+              <!-- Two-Tone Headline -->
+              <h2 class="text-[26px] leading-[1.12] sm:text-[32px] md:text-[34px] lg:text-[48px] xl:text-[52px] font-extrabold text-[#14142B] sm:leading-[1.1] tracking-tight sm:mb-3 lg:mb-4">
+                Fill Your Schedule.<br />
+                <span class="text-[#5B26D6]">Reduce No-Shows.</span>
+              </h2>
+            </div>
+
+            <!-- Compact Mobile Thumbnail Card (<640px only) -->
+            <div class="sm:hidden w-[112px] shrink-0 rounded-2xl overflow-hidden shadow-lg border-2 border-white bg-gradient-to-b from-[#EDE8FF] to-[#DCD4FF]">
+              <img
+                src="images/components/smartbookinglanding.png"
+                alt="Physiotherapist treating patient"
+                class="w-full h-[108px] object-cover object-center"
+              />
+              <div class="bg-[#3B5998] text-white text-[9px] font-extrabold text-center py-1 tracking-wide">
+                24/7 Booking
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtitle -->
+          <p class="text-[#3A3A52] text-[13px] sm:text-[14px] lg:text-[16px] leading-snug lg:leading-relaxed mb-4 sm:mb-4 lg:mb-8 max-w-[460px] lg:max-w-[430px]">
+            A modern, online booking system built for physiotherapy clinics &mdash; so your slots stay full and your patients never miss a session.
+          </p>
+
+          <!-- Benefit Rows + Desktop Cutout -->
+          <div class="relative w-full">
+            <!-- Mobile & Tablet (<1024px): 3-Column Horizontal Mini-Cards | Desktop (lg+): Exact Original Vertical Rows -->
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2 lg:block lg:space-y-5 mb-4 sm:mb-4 lg:mb-9 relative z-20 w-full lg:max-w-[290px]">
+              <!-- Row 1 -->
+              <div class="flex flex-col sm:flex-row lg:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2 lg:gap-3.5 bg-white/90 lg:bg-transparent p-2 sm:p-2 lg:p-0 rounded-xl lg:rounded-none border border-[#E4DCFF] lg:border-0">
+                <div class="w-8 h-8 sm:w-8 sm:h-8 lg:w-11 lg:h-11 rounded-xl lg:rounded-2xl bg-[#EFEAFF] lg:bg-white/95 border border-[#E4DCFF] shadow-2xs lg:shadow-sm flex items-center justify-center text-[#5B26D6] text-base lg:text-xl shrink-0">
+                  <i class="ph-bold ph-calendar-blank"></i>
+                </div>
+                <div>
+                  <h3 class="text-[11px] sm:text-[12px] lg:text-[15px] font-extrabold text-[#14142B] leading-tight lg:leading-snug">24/7 Bookings</h3>
+                  <p class="hidden md:block text-[10.5px] lg:text-[13px] text-[#4E4B66] leading-snug mt-0.5 lg:mt-0">Book online anytime</p>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="flex flex-col sm:flex-row lg:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2 lg:gap-3.5 bg-white/90 lg:bg-transparent p-2 sm:p-2 lg:p-0 rounded-xl lg:rounded-none border border-[#E4DCFF] lg:border-0">
+                <div class="w-8 h-8 sm:w-8 sm:h-8 lg:w-11 lg:h-11 rounded-xl lg:rounded-2xl bg-[#EFEAFF] lg:bg-white/95 border border-[#E4DCFF] shadow-2xs lg:shadow-sm flex items-center justify-center text-[#5B26D6] text-base lg:text-xl shrink-0">
+                  <i class="ph-bold ph-bell"></i>
+                </div>
+                <div>
+                  <h3 class="text-[11px] sm:text-[12px] lg:text-[15px] font-extrabold text-[#14142B] leading-tight lg:leading-snug">Fewer No-Shows</h3>
+                  <p class="hidden md:block text-[10.5px] lg:text-[13px] text-[#4E4B66] leading-snug mt-0.5 lg:mt-0">SMS &amp; WhatsApp alerts</p>
+                </div>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="flex flex-col sm:flex-row lg:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2 lg:gap-3.5 bg-white/90 lg:bg-transparent p-2 sm:p-2 lg:p-0 rounded-xl lg:rounded-none border border-[#E4DCFF] lg:border-0">
+                <div class="w-8 h-8 sm:w-8 sm:h-8 lg:w-11 lg:h-11 rounded-xl lg:rounded-2xl bg-[#EFEAFF] lg:bg-white/95 border border-[#E4DCFF] shadow-2xs lg:shadow-sm flex items-center justify-center text-[#5B26D6] text-base lg:text-xl shrink-0">
+                  <i class="ph-bold ph-users-three"></i>
+                </div>
+                <div>
+                  <h3 class="text-[11px] sm:text-[12px] lg:text-[15px] font-extrabold text-[#14142B] leading-tight lg:leading-snug">No Empty Slots</h3>
+                  <p class="hidden md:block text-[10.5px] lg:text-[13px] text-[#4E4B66] leading-snug mt-0.5 lg:mt-0">Waitlist auto-fill</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dual CTA Buttons: Compact Side-by-Side on Mobile & Tablet, Original Pill Bar on lg+ -->
+            <div class="relative z-30 grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto gap-2 sm:gap-1 bg-transparent sm:bg-white/95 p-0 sm:p-1 rounded-xl sm:rounded-full shadow-none sm:shadow-[0_12px_30px_-8px_rgba(91,38,214,0.22)] border-0 sm:border sm:border-[#E5DEFF]">
+              <button
+                type="button"
+                id="sb-see-action-btn"
+                class="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#5B26D6] to-[#6D35EB] hover:from-[#4C1DBB] hover:to-[#5B26D6] text-white font-bold text-[12.5px] sm:text-[13px] lg:text-sm px-3 sm:px-5 py-2.5 sm:py-2.5 lg:py-3 rounded-xl sm:rounded-full shadow-md shadow-[#5B26D6]/30 transition cursor-pointer"
+              >
+                <i class="ph ph-play-circle text-base lg:text-lg"></i>
+                <span>See It in Action</span>
+              </button>
+              <button
+                type="button"
+                id="sb-how-it-works-btn"
+                class="inline-flex items-center justify-center gap-1 bg-white sm:bg-transparent border border-[#DFD7FF] sm:border-0 text-[#14142B] hover:text-[#5B26D6] font-bold text-[12.5px] sm:text-[13px] lg:text-sm px-3 sm:px-4 lg:px-5 py-2.5 sm:py-2.5 lg:py-3 rounded-xl sm:rounded-full transition cursor-pointer"
+              >
+                <span>How It Works</span>
+                <i class="ph-bold ph-arrow-right text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Desktop-Only Overlapping Physiotherapist & Patient Image (lg+ Untouched) -->
+            <div class="hidden lg:block relative lg:absolute lg:-right-8 lg:-bottom-10 mt-8 lg:mt-0 w-[290px] xl:w-[325px] z-20 pointer-events-none select-none">
+              <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-[#1E1B4B]/15 border-4 border-white/90 bg-gradient-to-b from-[#EDE8FF] to-[#DCD4FF]">
+                <img
+                  src="images/components/smartbookinglanding.png"
+                  alt="Physiotherapist treating patient knee mobility"
+                  class="w-full h-[250px] xl:h-[280px] object-cover object-center"
+                />
+                <div class="h-4 w-full bg-gradient-to-r from-[#3B5998] via-[#4F70B5] to-[#2F487D]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tablet-Only Side Image Card (640px–1023px, Positioned on Right Side) -->
+        <div class="hidden sm:block lg:hidden w-[210px] md:w-[255px] shrink-0 select-none">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-[#1E1B4B]/15 border-[3px] border-white bg-gradient-to-b from-[#EDE8FF] to-[#DCD4FF]">
+            <img
+              src="images/components/smartbookinglanding.png"
+              alt="Physiotherapist treating patient knee mobility"
+              class="w-full h-[220px] md:h-[250px] object-cover object-center"
+            />
+            <div class="h-3.5 w-full bg-gradient-to-r from-[#3B5998] via-[#4F70B5] to-[#2F487D]"></div>
+          </div>
+        </div>
+
+      </div>
+      <!-- ========================================================= -->
+      <!-- RIGHT COLUMN: Floating Callout Cards + 3D Booking UI      -->
+      <!-- ========================================================= -->
+      <div class="lg:col-span-7 relative lg:pl-4">
+
+        <!-- TOP FLOATING CALLOUTS WITH CURVED ARROWS (Desktop lg+ Untouched) -->
+        <div class="hidden lg:flex items-start justify-between gap-4 mb-5 relative z-30 px-2">
+          <div class="relative bg-white/95 backdrop-blur-md rounded-2xl py-3 px-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.12)] border border-[#E6E0FF] flex items-center gap-3.5 max-w-[295px]">
+            <div class="w-10 h-10 rounded-xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl shrink-0">
+              <i class="ph-bold ph-calendar-blank"></i>
+            </div>
+            <div>
+              <div class="text-[13px] font-extrabold text-[#14142B] leading-tight">Multiple Services</div>
+              <div class="text-[11px] text-[#4E4B66] mt-0.5">Consultation, rehab, injury care &amp; more</div>
+            </div>
+            <svg class="absolute -bottom-14 left-3 w-12 h-16 text-[#5B26D6] pointer-events-none" viewBox="0 0 48 64" fill="none">
+              <path d="M10 2C-2 22 4 46 34 56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M27 50L35 56L26 60" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="relative bg-white/95 backdrop-blur-md rounded-2xl py-3 px-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.12)] border border-[#E6E0FF] flex items-center gap-3.5 max-w-[275px] mt-1">
+            <div class="w-10 h-10 rounded-xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl shrink-0">
+              <i class="ph-bold ph-bell"></i>
+            </div>
+            <div>
+              <div class="text-[13px] font-extrabold text-[#14142B] leading-tight">Automated Reminders</div>
+              <div class="text-[11px] text-[#4E4B66] mt-0.5">SMS &bull; WhatsApp &bull; Email</div>
+            </div>
+            <svg class="absolute -bottom-14 -right-2 w-12 h-16 text-[#5B26D6] pointer-events-none" viewBox="0 0 48 64" fill="none">
+              <path d="M36 4C48 22 42 44 14 55" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M21 49L13 55L22 59" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- MAIN INTERACTIVE BOOKING CARD -->
+        <div
+          id="sb-widget-card"
+          class="relative z-20 bg-white/95 backdrop-blur-xl rounded-[22px] sm:rounded-[26px] lg:rounded-[28px] p-3.5 sm:p-5 lg:p-7 shadow-[0_24px_60px_-15px_rgba(82,53,176,0.22)] border-2 lg:border-[3px] border-[#DFD7FF] transition-all duration-300 lg:[transform:perspective(1400px)_rotateY(-4deg)_rotateX(1deg)] hover:[transform:perspective(1400px)_rotateY(0deg)_rotateX(0deg)]"
+        >
+          <!-- Card Title & Subtitle -->
+          <div class="text-center mb-3 sm:mb-4 lg:mb-5">
+            <h3 class="text-[17px] sm:text-[22px] lg:text-[26px] font-extrabold text-[#14142B] tracking-tight leading-snug">
+              Book Your Physiotherapy Session
+            </h3>
+            <p class="hidden sm:block text-[12px] lg:text-[13px] text-[#4E4B66] mt-1">
+              Choose a service, pick a time, and get back to moving.
+            </p>
+
+            <!-- 3-Step Horizontal Stepper -->
+            <div class="flex items-center justify-center gap-2 sm:gap-3.5 lg:gap-4 mt-2.5 sm:mt-3 lg:mt-4 text-[11px] sm:text-xs lg:text-[13px] font-bold">
+              <div id="sb-step-1" class="flex items-center gap-1.5 sm:gap-2 text-[#14142B]">
+                <span class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-[#5B26D6] text-white flex items-center justify-center text-[10px] lg:text-xs font-extrabold shadow-xs">1</span>
+                <span>Service</span>
+              </div>
+              <div class="w-4 sm:w-10 lg:w-14 h-[1.5px] bg-[#E2DCFF]"></div>
+              <div id="sb-step-2" class="flex items-center gap-1.5 sm:gap-2 text-[#4E4B66]">
+                <span class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-[10px] lg:text-xs font-extrabold">2</span>
+                <span>Date &amp; Time</span>
+              </div>
+              <div class="w-4 sm:w-10 lg:w-14 h-[1.5px] bg-[#E2DCFF]"></div>
+              <div id="sb-step-3" class="flex items-center gap-1.5 sm:gap-2 text-[#4E4B66]">
+                <span class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-[10px] lg:text-xs font-extrabold">3</span>
+                <span>Confirm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Interactive Scheduler Grid (Compact 2-Row Tablet Grid at md, 12-Col at lg+) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 lg:gap-3.5 items-stretch">
+            
+            <!-- COLUMN 1: Select Service (Full-Width 2x2 Grid on Mobile & Tablet <1024px, 5-Col Vertical List on lg+) -->
+            <div class="md:col-span-12 lg:col-span-5 bg-[#F9F8FF] rounded-2xl p-2.5 sm:p-3 lg:p-3.5 border border-[#ECE7FF] flex flex-col">
+              <div class="text-[12px] lg:text-[13px] font-extrabold text-[#14142B] mb-2 lg:mb-2.5">Select Service</div>
+              <div id="sb-service-list" class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2 flex-1">
+                
+                <!-- Service 1 (Selected Default) -->
+                <button type="button" data-service="Physiotherapy Consultation" data-duration="45 min" class="sb-service-btn w-full flex items-center justify-between p-2 lg:p-2.5 rounded-xl bg-[#EFEAFF] border-[1.5px] border-[#5B26D6] text-left transition cursor-pointer">
+                  <div class="flex items-center gap-2 lg:gap-2.5 min-w-0">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-lg bg-white text-[#5B26D6] flex items-center justify-center text-sm sm:text-base lg:text-lg shrink-0 shadow-2xs">
+                      <i class="ph-bold ph-user-focus"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] sm:text-[11.5px] lg:text-[12px] font-extrabold text-[#14142B] truncate">Consultation</div>
+                      <div class="text-[10px] lg:text-[11px] text-[#4E4B66]">45 min</div>
+                    </div>
+                  </div>
+                  <i class="sb-check ph-fill ph-check-circle text-[#5B26D6] text-base lg:text-lg shrink-0"></i>
+                </button>
+
+                <!-- Service 2 -->
+                <button type="button" data-service="Sports Injury Treatment" data-duration="60 min" class="sb-service-btn w-full flex items-center justify-between p-2 lg:p-2.5 rounded-xl bg-white hover:bg-[#F4F0FF] border border-[#E6E1F9] text-left transition cursor-pointer">
+                  <div class="flex items-center gap-2 lg:gap-2.5 min-w-0">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-lg bg-[#F3EFFF] text-[#5B26D6] flex items-center justify-center text-sm sm:text-base lg:text-lg shrink-0">
+                      <i class="ph-bold ph-person-simple-run"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] sm:text-[11.5px] lg:text-[12px] font-extrabold text-[#14142B] truncate">Sports Injury</div>
+                      <div class="text-[10px] lg:text-[11px] text-[#4E4B66]">60 min</div>
+                    </div>
+                  </div>
+                  <i class="sb-check ph-fill ph-check-circle text-[#5B26D6] text-base lg:text-lg shrink-0 hidden"></i>
+                </button>
+
+                <!-- Service 3 -->
+                <button type="button" data-service="Post-Surgery Rehab" data-duration="60 min" class="sb-service-btn w-full flex items-center justify-between p-2 lg:p-2.5 rounded-xl bg-white hover:bg-[#F4F0FF] border border-[#E6E1F9] text-left transition cursor-pointer">
+                  <div class="flex items-center gap-2 lg:gap-2.5 min-w-0">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-lg bg-[#F3EFFF] text-[#5B26D6] flex items-center justify-center text-sm sm:text-base lg:text-lg shrink-0">
+                      <i class="ph-bold ph-bone"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] sm:text-[11.5px] lg:text-[12px] font-extrabold text-[#14142B] truncate">Post-Op Rehab</div>
+                      <div class="text-[10px] lg:text-[11px] text-[#4E4B66]">60 min</div>
+                    </div>
+                  </div>
+                  <i class="sb-check ph-fill ph-check-circle text-[#5B26D6] text-base lg:text-lg shrink-0 hidden"></i>
+                </button>
+
+                <!-- Service 4 -->
+                <button type="button" data-service="Pain Management" data-duration="30 min" class="sb-service-btn w-full flex items-center justify-between p-2 lg:p-2.5 rounded-xl bg-white hover:bg-[#F4F0FF] border border-[#E6E1F9] text-left transition cursor-pointer">
+                  <div class="flex items-center gap-2 lg:gap-2.5 min-w-0">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-lg bg-[#F3EFFF] text-[#5B26D6] flex items-center justify-center text-sm sm:text-base lg:text-lg shrink-0">
+                      <i class="ph-bold ph-heartbeat"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] sm:text-[11.5px] lg:text-[12px] font-extrabold text-[#14142B] truncate">Pain Relief</div>
+                      <div class="text-[10px] lg:text-[11px] text-[#4E4B66]">30 min</div>
+                    </div>
+                  </div>
+                  <i class="sb-check ph-fill ph-check-circle text-[#5B26D6] text-base lg:text-lg shrink-0 hidden"></i>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- COLUMN 2: Choose Date (6 Cols on Tablet md, 4 Cols on Desktop lg+) -->
+            <div class="md:col-span-6 lg:col-span-4 bg-[#F9F8FF] rounded-2xl p-2.5 sm:p-3 lg:p-3.5 border border-[#ECE7FF] flex flex-col">
+              <div class="text-[12px] lg:text-[13px] font-extrabold text-[#14142B] mb-2 lg:mb-2.5">Choose Date</div>
+              <div class="bg-white rounded-xl p-2.5 lg:p-3 border border-[#ECE7FF] flex-1 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
+                  <button type="button" id="sb-prev-month" class="w-6 h-6 rounded-md hover:bg-[#F3EFFF] text-[#14142B] flex items-center justify-center cursor-pointer">
+                    <i class="ph-bold ph-caret-left text-xs"></i>
+                  </button>
+                  <span id="sb-month-label" class="text-[12px] lg:text-[13px] font-extrabold text-[#14142B]">Nov 2026</span>
+                  <button type="button" id="sb-next-month" class="w-6 h-6 rounded-md hover:bg-[#F3EFFF] text-[#14142B] flex items-center justify-center cursor-pointer">
+                    <i class="ph-bold ph-caret-right text-xs"></i>
+                  </button>
+                </div>
+
+                <!-- Day Headers -->
+                <div class="grid grid-cols-7 text-center text-[9.5px] lg:text-[10px] font-semibold text-[#6E6B85] mb-1">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+
+                <!-- Compact Calendar Days Grid -->
+                <div id="sb-calendar-days" class="grid grid-cols-7 gap-y-0.5 lg:gap-y-1 text-center text-[11px] font-bold text-[#14142B]">
+                  <button type="button" data-day="2" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">2</button>
+                  <button type="button" data-day="3" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">3</button>
+                  <button type="button" data-day="4" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">4</button>
+                  <button type="button" data-day="5" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">5</button>
+                  <button type="button" data-day="6" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">6</button>
+                  <button type="button" data-day="7" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">7</button>
+                  <button type="button" data-day="8" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">8</button>
+
+                  <button type="button" data-day="9" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">9</button>
+                  <button type="button" data-day="10" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">10</button>
+                  <button type="button" data-day="11" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">11</button>
+                  <button type="button" data-day="12" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">12</button>
+                  <button type="button" data-day="13" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">13</button>
+                  <button type="button" data-day="14" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">14</button>
+                  <button type="button" data-day="15" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">15</button>
+
+                  <button type="button" data-day="16" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">16</button>
+                  <button type="button" data-day="17" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">17</button>
+                  <button type="button" data-day="18" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">18</button>
+                  <button type="button" data-day="19" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">19</button>
+                  <button type="button" data-day="20" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">20</button>
+                  <button type="button" data-day="21" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">21</button>
+                  <button type="button" data-day="22" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">22</button>
+
+                  <button type="button" data-day="23" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">23</button>
+                  <button type="button" data-day="24" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">24</button>
+                  <button type="button" data-day="25" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">25</button>
+                  <button type="button" data-day="26" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center bg-[#5B26D6] text-white font-extrabold shadow-xs cursor-pointer">26</button>
+                  <button type="button" data-day="27" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">27</button>
+                  <button type="button" data-day="28" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">28</button>
+                  <button type="button" data-day="29" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center hover:bg-[#EFEAFF] text-[#14142B] cursor-pointer">29</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMN 3: Available Time Slots (6 Cols on Tablet md, 3 Cols on Desktop lg+) -->
+            <div class="md:col-span-6 lg:col-span-3 bg-[#F9F8FF] rounded-2xl p-2.5 sm:p-3 lg:p-3.5 border border-[#ECE7FF] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 text-[12px] lg:text-[13px] font-extrabold text-[#14142B] mb-2 lg:mb-2.5">
+                  <i class="ph-bold ph-clock text-[#5B26D6]"></i>
+                  <span>Available Time Slots</span>
+                </div>
+
+                <!-- Morning Slots -->
+                <div class="mb-2 sm:mb-2.5 lg:mb-3">
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-[#EAE3FF] text-[#5B26D6] text-[9.5px] lg:text-[10px] font-bold mb-1.5">Morning</span>
+                  <div class="grid grid-cols-4 sm:grid-cols-2 gap-1 sm:gap-1.5">
+                    <button type="button" data-slot="09:00 AM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">09:00 AM</button>
+                    <button type="button" data-slot="09:30 AM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">09:30 AM</button>
+                    <button type="button" data-slot="10:00 AM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">10:00 AM</button>
+                    <button type="button" data-slot="10:30 AM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">10:30 AM</button>
+                  </div>
+                </div>
+
+                <!-- Afternoon Slots -->
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-[#EAE3FF] text-[#5B26D6] text-[9.5px] lg:text-[10px] font-bold mb-1.5">Afternoon</span>
+                  <div class="grid grid-cols-4 sm:grid-cols-2 gap-1 sm:gap-1.5">
+                    <button type="button" data-slot="02:00 PM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">02:00 PM</button>
+                    <button type="button" data-slot="02:30 PM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">02:30 PM</button>
+                    <button type="button" data-slot="03:00 PM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-[#5B26D6] border border-[#5B26D6] text-[10px] font-bold text-white shadow-sm transition cursor-pointer">03:00 PM</button>
+                    <button type="button" data-slot="03:30 PM" class="sb-slot-btn py-1.5 px-0.5 rounded-lg bg-white border border-[#E2DCFF] text-[10px] font-bold text-[#14142B] hover:border-[#5B26D6] transition cursor-pointer">03:30 PM</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Interactive Booking Confirmation Toast -->
+          <div id="sb-confirmation-panel" class="hidden mt-3 lg:mt-4 p-3 lg:p-4 rounded-2xl bg-[#F3EFFF] border border-[#D4C6FF] flex flex-col sm:flex-row items-center justify-between gap-2.5 lg:gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-[#5B26D6] text-white flex items-center justify-center text-base lg:text-lg shrink-0">
+                <i class="ph-bold ph-check"></i>
+              </div>
+              <div>
+                <div class="text-xs lg:text-sm font-extrabold text-[#14142B]">Appointment Confirmed!</div>
+                <p id="sb-confirm-summary" class="text-[11px] lg:text-xs text-[#4E4B66]"></p>
+              </div>
+            </div>
+            <button type="button" id="sb-reset-btn" class="w-full sm:w-auto px-3.5 py-1.5 rounded-full bg-white border border-[#D4C6FF] text-xs font-bold text-[#5B26D6] hover:bg-[#EFEAFF] cursor-pointer">
+              Edit Booking
+            </button>
+          </div>
+
+          <!-- Centered "Book Appointment" Button -->
+          <div class="mt-3.5 lg:mt-5 flex justify-center">
+            <button
+              type="button"
+              id="sb-book-btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#5B26D6] to-[#6D35EB] hover:from-[#4C1DBB] hover:to-[#5B26D6] text-white font-bold text-[13.5px] lg:text-sm px-10 py-3 rounded-xl sm:rounded-full shadow-lg shadow-[#5B26D6]/30 transition cursor-pointer"
+            >
+              <span>Book Appointment</span>
+              <i class="ph-bold ph-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTTOM FLOATING CALLOUTS WITH CURVED ARROWS (Desktop lg+ Untouched) -->
+        <div class="hidden lg:flex items-start justify-end gap-5 mt-6 relative z-30 pr-2">
+          <div class="relative bg-white/95 backdrop-blur-md rounded-2xl py-3 px-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.12)] border border-[#E6E0FF] flex items-center gap-3.5 max-w-[270px]">
+            <svg class="absolute -top-14 left-2 w-12 h-16 text-[#5B26D6] pointer-events-none" viewBox="0 0 48 64" fill="none">
+              <path d="M12 60C0 40 4 18 32 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 5L33 8L27 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="w-10 h-10 rounded-xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl shrink-0">
+              <i class="ph-bold ph-clock"></i>
+            </div>
+            <div>
+              <div class="text-[13px] font-extrabold text-[#14142B] leading-tight">Easy Scheduling</div>
+              <div class="text-[11px] text-[#4E4B66] mt-0.5">Pick date &amp; time in seconds</div>
+            </div>
+          </div>
+
+          <div class="relative bg-white/95 backdrop-blur-md rounded-2xl py-3 px-4 shadow-[0_14px_34px_-10px_rgba(30,27,75,0.12)] border border-[#E6E0FF] flex items-center gap-3.5 max-w-[290px]">
+            <svg class="absolute -top-14 right-14 w-12 h-16 text-[#5B26D6] pointer-events-none" viewBox="0 0 48 64" fill="none">
+              <path d="M34 60C44 40 38 18 14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 5L13 8L19 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="w-10 h-10 rounded-xl bg-[#EFEAFF] text-[#5B26D6] flex items-center justify-center text-xl shrink-0">
+              <i class="ph-bold ph-users-three"></i>
+            </div>
+            <div>
+              <div class="text-[13px] font-extrabold text-[#14142B] leading-tight">Waitlist &amp; Auto-Fill</div>
+              <div class="text-[11px] text-[#4E4B66] mt-0.5">Fill cancelled slots automatically</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- "How It Works" Interactive Modal -->
+  <div id="sb-how-modal" class="hidden fixed inset-0 z-50 bg-[#14142B]/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#DFD7FF] relative">
+      <div class="flex items-center justify-between mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFEAFF] text-[#5B26D6] text-xs font-extrabold">
+          <i class="ph-bold ph-sparkle"></i>
+          <span>3-Step Smart Booking</span>
+        </div>
+        <button type="button" id="sb-close-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+          <i class="ph-bold ph-x text-sm"></i>
+        </button>
+      </div>
+      <h3 class="text-2xl font-extrabold text-[#14142B] mb-2">How Smart Booking Works</h3>
+      <p class="text-sm text-[#4E4B66] mb-6">Patients book their physiotherapy sessions in under 30 seconds without front-desk phone calls.</p>
+      <div class="space-y-4 mb-6">
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F9F8FF] border border-[#ECE7FF]">
+          <span class="w-7 h-7 rounded-full bg-[#5B26D6] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            <div class="text-sm font-extrabold text-[#14142B]">Choose Therapy Service</div>
+            <div class="text-xs text-[#4E4B66] mt-0.5">Pick Consultation, Sports Injury, Post-Surgery Rehab, or Pain Management with transparent durations.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F9F8FF] border border-[#ECE7FF]">
+          <span class="w-7 h-7 rounded-full bg-[#5B26D6] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            <div class="text-sm font-extrabold text-[#14142B]">Select Live Date &amp; Time Slot</div>
+            <div class="text-xs text-[#4E4B66] mt-0.5">Real-time calendar sync prevents double bookings and fills cancelled slots automatically.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F9F8FF] border border-[#ECE7FF]">
+          <span class="w-7 h-7 rounded-full bg-[#5B26D6] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            <div class="text-sm font-extrabold text-[#14142B]">Instant Confirmation &amp; Reminders</div>
+            <div class="text-xs text-[#4E4B66] mt-0.5">Patients receive automatic SMS, WhatsApp, and email reminders to eliminate no-shows.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="sb-modal-try-btn" class="w-full sm:w-auto bg-gradient-to-r from-[#5B26D6] to-[#6D35EB] text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md cursor-pointer">
+          Try Scheduler Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initSmartBooking() {
+      const months = ['Nov 2026', 'Dec 2026', 'Jan 2027'];
+      let monthIdx = 0;
+      let selectedService = 'Physiotherapy Consultation';
+      let selectedDuration = '45 min';
+      let selectedDay = 26;
+      let selectedSlot = '03:00 PM';
+
+      const calGrid = document.getElementById('sb-calendar-days');
+      const monthLabel = document.getElementById('sb-month-label');
+      const widgetCard = document.getElementById('sb-widget-card');
+      const howModal = document.getElementById('sb-how-modal');
+      if (!calGrid) return;
+
+      function activateStep(stepNum) {
+        for (let i = 1; i <= 3; i++) {
+          const stepEl = document.getElementById(`sb-step-${i}`);
+          const badge = stepEl.querySelector('span');
+          if (i <= stepNum) {
+            stepEl.classList.remove('text-[#4E4B66]');
+            stepEl.classList.add('text-[#14142B]');
+            badge.classList.remove('bg-[#EFEAFF]', 'text-[#5B26D6]');
+            badge.classList.add('bg-[#5B26D6]', 'text-white');
+          } else {
+            stepEl.classList.add('text-[#4E4B66]');
+            stepEl.classList.remove('text-[#14142B]');
+            badge.classList.add('bg-[#EFEAFF]', 'text-[#5B26D6]');
+            badge.classList.remove('bg-[#5B26D6]', 'text-white');
+          }
+        }
+      }
+
+      function renderDays() {
+        monthLabel.textContent = months[monthIdx];
+        let html = '';
+        for (let d = 2; d <= 29; d++) {
+          const isSelected = d === selectedDay;
+          html += `<button type="button" data-day="${d}" class="sb-day-btn w-6 h-6 lg:w-7 lg:h-7 mx-auto rounded-md lg:rounded-lg flex items-center justify-center transition cursor-pointer ${
+            isSelected
+              ? 'bg-[#5B26D6] text-white font-extrabold shadow-xs'
+              : 'hover:bg-[#EFEAFF] text-[#14142B]'
+          }">${d}</button>`;
+        }
+        calGrid.innerHTML = html;
+
+        calGrid.querySelectorAll('.sb-day-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedDay = parseInt(btn.dataset.day, 10);
+            activateStep(2);
+            renderDays();
+          });
+        });
+      }
+
+      document.getElementById('sb-see-action-btn').addEventListener('click', () => {
+        widgetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        widgetCard.classList.add('ring-4', 'ring-[#5B26D6]/40');
+        setTimeout(() => widgetCard.classList.remove('ring-4', 'ring-[#5B26D6]/40'), 1400);
+      });
+
+      document.getElementById('sb-how-it-works-btn').addEventListener('click', () => {
+        howModal.classList.remove('hidden');
+      });
+      document.getElementById('sb-close-modal-btn').addEventListener('click', () => {
+        howModal.classList.add('hidden');
+      });
+      document.getElementById('sb-modal-try-btn').addEventListener('click', () => {
+        howModal.classList.add('hidden');
+        widgetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      howModal.addEventListener('click', (e) => {
+        if (e.target === howModal) howModal.classList.add('hidden');
+      });
+
+      document.getElementById('sb-prev-month').addEventListener('click', () => {
+        monthIdx = (monthIdx - 1 + months.length) % months.length;
+        renderDays();
+      });
+
+      document.getElementById('sb-next-month').addEventListener('click', () => {
+        monthIdx = (monthIdx + 1) % months.length;
+        renderDays();
+      });
+
+      document.querySelectorAll('.sb-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sb-service-btn').forEach((b) => {
+            b.classList.remove('bg-[#EFEAFF]', 'border-[1.5px]', 'border-[#5B26D6]');
+            b.classList.add('bg-white', 'border', 'border-[#E6E1F9]');
+            b.querySelector('.sb-check').classList.add('hidden');
+          });
+          btn.classList.remove('bg-white', 'border', 'border-[#E6E1F9]');
+          btn.classList.add('bg-[#EFEAFF]', 'border-[1.5px]', 'border-[#5B26D6]');
+          btn.querySelector('.sb-check').classList.remove('hidden');
+          selectedService = btn.dataset.service;
+          selectedDuration = btn.dataset.duration;
+          activateStep(1);
+        });
+      });
+
+      document.querySelectorAll('.sb-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sb-slot-btn').forEach((b) => {
+            b.classList.remove('bg-[#5B26D6]', 'border-[#5B26D6]', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'border-[#E2DCFF]', 'text-[#14142B]');
+          });
+          btn.classList.remove('bg-white', 'border-[#E2DCFF]', 'text-[#14142B]');
+          btn.classList.add('bg-[#5B26D6]', 'border-[#5B26D6]', 'text-white', 'shadow-sm');
+          selectedSlot = btn.dataset.slot;
+          activateStep(2);
+        });
+      });
+
+      const confirmPanel = document.getElementById('sb-confirmation-panel');
+      const confirmSummary = document.getElementById('sb-confirm-summary');
+
+      document.getElementById('sb-book-btn').addEventListener('click', () => {
+        confirmSummary.textContent = `${selectedService} (${selectedDuration}) • ${months[monthIdx].split(' ')[0]} ${selectedDay}, 2026 at ${selectedSlot}`;
+        confirmPanel.classList.remove('hidden');
+        activateStep(3);
+      });
+
+      document.getElementById('sb-reset-btn').addEventListener('click', () => {
+        confirmPanel.classList.add('hidden');
+        activateStep(2);
+      });
+
+      renderDays();
+    })();
+  </script>
+</section>

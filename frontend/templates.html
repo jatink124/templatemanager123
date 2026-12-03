@@ -4,7 +4,7 @@
         <h1 class="text-[1.75rem] font-bold text-gray-900 mb-2">My Templates</h1>
         <p class="text-gray-500 text-sm">Manage uploaded templates, launch interactive SaaS previews, edit prices, and track performance.</p>
     </div>
-    <button onclick="window.editTemplateId=null;loadPage('upload')" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm shadow-sm flex items-center gap-2 whitespace-nowrap transition-colors">
+    <button onclick="loadPage('upload')" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm shadow-sm flex items-center gap-2 whitespace-nowrap transition-colors">
         <i class="ph-bold ph-plus"></i> Upload New Template
     </button>
 </div>
@@ -143,8 +143,7 @@
         }));
         
         document.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => {
-            window.editTemplateId = b.dataset.edit;
-            loadPage("upload");
+            loadPage("upload", null, b.dataset.edit);
         }));
 
         document.querySelectorAll("[data-price]").forEach(b => b.addEventListener("click", () => {

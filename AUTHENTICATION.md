@@ -1,5 +1,9 @@
 # Seller dashboard authentication
 
+For Blackrock Linux/Apache shared hosting, use the PHP/MySQL implementation and
+deployment steps in [PHP_HOSTING.md](./PHP_HOSTING.md). The settings below
+describe the existing Node.js/Netlify deployments.
+
 The seller dashboard uses one administrator account. The server reads these
 environment variables and does not provide a default password:
 
@@ -49,10 +53,12 @@ Seller data and all API writes require a valid administrator session.
 
 ## Customer accounts
 
-The storefront Cart and Favorites actions open customer sign-in. Customers can
-register or sign in with an email and password, or continue with Google. Customer
-accounts and password hashes are kept out of the public data API and seller
-dashboard data response.
+The storefront Cart and Favorites actions open the customer area. Customers can
+register or sign in with an email and password, or continue with Google. A
+customer who starts checkout while signed out is prompted to sign in; after a
+successful sign-in, the storefront automatically continues to secure checkout
+with the templates still in the cart. Customer accounts and password hashes are
+kept out of the public data API and seller dashboard data response.
 
 Set `CUSTOMER_SESSION_SECRET` to a separate random value of at least 32
 characters. If it is not set, the customer session cookie uses `SESSION_SECRET`.

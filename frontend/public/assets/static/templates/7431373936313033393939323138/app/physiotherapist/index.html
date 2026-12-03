@@ -1,0 +1,140 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotionRestore Physiotherapy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 
+                            50: '#F0FDFA', // Light Teal
+                            100: '#CCFBF1',
+                            500: '#14B8A6', // Primary Teal
+                            600: '#0D9488', 
+                            900: '#134E4A' // Dark Teal Text
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .soft-shadow { box-shadow: 0 24px 65px -28px rgba(83, 52, 173, .28); }
+        .card-shadow { box-shadow: 0 10px 28px -18px rgba(40, 30, 90, .25); }
+        .chart-line { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.6s ease forwards; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-gray-800 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Global Navigation Shell -->
+    <header class="bg-white py-4 px-6 lg:px-12 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="loadPage('home', event)">
+                <div class="text-brand-500 text-3xl">
+                    <i class="ph-bold ph-person-simple-run"></i>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <div class="text-[22px] font-extrabold text-brand-900 leading-none tracking-tight">MotionRestore</div>
+                    <div class="text-[9px] text-gray-500 font-bold tracking-[0.2em] uppercase mt-1">Physiotherapy Center</div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav id="primary-navigation" class="hidden lg:flex items-center gap-4 xl:gap-8 font-medium text-[14px]" aria-label="Main navigation"></nav>
+
+           <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <a href="preview-dashboard.html" class="hidden sm:inline-flex items-center gap-1.5 border border-brand-500/40 bg-brand-50 text-brand-900 hover:bg-brand-100 px-4 py-2.5 rounded-md text-[13px] font-semibold transition">
+                    <i class="ph-bold ph-devices text-brand-600 text-base"></i>
+                    <span>Preview Studio</span>
+                </a>
+                <button type="button" onclick="loadPage('smart-booking', event)" class="bg-brand-500 text-white px-6 py-2.5 rounded-md text-[14px] font-semibold hover:bg-brand-600 transition shadow-sm">
+                    Book a Session
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="app-content" class="flex-1 w-full bg-[#F4F8FB]">
+        <!-- Fetched views inject here -->
+    </main>
+
+<script>
+    // Add a page here to make it available in the main navigation.
+    // For a new page, create its fragment file and add one entry below.
+    const PAGE_REGISTRY = {
+        home: { label: 'Home', files: ['smart-booking.html','digital-assessment.html','treatment-plans.html','home-excercise.html','billing-packages.html'] },
+        'smart-booking': { label: 'Smart Booking', files: ['smart-booking.html'] },
+        'digital-assessment': { label: 'Digital Assessment', files: ['digital-assessment.html'] },
+        'treatment-plans': { label: 'Treatment Plans', files: ['treatment-plans.html'] },
+        'home-excercise': { label: 'Home Exercise', files: ['home-excercise.html'] },
+         'billing-packages': { label: 'Billing Packages', files: ['billing-packages.html'] }
+        // about: { label: 'About', files: ['about.html'] },
+        // services: { label: 'Services', files: ['services.html'] },
+        // specialists: { label: 'Specialists', files: ['specialists.html'] },
+        // contact: { label: 'Contact', files: ['contact.html'] }
+    };
+
+    const primaryNavigation = document.getElementById('primary-navigation');
+    primaryNavigation.innerHTML = Object.entries(PAGE_REGISTRY).map(([pageId, page]) => `
+        <a href="#${pageId}" data-page="${pageId}" class="nav-item text-gray-700 hover:text-brand-500 transition-colors">${page.label}</a>
+    `).join('');
+
+    function executeEmbeddedScripts(container) {
+        container.querySelectorAll('script').forEach(oldScript => {
+            const newScript = document.createElement('script');
+            newScript.textContent = oldScript.textContent;
+            document.body.appendChild(newScript);
+            oldScript.remove();
+        });
+    }
+
+    async function loadPage(pageName, event) {
+        if (event) event.preventDefault();
+        const page = PAGE_REGISTRY[pageName];
+        if (!page) return;
+
+        document.querySelectorAll('.nav-item').forEach(link => {
+            const isActive = link.dataset.page === pageName;
+            link.classList.toggle('text-brand-500', isActive);
+            link.classList.toggle('font-semibold', isActive);
+            link.classList.toggle('text-gray-700', !isActive);
+        });
+
+        const appContent = document.getElementById('app-content');
+        appContent.innerHTML = '<div class="flex items-center justify-center h-[60vh]"><i class="ph ph-spinner animate-spin text-4xl text-brand-500"></i></div>';
+
+        try {
+            const responses = await Promise.all(page.files.map(file => fetch(file)));
+            const failedResponse = responses.find(response => !response.ok);
+            if (failedResponse) throw new Error(`Could not load ${failedResponse.url}`);
+            appContent.innerHTML = (await Promise.all(responses.map(response => response.text()))).join('');
+            executeEmbeddedScripts(appContent);
+        } catch (error) {
+            appContent.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-[60vh] text-gray-500">
+                    <i class="ph ph-warning-octagon text-4xl mb-4"></i>
+                    <h2 class="text-xl font-semibold mb-2">Page Not Found</h2>
+                    <p>Check the files listed for <strong>${pageName}</strong> in the page registry.</p>
+                </div>
+            `;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => loadPage('home'));
+</script>
+</body>
+</html>

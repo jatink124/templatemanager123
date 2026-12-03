@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotionRestore — Responsive Page Preview Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#5B21B6',
+              900: '#134E4A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .device-frame {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden">
+
+  <!-- ========================================================= -->
+  <!-- TOP CONTROL BAR                                           -->
+  <!-- ========================================================= -->
+  <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <!-- Brand & Back to Index Link -->
+    <div class="flex items-center gap-3">
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+      >
+        <i class="ph-bold ph-arrow-left text-sm text-brand-500"></i>
+        <span>Back to Site</span>
+      </a>
+      <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+          <i class="ph-bold ph-devices text-base"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold text-white leading-none">Responsive Page Preview Studio</h1>
+          <p class="text-[11px] text-slate-400 mt-0.5 hidden sm:block">Preview active MotionRestore pages across screen sizes</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Viewport Presets -->
+    <div class="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1 rounded-2xl border border-slate-800">
+      <button type="button" data-device="mobile" class="device-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+        <i class="ph-bold ph-device-mobile text-sm"></i>
+        <span>Mobile <span class="hidden md:inline text-[10px] opacity-75">(375px)</span></span>
+      </button>
+      <button type="button" data-device="tablet" class="device-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+        <i class="ph-bold ph-device-tablet text-sm"></i>
+        <span>Tablet <span class="hidden md:inline text-[10px] opacity-75">(768px)</span></span>
+      </button>
+      <button type="button" data-device="laptop" class="device-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow transition">
+        <i class="ph-bold ph-laptop text-sm"></i>
+        <span>Laptop <span class="hidden md:inline text-[10px] opacity-85">(1280px)</span></span>
+      </button>
+      <button type="button" data-device="full" class="device-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+        <i class="ph-bold ph-arrows-out text-sm"></i>
+        <span>Full 100%</span>
+      </button>
+      <button type="button" data-device="compare" class="device-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+        <i class="ph-bold ph-columns text-sm"></i>
+        <span>Side-by-Side</span>
+      </button>
+    </div>
+
+    <!-- Dimension Readout, Rotate & Reload -->
+    <div class="flex items-center gap-2">
+      <span id="viewport-readout" class="hidden xl:inline-block px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-brand-500">
+        1280 × 800 px
+      </span>
+      <button
+        type="button"
+        id="rotate-btn"
+        title="Rotate Portrait / Landscape"
+        class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+      >
+        <i class="ph-bold ph-device-rotate text-base"></i>
+      </button>
+      <button
+        type="button"
+        id="reload-frame-btn"
+        title="Reload View"
+        class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+      >
+        <i class="ph-bold ph-arrows-clockwise text-base"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- WORKSPACE BODY (Sidebar + Resizable Preview Canvas)       -->
+  <!-- ========================================================= -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- LEFT SIDEBAR: Pages & Sections Selector -->
+    <aside class="w-64 sm:w-72 bg-slate-900/95 border-r border-slate-800 flex flex-col shrink-0 overflow-hidden">
+      <div class="p-4 border-b border-slate-800">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Site Pages</p>
+        <p class="text-xs text-slate-500 mt-0.5">Select a page or feature to preview</p>
+      </div>
+
+      <div id="component-list" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Custom Width Slider -->
+      <div class="p-4 border-t border-slate-800 bg-slate-950/60 space-y-2">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="font-semibold text-slate-400">Custom Width</span>
+          <span id="custom-width-label" class="font-mono font-bold text-brand-500">1280px</span>
+        </div>
+        <input
+          id="custom-width-slider"
+          type="range"
+          min="320"
+          max="1440"
+          step="5"
+          value="1280"
+          class="w-full accent-teal-500 cursor-pointer"
+        />
+        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+          <span>320px</span>
+          <span>768px</span>
+          <span>1440px</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT CANVAS: Interactive Device Frame Stage -->
+    <main class="flex-1 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] bg-slate-950 overflow-auto p-4 sm:p-8 flex items-start justify-center">
+      
+      <!-- SINGLE DEVICE PREVIEW CONTAINER -->
+      <div id="single-preview-wrapper" class="w-full h-full flex flex-col items-center justify-start">
+        <div
+          id="device-shell"
+          class="device-frame bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.65)] border-4 border-slate-800 overflow-hidden flex flex-col"
+          style="width: 1280px; max-width: 100%; height: 100%;"
+        >
+          <!-- Simulated Browser / Device Top Bar -->
+          <div class="bg-slate-900 px-4 py-2 flex items-center justify-between border-b border-slate-800 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span id="active-file-pill" class="text-[11px] font-mono text-slate-300 bg-slate-800 px-3 py-0.5 rounded-full">
+              index.html
+            </span>
+            <span id="active-breakpoint-pill" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-brand-500/20 text-brand-500">
+              XL Desktop
+            </span>
+          </div>
+
+          <!-- Real Isolated Viewport Iframe -->
+          <iframe
+            id="preview-iframe"
+            title="Component Responsive Preview"
+            class="w-full flex-1 bg-[#F8FAFC] border-0"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- SIDE-BY-SIDE COMPARISON CONTAINER (Mobile 375px + Desktop Fluid) -->
+      <div id="compare-preview-wrapper" class="hidden w-full h-full grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <!-- Mobile Column -->
+        <div class="xl:col-span-4 flex flex-col items-center h-full">
+          <div class="w-[375px] max-w-full h-full bg-white rounded-3xl border-4 border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-slate-900 px-3 py-2 flex items-center justify-between text-[11px] font-mono text-brand-500 shrink-0">
+              <span>Mobile &bull; 375px</span>
+              <span class="px-2 py-0.5 rounded bg-brand-500/20 text-[10px]">Default (&lt;640px)</span>
+            </div>
+            <iframe id="compare-mobile-iframe" title="Mobile Preview" class="w-full flex-1 bg-[#F8FAFC] border-0"></iframe>
+          </div>
+        </div>
+
+        <!-- Desktop Column -->
+        <div class="xl:col-span-8 flex flex-col h-full">
+          <div class="w-full h-full bg-white rounded-3xl border-4 border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-slate-900 px-4 py-2 flex items-center justify-between text-[11px] font-mono text-brand-500 shrink-0">
+              <span>Desktop &bull; Fluid 100%</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">lg / xl Breakpoint</span>
+            </div>
+            <iframe id="compare-desktop-iframe" title="Desktop Preview" class="w-full flex-1 bg-[#F8FAFC] border-0"></iframe>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+<script>
+    const COMPONENTS = [
+      { id: 'full-site', name: 'Home Page & Full Site', file: 'index.html', icon: 'ph-globe', isFullPage: true },
+      { id: 'smart-booking', name: 'Smart Booking', file: 'smart-booking.html', icon: 'ph-calendar-check' },
+      { id: 'digital-assessment', name: 'Digital Assessment', file: 'digital-assessment.html', icon: 'ph-clipboard-text' },
+      { id: 'treatment-plans', name: 'Treatment Plans', file: 'treatment-plans.html', icon: 'ph-notebook' },
+      { id: 'home-excercise', name: 'Home Exercise', file: 'home-excercise.html', icon: 'ph-person-simple-run' },
+      { id: 'billing-packages', name: 'Billing Packages', file: 'billing-packages.html', icon: 'ph-money' }
+    ];
+
+    const DEVICES = {
+      mobile: { width: 375, height: 812 },
+      tablet: { width: 768, height: 1024 },
+      laptop: { width: 1280, height: 800 },
+      full:   { width: '100%', height: '100%' }
+    };
+
+    let activeComponent = COMPONENTS[0]; // Default: Full Index Website
+    let activeDevice = 'laptop';
+    let isLandscape = false;
+
+    const listEl = document.getElementById('component-list');
+    const deviceShell = document.getElementById('device-shell');
+    const singleWrapper = document.getElementById('single-preview-wrapper');
+    const compareWrapper = document.getElementById('compare-preview-wrapper');
+
+    const mainIframe = document.getElementById('preview-iframe');
+    const mobileIframe = document.getElementById('compare-mobile-iframe');
+    const desktopIframe = document.getElementById('compare-desktop-iframe');
+
+    const viewportReadout = document.getElementById('viewport-readout');
+    const widthSlider = document.getElementById('custom-width-slider');
+    const widthLabel = document.getElementById('custom-width-label');
+    const activeFilePill = document.getElementById('active-file-pill');
+    const activeBreakpointPill = document.getElementById('active-breakpoint-pill');
+
+    function getBreakpointName(px) {
+      if (typeof px !== 'number') return 'Fluid 100%';
+      if (px < 640) return 'XS Mobile (<640px)';
+      if (px < 768) return 'SM (>=640px)';
+      if (px < 1024) return 'MD Tablet (>=768px)';
+      if (px < 1280) return 'LG Laptop (>=1024px)';
+      return 'XL Desktop (>=1280px)';
+    }
+
+    function buildSandboxSrcdoc(componentHtml) {
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script src="https://unpkg.com/@phosphor-icons/web"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              900: '#134E4A'
+            }
+          }
+        }
+      }
+    };
+  <\/script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1f2937; overflow-x: hidden; margin: 0; }
+    @media (max-width: 480px) {
+      *, *::before, *::after { min-width: 0; }
+      img, video, canvas { max-width: 100%; }
+      .grid > * { min-width: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  ${componentHtml}
+</body>
+</html>`;
+    }
+
+    async function fetchWithFallbackPaths(filePath) {
+      const fileNameOnly = filePath.split('/').pop();
+      const candidates = [filePath, `./${filePath}`, fileNameOnly, `../${filePath}`];
+
+      let lastStatus = 'Network / CORS blocked';
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(candidate);
+          if (res.ok) {
+            return { html: await res.text(), resolvedPath: candidate };
+          }
+          lastStatus = `HTTP ${res.status} (${res.statusText})`;
+        } catch (e) {
+          lastStatus = e.message;
+        }
+      }
+      throw new Error(lastStatus);
+    }
+
+    async function loadSelectedComponent() {
+      activeFilePill.textContent = activeComponent.file;
+
+      if (window.location.protocol === 'file:') {
+        const fileProtocolWarning = buildSandboxSrcdoc(`
+          <div class="p-6 max-w-lg mx-auto my-12 bg-amber-50 border border-amber-300 rounded-2xl text-left space-y-2">
+            <p class="font-extrabold text-amber-900 text-base">Local Server Required (Currently on file://)</p>
+            <p class="text-xs text-amber-800 leading-relaxed">
+              Your browser blocks loading external HTML files over <code>file://</code>. Start a local server in your project folder:
+            </p>
+            <pre class="p-3 rounded-xl bg-slate-900 text-teal-300 text-xs overflow-x-auto">npx serve .</pre>
+            <p class="text-xs text-amber-700">Or right-click <strong>preview-dashboard.html</strong> in VS Code and click <strong>Open with Live Server</strong>.</p>
+          </div>
+        `);
+        mainIframe.srcdoc = fileProtocolWarning;
+        mobileIframe.srcdoc = fileProtocolWarning;
+        desktopIframe.srcdoc = fileProtocolWarning;
+        return;
+      }
+
+      if (activeComponent.isFullPage) {
+        mainIframe.removeAttribute('srcdoc');
+        mainIframe.src = activeComponent.file;
+        mobileIframe.removeAttribute('srcdoc');
+        mobileIframe.src = activeComponent.file;
+        desktopIframe.removeAttribute('srcdoc');
+        desktopIframe.src = activeComponent.file;
+        return;
+      }
+
+      try {
+        const { html, resolvedPath } = await fetchWithFallbackPaths(activeComponent.file);
+        activeFilePill.textContent = resolvedPath;
+        const wrapped = buildSandboxSrcdoc(html);
+
+        mainIframe.removeAttribute('src');
+        mainIframe.srcdoc = wrapped;
+        mobileIframe.removeAttribute('src');
+        mobileIframe.srcdoc = wrapped;
+        desktopIframe.removeAttribute('src');
+        desktopIframe.srcdoc = wrapped;
+      } catch (err) {
+        const errorHtml = buildSandboxSrcdoc(`
+          <div class="p-6 max-w-lg mx-auto my-12 bg-rose-50 border border-rose-200 rounded-2xl text-left space-y-2">
+            <p class="font-extrabold text-rose-800 text-sm">Could not load: ${activeComponent.file}</p>
+            <p class="text-xs text-rose-700"><strong>Reason:</strong> ${err.message}</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Verify that <code>${activeComponent.file}</code> exists in the same directory as <code>preview-dashboard.html</code>.
+            </p>
+          </div>
+        `);
+        mainIframe.srcdoc = errorHtml;
+        mobileIframe.srcdoc = errorHtml;
+        desktopIframe.srcdoc = errorHtml;
+      }
+    }
+
+    function applyDevicePreset(deviceKey) {
+      activeDevice = deviceKey;
+
+      document.querySelectorAll('.device-btn').forEach((btn) => {
+        const active = btn.dataset.device === deviceKey;
+        btn.classList.toggle('bg-brand-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      if (deviceKey === 'compare') {
+        singleWrapper.classList.add('hidden');
+        compareWrapper.classList.remove('hidden');
+        compareWrapper.classList.add('grid');
+        viewportReadout.textContent = '375px vs Fluid';
+        return;
+      }
+
+      compareWrapper.classList.add('hidden');
+      compareWrapper.classList.remove('grid');
+      singleWrapper.classList.remove('hidden');
+
+      const preset = DEVICES[deviceKey];
+      if (preset.width === '100%') {
+        deviceShell.style.width = '100%';
+        deviceShell.style.height = '100%';
+        viewportReadout.textContent = '100% Fluid';
+        activeBreakpointPill.textContent = 'Fluid 100%';
+        return;
+      }
+
+      const w = isLandscape ? preset.height : preset.width;
+      const h = isLandscape ? preset.width : preset.height;
+
+      deviceShell.style.width = `${w}px`;
+      deviceShell.style.height = `${Math.min(h, window.innerHeight - 110)}px`;
+      viewportReadout.textContent = `${w} × ${h} px`;
+      widthSlider.value = Math.min(1440, w);
+      widthLabel.textContent = `${w}px`;
+      activeBreakpointPill.textContent = getBreakpointName(w);
+    }
+
+    function renderSidebar() {
+      listEl.innerHTML = COMPONENTS.map((comp) => {
+        const isActive = comp.id === activeComponent.id;
+        return `
+          <button
+            type="button"
+            data-comp-id="${comp.id}"
+            class="comp-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold transition-all ${
+              isActive
+                ? 'bg-brand-600 text-white shadow'
+                : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+            }"
+          >
+            <i class="ph-bold ${comp.icon} text-base shrink-0 ${isActive ? 'text-white' : 'text-brand-500'}"></i>
+            <div class="min-w-0 flex-1">
+              <p class="truncate">${comp.name}</p>
+              <p class="text-[10px] font-mono truncate ${isActive ? 'text-teal-100' : 'text-slate-500'}">${comp.file}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.comp-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeComponent = COMPONENTS.find((c) => c.id === btn.dataset.compId) || COMPONENTS[0];
+          renderSidebar();
+          loadSelectedComponent();
+        });
+      });
+    }
+
+    document.querySelectorAll('.device-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        isLandscape = false;
+        applyDevicePreset(btn.dataset.device);
+      });
+    });
+
+    document.getElementById('rotate-btn').addEventListener('click', () => {
+      if (activeDevice === 'full' || activeDevice === 'compare') return;
+      isLandscape = !isLandscape;
+      applyDevicePreset(activeDevice);
+    });
+
+    document.getElementById('reload-frame-btn').addEventListener('click', loadSelectedComponent);
+
+    widthSlider.addEventListener('input', () => {
+      const w = parseInt(widthSlider.value, 10);
+      if (activeDevice === 'compare') {
+        compareWrapper.classList.add('hidden');
+        compareWrapper.classList.remove('grid');
+        singleWrapper.classList.remove('hidden');
+      }
+      deviceShell.style.width = `${w}px`;
+      deviceShell.style.height = '100%';
+      widthLabel.textContent = `${w}px`;
+      viewportReadout.textContent = `${w}px Custom`;
+      activeBreakpointPill.textContent = getBreakpointName(w);
+    });
+
+    renderSidebar();
+    applyDevicePreset('laptop');
+    loadSelectedComponent();
+  </script>
+</body>
+</html>
